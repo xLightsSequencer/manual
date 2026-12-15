@@ -2,7 +2,7 @@
 
 ## Output
 
-![](<../../../../.gitbook/assets/image (507).png>)
+![](<../../../../.gitbook/assets/preferences-output.png>)
 
 ### Use Frame Sync
 
@@ -26,8 +26,16 @@ By default xLights automatically selects which network interface to send out net
 
 This selection allows xLights to "skip" frames that contain the same data as the previous frame. This can help with lagging, as it will reduce network traffic. xSchedule will also use this setting when outputting data.
 
-### xFade/xSchedule
+### API Port
 
-![](<../../../../.gitbook/assets/image (191).png>)
+Turns on the automation port: *Disabled*, *Port A (49913)* or *Port B (49914)*. Scripts, the `xlDo` tool and AI assistants (through MCP) use it to control xLights. When using the Jukebox Panel with xFade or xSchedule, it also determines which instance of xLights to select the effect from. (Older versions called this setting **xFade/xSchedule**.)
 
-When using the Jukebox Panel with xFade or xSchedule, this determines which instance of xLight to select the effect from.
+### API Edit Approval
+
+Who needs your approval before changing anything through the automation port: *Auto* (the default; web pages and other computers, and live editing by programs on this computer), *Always*, or *Never*.
+
+### API Access From
+
+*This computer only* (the default) or *Other computers too*.
+
+See [Automation and AI Assistants](../../tools/automation-and-ai-assistants.md) for what these settings do.
