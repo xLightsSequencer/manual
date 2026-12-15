@@ -2,7 +2,7 @@
 
 ## FPP Connect
 
-![FPP Connect Dialog](<../../../.gitbook/assets/image (159).png>)
+![FPP Connect Dialog](<../../../.gitbook/assets/fpp-connect-dialog.png>)
 
 The FPP Connect dialog (Tools → FPP Connect) uploads your show to one or more Falcon Player (FPP) devices. A device can be a show player, a MultiSync remote, or a bridge. It can receive the sequences (and their audio or video), your channel inputs and outputs, your model definitions for the Display Testing page, and the UDP output list that tells a player where to send pixel data. FPP Connect also lists other supported controllers, such as Falcon V4/V5 boards and ESPixelStick, and uploads sequences to them in the file format they support.
 
@@ -14,7 +14,7 @@ On startup, xLights discovers the FPP devices on your network. If one is missing
 
 ## The device list
 
-![List of FPP Devices](<../../../.gitbook/assets/image (117).png>)
+![List of FPP Devices](<../../../.gitbook/assets/fpp-connect-device-list.png>)
 
 Each row is one device. The choices you make for a device are remembered for that device (by its serial number) and are loaded the next time you open the dialog.
 
@@ -32,13 +32,13 @@ Each row is one device. The choices you make for a device are remembered for tha
 | **Playlist** | For players. Adds each uploaded sequence that is not already in the chosen playlist to the end of it. Sequences are never removed or reordered. |
 | **Description** and **Version** | Information from the device: the description from its network settings, and its FPP version. |
 
-![Upload Enable Column](<../../../.gitbook/assets/image (466).png>)
+![Upload Enable Column](<../../../.gitbook/assets/fpp-connect-upload-column.png>)
 
-Right-click the **Upload**, **Media** and **Upload Outputs** headings for quick ways to tick or clear every device. The **Upload** menu can also select the devices on a given subnet.
+Right-click a heading for shortcuts: **Upload** and **Upload Outputs** offer Select All and Deselect All (Upload can also select the devices on a given subnet), **Media** offers Deselect All, and **HostName/IP Address** sorts the list by host name or IP address.
 
 ### UDP Out
 
-![UDP Out](<../../../.gitbook/assets/image (28).png>)
+![UDP Out](<../../../.gitbook/assets/fpp-connect-udp-out.png>)
 
 UDP Out controls whether xLights replaces the device's **Output to Other Controllers** list (the E1.31, ArtNet and DDP outputs).
 
@@ -54,7 +54,7 @@ If a device has no saved choice and is the only player on the network, xLights s
 
 ### FSEQ Type
 
-![FSEQ Version Selector](<../../../.gitbook/assets/image (1193).png>)
+![FSEQ Version Selector](<../../../.gitbook/assets/fpp-connect-fseq-type.png>)
 
 The choices depend on the device. The common ones are:
 
@@ -67,6 +67,8 @@ Because a sparse file keeps only the channels of its own device, upload to every
 
 ### Models
 
+![Models](<../../../.gitbook/assets/fpp-connect-models.png>)
+
 The Models choice uploads the model definitions xLights knows to FPP, for its Display Testing page and pixel overlays.
 
 * **None**: nothing is sent.
@@ -77,29 +79,29 @@ It is usually not needed to play a show. Fppd restarts if anything changed, and 
 
 ### Media
 
-![Media Upload Column](<../../../.gitbook/assets/image (925).png>)
+![Media Upload Column](<../../../.gitbook/assets/fpp-connect-media-column.png>)
 
 If the Media checkbox is ticked, xLights uploads the media for each selected sequence. On a MultiSync setup tick it only on the device that plays the audio.
 
 ### Playlist
 
-![PlayList Drop-Down](<../../../.gitbook/assets/image (800).png>)
+![PlayList Drop-Down](<../../../.gitbook/assets/fpp-connect-playlist.png>)
 
 Choose an existing FPP playlist on a player to add the uploaded sequences to. Sequences already in the playlist are left where they are.
 
 ## Choosing the sequences
 
-![Sequence Selection](<../../../.gitbook/assets/image (218).png>)
+![Sequence Selection](<../../../.gitbook/assets/fpp-connect-sequence-list.png>)
 
-The list at the bottom shows the FSEQ files found in the folder chosen by **Folder**. **Filter** chooses between a *Recursive Search* of the sub-folders and *Only Current Directory*. Tick the sequences to upload; the number selected is shown under the list. If a sequence has audio and Media is ticked for a device, the audio is uploaded too.
+The list at the bottom shows the FSEQ files found in the folder chosen by **Folder**. **Filter** chooses between a *Recursive Search* of the sub-folders and *Only Current Directory*. Tick the sequences to upload; the number selected is shown next to the Folder choice. If a sequence has audio and Media is ticked for a device, the audio is uploaded too.
 
-![Right-click menu](<../../../.gitbook/assets/image (951).png>)
+![Right-click menu](<../../../.gitbook/assets/fpp-connect-sequence-menu.png>)
 
 The right-click menu on the list has Select All, Clear Selections, Select Highlighted, Deselect Highlighted, Select Batch Render (the sequences from the last Batch Render) and Select Failed Uploads (the ones that failed last time).
 
 ## Uploading
 
-![Add FPP, Upload, and Close Buttons](<../../../.gitbook/assets/image (866).png>)
+![Add FPP, Upload, and Close Buttons](<../../../.gitbook/assets/fpp-connect-buttons.png>)
 
 * **Add FPP** adds a device by IP address.
 * **Re-Discover** searches the network again.
