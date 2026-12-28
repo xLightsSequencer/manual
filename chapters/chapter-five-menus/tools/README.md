@@ -411,3 +411,11 @@ This window finds show folders that you used on this computer before. It reads t
 {% hint style="info" %}
 **iPad:** tap **Choose Folder to Scan…** and pick a folder. xLights lists every show folder inside it, and you tap one to switch.
 {% endhint %}
+
+### End Automation Edit Sessions
+
+Ends every edit session you allowed for scripts and AI assistants that control xLights through the automation port. Their changes stay and can still be undone.
+
+{% content-ref url="automation-and-ai-assistants.md" %}
+[automation-and-ai-assistants.md](automation-and-ai-assistants.md)
+{% endcontent-ref %}

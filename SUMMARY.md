@@ -118,6 +118,7 @@
     * [Generate Moving Head Effects](chapters/chapter-five-menus/tools/generate-moving-head-effects.md)
     * [FPP Connect](chapters/chapter-five-menus/tools/fpp-connect.md)
     * [Run Scripts (Lua and Python)](chapters/chapter-five-menus/tools/lua-scripting.md)
+    * [Automation and AI Assistants](chapters/chapter-five-menus/tools/automation-and-ai-assistants.md)
   * [View](chapters/chapter-five-menus/view/README.md)
     * [Windows](chapters/chapter-five-menus/view/windows.md)
     * [Perspectives](chapters/chapter-five-menus/view/perspective-definition.md)
