@@ -2,50 +2,75 @@
 
 ## Creating a New Sequence
 
-Click on the New Sequence icon
+{% hint style="info" %}
+**iPad:** The iPad has its own, shorter steps. See [On the iPad](#on-the-ipad) at the end of this page.
+{% endhint %}
 
-![](<../../../.gitbook/assets/image (600).png>)
+Click on the **New Sequence** icon, or press **Ctrl+N** (**Cmd+N** on a Mac)
 
-and from the following screen, select Musical Sequence.
+![The main toolbar with the New Sequence button highlighted](<../../../.gitbook/assets/quickstart-toolbar-new-sequence.png>)
 
-![](<../../../.gitbook/assets/image (978).png>)
+and from the following screen, select **Musical Sequence**.
+
+![The first page of the wizard with Musical Sequence, Animation and Effect](<../../../.gitbook/assets/quickstart-new-sequence-type.png>)
+
+* **Musical Sequence** follows a song.
+* **Animation** has no music. You choose how long it is.
+* **Effect** is a short sequence for building effects and presets.
 
 Select the media file for the audio.
 
-![](../../../.gitbook/assets/base64ea12587e51658d98.png)
+![The Choose Audio file window with a song selected](<../../../.gitbook/assets/base64ea12587e51658d98.png>)
 
-Select the frames per second (FPS) - 50ms is the most commonly used one.
+Select the frames per second (FPS). 50ms (20 FPS) is the most commonly used one. 25ms (40 FPS) looks smoother but makes larger files. With **Custom** you type another value.
 
-On the next screen, you can click on Quick Start and create timing marks later or you can create timing marks now by clicking on the Timings tabs.
+On the next screen, choose which models go into the sequence under **Select a View**. Leave it at **All Models** to get everything in your layout.
 
-![](../../../.gitbook/assets/base6476d0189b3f41fe0f.png)
+You can now click on **Quick Start** and create timing marks later, or you can create timing marks now by clicking on the **Timings** tab.
 
-If you forget to do it at this stage and move on to the next screen, you can always create timing marks later by accessing the Timing menu via the Settings menu.
+![The wizard page Select a View with Quick Start, More Options and the Timings tab highlighted](<../../../.gitbook/assets/quickstart-new-sequence-select-view.png>)
 
-Click on New to create a new Timing Marks Grid.
+{% hint style="info" %}
+**More Options >>** can import data from another sequencer, such as LOR, Vixen or HLS, and fill in details about the song. You can skip it.
+{% endhint %}
 
-![](../../../.gitbook/assets/base64fe971ae8139e3769.png)
+If you forget to do it at this stage and move on to the next screen, you can always create timing marks later: right click the name of a timing track in the sequencer and choose **Add Timing Track**, or use the **Timings** tab in **File > Sequence Settings**. A sequence without a timing track gets an empty one called 'New Timing'.
 
-If the QM Vamp plugins have not been installed, then you will be presented with the following options only. In which case select 50 ms and continue. You can add new or additional Timing Mark intervals at any time later.
+Click on **New** to create a new timing track.
 
-![](../../../.gitbook/assets/base64ebd7c3c2dcdcc6ae.png)
+![The Timings tab with the New button highlighted](<../../../.gitbook/assets/quickstart-new-sequence-timings-tab.png>)
 
-If the QM Vamp plugins have been (correctly) installed, then you will be presented with a number of different options.
+The **Add Timing Track** window opens. If the Queen Mary Vamp plugins have not been installed, then the **Type** list has only the built-in types and an entry to download the plugins. In which case select **50ms** and continue. You can add new or additional timing tracks at any time later.
 
-You can also add new or additional Timing Mark grids at any time later.
+![The Add Timing Track window with the Type list open, without the Vamp plugins](<../../../.gitbook/assets/quickstart-timing-add-without-vamp.png>)
 
-Select the Beats Timing Interval.
+{% hint style="success" %}
+You don't need the plugins to find the beat. Once the sequence is open, right click a timing track, choose **Add Timing Track** and select **Audio Tempo**. It puts a mark on every beat in the music.
+{% endhint %}
 
-![](../../../.gitbook/assets/base644a532fad164e5f7f.png)
+To get the plugins, select **Download Queen Mary Vamp plugins for audio analysis** in the list and click **OK**. After installing them, close xLights and open it again.
 
-(You can select any one - but this is one of the common timing marks used). Then Click Ok.
+If the Queen Mary Vamp plugins have been (correctly) installed, then the list has a number of additional types.
 
-Leave the default values on this screen and click Ok.
+Select **Bar and Beat Tracker: Beats** in the **Type** list. (You can select any one, but this is one of the common timing marks used). Then click **OK**.
 
-![](../../../.gitbook/assets/base6440a90640315249d5.png)
+A window with the settings of the plugin opens. Leave the default values and click **Generate**. The picture shows a sample plugin; the title and the settings in your window are those of the plugin you chose.
 
-You can click on ‘New’ again to add an additional timing mark if you wish or click on Done to move on to the next step.
+![The settings window of a sample timing plugin with the Generate button highlighted](<../../../.gitbook/assets/quickstart-timing-vamp-bar-beat-tracker.png>)
 
-![](../../../.gitbook/assets/base641fa797255ee8e60f.png)
+You can click on **New** again to add an additional timing track if you wish, or click on **Done** to move on to the next step.
 
-(This example clicks on Done).
+![The Timings tab with the track Beats and the Done button highlighted](<../../../.gitbook/assets/quickstart-new-sequence-timings-done.png>)
+
+(This example clicks on **Done**).
+
+xLights creates the sequence and opens the **Sequencer** tab.
+
+### On the iPad
+
+1. On the **Sequences** screen, tap **+**.
+2. Under **Type**, choose **Musical**, **Animation** or **Effect**, and tap **Next**.
+3. Under **Content**, tap **Browse…** and pick the song. For an animation or effect sequence, set the duration and the frame interval instead (25, 50 or 100 ms). Tap **Next**.
+4. Under **Save**, tap **Save…** and choose the name and the place in your show folder. The sequence is saved right away.
+
+The iPad does not ask for a view or timing marks. Add timing tracks when the sequence is open. The iPad does not use Vamp plugins, but it has the built-in types, such as **Audio Tempo**, **Audio Onsets** and **Audio Chords**.

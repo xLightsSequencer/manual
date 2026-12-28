@@ -2,48 +2,72 @@
 
 ### Downloading xLights
 
-The latest release of xLights for MacOS can be found Mac App Store.
+xLights for the Mac is in the Mac App Store:
 
 [https://apps.apple.com/us/app/xlights/id1137297689](https://apps.apple.com/us/app/xlights/id1137297689)
 
-The link will redirect your browser to the App Store Preview, and will automatically launch the app bringing you to the xLights download page.
-
-![](<../../.gitbook/assets/image (334).png>)
+The link opens a page in your browser, with a button that takes you to xLights in the App Store.
 
 {% hint style="info" %}
-xLights is compatible with the ARM based M1 hardware and the Intel based hardware
+xLights runs on Macs with Apple silicon (M1 and later) and on Intel Macs.
 {% endhint %}
 
 {% hint style="info" %}
-xLights will run on macOS 10.14 and above.
+xLights needs macOS 12 (Monterey) or later.
 {% endhint %}
 
 ## Apple App Store Method
 
-Search for "xlights" in the Apple App Store.
+You can also search for "xlights" in the App Store on your Mac.
 
-![](<../../.gitbook/assets/image (758).png>)
+![App Store search field with xlights typed in](<../../.gitbook/assets/image (758).png>)
 
-Download xLights by Clicking the "Get" button.&#x20;
+Download xLights by clicking the **Get** button.
 
-![](<../../.gitbook/assets/image (844).png>)
+![xLights in the App Store search results, with the Get button](<../../.gitbook/assets/image (844).png>)
 
-After Entering your Apple ID and password, Click the "Install" Button.
+Click the **Install** button. The App Store may ask for your Apple Account password.
 
-![](<../../.gitbook/assets/image (1043).png>)
+![xLights in the App Store search results, with the Install button](<../../.gitbook/assets/image (1043).png>)
 
-After installing, "xLights" will appear in the Dock
+After installing, xLights is in your **Applications** folder. The App Store keeps it up to date, so there is no **Check for Updates** in xLights on a Mac.
 
-![](<../../.gitbook/assets/image (386).png>)
+## Let xLights Use Your Folders
+
+macOS only lets xLights use folders that you have picked in xLights itself. Windows and Linux don't have this step.
+
+* Pick your show folder with **File > Select Show Folder**. xLights remembers the permission, and it covers everything inside the folder.
+* Keep music, pictures and videos inside the show folder, or add their folder as a media folder. See [Show Directory](../chapter-four-set-up/directories.md).
+* If **Select Show Directory** opens when you double-click a sequence in the Finder, xLights doesn't have permission for the show folder of that sequence yet. Pick that same folder.
+* If media can't be found after you moved your show to another Mac, pick the media folder again.
+
+{% hint style="warning" %}
+Don't give xLights **Full Disk Access** in System Settings. It isn't needed, and xLights warns you at every start if it is on.
+{% endhint %}
+
+## Permissions
+
+macOS may ask you to allow these the first time they are needed:
+
+| Permission | What xLights uses it for |
+| --- | --- |
+| Local network | Finding controllers, uploading to them and sending data to your lights. **Allow this one**, or xLights can't reach your controllers. |
+| Camera | Making a custom model by filming your lights |
+| Downloads folder | Sequences and lyrics that you download in xLights |
+| Removable and network volumes | FPP Connect, when it writes to a USB drive, an SD card or a shared drive |
+| Speech recognition | Making a lyric timing track from the singing. The audio stays on your Mac. |
+
+If you refused one by mistake, turn it on in **System Settings > Privacy & Security**.
 
 ## Installing QM Vamp Plugin
 
-For M1 based hardware, download the 'Vamp Plugin Pack Installer' from Dan Kulps website
+The Queen Mary Vamp plugins are optional. They add more ways to make timing tracks from your music, such as bars, beats and notes. The steps are the same for Apple silicon and Intel Macs:
 
-[https://dankulp.com/xlights/archive/qm-vamp-plugins-1.8.dmg](https://dankulp.com/xlights/archive/qm-vamp-plugins-1.8.dmg)
+1. Open a sequence that has music.
+2. In the **Sequencer**, right-click the heading of a timing track and choose **Add Timing Track**.
+3. Under **Type**, choose **Download Queen Mary Vamp plugins for audio analysis** and click **OK**. Your browser opens [https://www.vamp-plugins.org/pack.html](https://www.vamp-plugins.org/pack.html).
 
-For Intel based hardwar,e download the 'Vamp Plugin Pack Installer' from [https://code.soundsoftware.ac.uk/projects/vamp-plugin-pack](https://code.soundsoftware.ac.uk/projects/vamp-plugin-pack)
+   ![Add Timing Track window with Download Queen Mary Vamp plugins for audio analysis chosen under Type](<../../.gitbook/assets/mac-add-timing-track-vamp.png>)
 
-Double click the downloaded .dmg file and run the installer inside the dmg file. Restart xLight and the new timing track options to appear.
-
-![](<../../.gitbook/assets/image (341).png>)
+4. Download the plugin pack for the Mac, open the downloaded .dmg file and run the installer in it.
+5. Close xLights and open it again. The new timing track options are now in the **Type** list.

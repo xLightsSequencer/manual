@@ -4,17 +4,22 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (504).png>)
 
-![](<../../.gitbook/assets/image (890).png>)
+![Spirals effect settings](<../../.gitbook/assets/effect-spirals-settings.png>)
 
-The Spirals effect provides different representations of two and three dimensional spirals and helix. One or multiple colors can be used for the effect. However, this effect looks best with at least two colors selected.
+The Spirals effect wraps bands of color around the model, like the stripes of a candy cane. One or multiple colors can be used, but this effect looks best with at least two colors selected.
 
-| Option/Settings  | Description                                                                                                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Palette Red**  | Defines the number of times (between one and five) that the selected colors are repeated during the duration of the effect.  Can be adjusted via the Value Curves options.                                   |
-| **Spiral Wraps** | Controls the vertical orientation of the spiral. A value of zero is used for vertical lines and the spirals can be adjusted to lean towards either direction.  Can be adjusted via the Value Curves options. |
-| **Thickness**    | Controls the thickness of the strands of the spiral.  Can be adjusted via the Value Curves options.                                                                                                          |
-| **Movement**     | Controls both the speed and direction that the spirals will move.  Can be adjusted via the Value Curves options.                                                                                             |
-| **Blend**        | If set, then all the colors selected are blended together in each strand of the spiral. If not set, then each strand uses a different color.                                                                 |
-| **3D**           | If checked, will provide a 3D type of effects.                                                                                                                                                               |
-| **Grow**         | The width of each spiral will grow slightly per cycle as it spins.                                                                                                                                           |
-| **Shrink**       | The width of each spiral will shrink slightly per cycle as it spins.                                                                                                                                         |
+| Option/Settings | Description |
+| --- | --- |
+| **Palette Rep** | How many times the colors of the palette are repeated around the model (1 to 5, default 1). A higher number gives more bands. Has a value curve. |
+| **Spiral Wraps** | How many times each band wraps around the model from bottom to top (-30.0 to 30.0, default 2.0). 0 gives vertical lines. A negative number makes the bands lean the other way. Has a value curve. |
+| **Thickness** | How much of the space each band fills (0 to 100, default 50). At 100 there are no gaps between the bands. Has a value curve. |
+| **Movement** | The speed and direction in which the bands move (-20.0 to 20.0, default 1.0). 0 stands still and a negative number moves them the other way. Has a value curve. |
+| **Blend** | Off: each band has its own color. On: every band blends through the palette from the bottom to the top of the model. |
+| **3D** | Each band fades from one edge to the other, which makes it look rounded. |
+| **Reverse 3D** | Puts the fade on the other edge of the bands. Only available when **3D** is ticked. |
+| **Grow** | The bands get thicker while they move. |
+| **Shrink** | The bands get thinner while they move. |
+
+Tick both **Grow** and **Shrink** to make the bands grow and then shrink again.
+
+**Movement** sets how often this happens. At 1.0 it happens once during the effect, and at 3.0 three times. At 0 the bands keep the same thickness.

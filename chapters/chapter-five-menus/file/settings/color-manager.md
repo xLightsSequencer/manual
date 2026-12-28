@@ -2,147 +2,163 @@
 
 ## Colors
 
-The Color Tab allows the user to change the colors options of xLights. The First two Columns Relate to the colors in the Sequence Tab, while the third column changes Layout Colors.
+The Colors page allows the user to change the colors that xLights uses in the sequencer, on the Layout tab and in the compare previews of the import window. Click a color to change it. The change shows in the main window at once. The colors are saved with the layout of the show, so each show folder can have its own. Save the layout to keep your changes.
 
-![](<../../../../.gitbook/assets/image (253).png>)
+![The Colors page of Preferences](<../../../../.gitbook/assets/prefs-colors.png>)
 
-## Sequencer Colors
+The color window is the one of your operating system, unless you turned on **Use custom color picker** on the [Other](other.md) page.
 
-### Timing Tracks
+{% hint style="info" %}
+**iPad:** The iPad does not have this page.
+{% endhint %}
 
-![](<../../../../.gitbook/assets/image (148).png>)
+## Timing Tracks
 
-These Colors are used for the Timing Tracks Header's background color in the Sequence Tab.
+![The Timing Tracks colors](<../../../../.gitbook/assets/prefs-colors-timing-tracks.png>)
 
-![Sequence Tab Timing Tracks](<../../../../.gitbook/assets/image (276).png>)
+These colors, **Timing 1** to **Timing 5**, are used for the background of the timing track headings in the Sequencer tab.
+
+![Sequencer tab timing tracks, each with its own color](<../../../../.gitbook/assets/prefs-colors-timing-headings.png>)
+
+## Effect Grid <a href="#sequencer-colors" id="sequencer-colors"></a>
 
 ### Timings
 
-Changed the Timing Mark's Color.
+Changes the color of the timing marks.
 
-![Timing Marks](<../../../../.gitbook/assets/image (652).png>)
+![Timing marks](<../../../../.gitbook/assets/prefs-colors-timings.png>)
 
 ### Effects
 
-Effects Changes the Color of the "Bounding Boxes" of the Effects
+Changes the color of the "bounding boxes" of the effects.
 
-![Effects Bounding Box Color](<../../../../.gitbook/assets/image (131).png>)
+![Effects bounding box color](<../../../../.gitbook/assets/prefs-colors-effects.png>)
 
 ### Effect Selected
 
-Selected Effect Color (When Mouse Click and Dragging to select multiple effects.)
+Selected effect color (when you click and drag the mouse to select multiple effects).
 
-![](<../../../../.gitbook/assets/image (182).png>)
+![Three selected effects. The first one is the reference effect](<../../../../.gitbook/assets/prefs-colors-effect-selected.png>)
 
-### Effect Referenced
+### Reference Effect
 
-Effect Referenced Color.(The Effect the Effect Settings Dialog is Currently Referencing)
+The color of the reference effect. This is the effect whose settings the Effect Settings window is showing.
 
-![](<../../../../.gitbook/assets/image (236).png>)
+![Three selected effects, with the reference effect marked](<../../../../.gitbook/assets/prefs-colors-reference-effect.png>)
 
-### Row Heading
+### RowHeader
 
-Row Heading Background Color
+Row heading background color.
 
-![](<../../../../.gitbook/assets/image (415).png>)
+![The background of the row headings](<../../../../.gitbook/assets/prefs-colors-row-header.png>)
 
-### Row Heading Text
+### RowHeader Text
 
-Row Heading Text Color
+Row heading text color.
 
-![](<../../../../.gitbook/assets/image (984).png>)
+![The text of a row heading](<../../../../.gitbook/assets/prefs-colors-row-header-text.png>)
 
-### Row Heading Selected
+### Row Header Selected
 
-Currently Selected Row Heading Color
+Currently selected row heading color.
 
-![Selected](<../../../../.gitbook/assets/image (309).png>)
+![A selected row heading](<../../../../.gitbook/assets/prefs-colors-row-header-selected.png>)
 
-### Dashed Selected
+### Dashed Select
 
-Mouse Click and Drag Box Color
+Mouse click and drag box color.
 
-![](<../../../../.gitbook/assets/image (1129).png>)
+![The dashed box while you drag to select effects](<../../../../.gitbook/assets/prefs-colors-dashed-select.png>)
 
 ### Gridlines
 
-The color of the Gridlines between the rows and columns.(Red in the Picture Below)
+The color of the gridlines between the rows and columns (red in the picture below).
 
-![](<../../../../.gitbook/assets/image (279).png>)
+![The effects grid with red gridlines](<../../../../.gitbook/assets/prefs-colors-gridlines.png>)
 
 ### Labels
 
-Timing Track Label Background Color
+Timing track label background color.
 
-![](<../../../../.gitbook/assets/image (724).png>)
+![A timing track label](<../../../../.gitbook/assets/prefs-colors-labels.png>)
 
-### Labels Outline
+### Label Outline
 
-Timing Track Label Outline Color
+Timing track label outline color.
 
-![](<../../../../.gitbook/assets/image (160).png>)
+![A timing track label with a colored outline](<../../../../.gitbook/assets/prefs-colors-label-outline.png>)
 
 ### Phrases
 
-Singing Faces Phrases Background Color
+Singing faces phrases background color.
 
-![](<../../../../.gitbook/assets/image (791).png>)
+![A lyric track with the phrases row marked](<../../../../.gitbook/assets/prefs-colors-phrases.png>)
 
 ### Words
 
-Singing Faces Words Background Color
+Singing faces words background color.
 
-![](<../../../../.gitbook/assets/image (782).png>)
+![A lyric track with the words row marked](<../../../../.gitbook/assets/prefs-colors-words.png>)
 
 ### Phonemes
 
-Singing Faces Phonemes Background Color
+Singing faces phonemes background color.
 
-![](<../../../../.gitbook/assets/image (1085).png>)
+![A lyric track with the phonemes row marked](<../../../../.gitbook/assets/prefs-colors-phonemes.png>)
 
 ### Fixed Timings
 
-Timing Tracks that cannot be edited.
+The marks of timing tracks that cannot be edited.
 
-![](<../../../../.gitbook/assets/image (874).png>)
+![Three fixed timing tracks](<../../../../.gitbook/assets/prefs-colors-fixed-timings.png>)
 
 ### Locked Effects
 
-Selected Locked Effect (Click and Drag Select)
+The color of locked effects that are not selected.
 
-![](<../../../../.gitbook/assets/image (1134).png>)
+### Selected Locked Effects
+
+The color of locked effects that are selected (click and drag select).
+
+![A selected locked effect above an effect that is not locked](<../../../../.gitbook/assets/prefs-colors-selected-locked-effects.png>)
 
 ### Locked Reference Effect
 
-Locked Effect Referenced Color (The Effect the Effect Settings Dialog is Currently Referencing)
+The color of the reference effect when it is locked.
 
-![](<../../../../.gitbook/assets/image (197).png>)
+![A locked reference effect](<../../../../.gitbook/assets/prefs-colors-locked-reference-effect.png>)
+
+### Disabled Effects
+
+The color of effects that are turned off with **Disable Render** and are not selected. **Selected Disabled Effects** and **Disabled Reference Effect** are the colors of the same effects when they are selected, or are the reference effect.
 
 ### Waveform
 
-Audio Waveform Color
+Audio waveform color.
 
-![](<../../../../.gitbook/assets/image (588).png>)
+![The waveform](<../../../../.gitbook/assets/prefs-colors-waveform.png>)
 
 ### Waveform Background
 
-Audio Waveform Background Color
+Audio waveform background color.
 
-![](<../../../../.gitbook/assets/image (588).png>)
+![The waveform with another background color](<../../../../.gitbook/assets/prefs-colors-waveform-background.png>)
 
 ### Waveform Selected
 
-Audio Waveform Selected Color
+The color of the selected part of the audio waveform.
 
-![](<../../../../.gitbook/assets/image (588).png>)
+![The waveform with a part of it selected](<../../../../.gitbook/assets/prefs-colors-waveform-selected.png>)
 
-![](<../../../../.gitbook/assets/image (910).png>)
+### Waveform Selected Effect
 
-### Waveform Selected Effects
+The color of the marker above the waveform that shows the start and end of the selected effect.
 
-Audio Waveform Selected Effect Interval Marker Color
+![The marker of the selected effect on the waveform](<../../../../.gitbook/assets/prefs-colors-waveform-selected-effect.png>)
 
-![](<../../../../.gitbook/assets/image (840).png>)
+### Waveform Mouse Marker
+
+The color of the line on the waveform that follows the mouse pointer.
 
 ## Layout Tab
 
@@ -150,48 +166,75 @@ Audio Waveform Selected Effect Interval Marker Color
 
 Model Color
 
-![](<../../../../.gitbook/assets/image (404).png>)
+![A model in the default color](<../../../../.gitbook/assets/image (404).png>)
 
 ### Model Selected
 
 Model Selected Color
 
-![](<../../../../.gitbook/assets/image (1012).png>)
+![A selected model](<../../../../.gitbook/assets/image (1012).png>)
 
 ### Model Overlap
 
-Color of other models with overlapping channels of the selected model. Overlap checks enabled must me active for this to appear.
+Color of other models with channels that overlap the selected model. **Overlap checks enabled** must be ticked on the Layout tab for this to appear.
 
-![](<../../../../.gitbook/assets/image (573).png>)
+![A selected model in yellow, and a model that overlaps it in red](<../../../../.gitbook/assets/image (573).png>)
 
-![](<../../../../.gitbook/assets/image (1113).png>)
+![Overlap checks enabled at the bottom of the Layout tab](<../../../../.gitbook/assets/prefs-overlap-checks-enabled.png>)
 
-### Dashed Selected
+### Dashed Select
 
-Mouse Click and Drag Box Color
+Mouse click and drag box color.
 
-![](<../../../../.gitbook/assets/image (817).png>)
+![The dashed box while you drag to select models](<../../../../.gitbook/assets/image (817).png>)
 
-## Buttons
+### Model Not On Controller
 
-![](<../../../../.gitbook/assets/image (90).png>)
+Color of models that are not connected to a controller. It shows while the Controllers page of the Layout tab is open.
+
+### Model Picked In Visualiser
+
+Color of the model that is picked in the controller Visualiser.
+
+### Unselected Text and Highlighted Text
+
+These two colors are used in the lists of the import mapping window: **Unselected Text** for source models that are already mapped, and **Highlighted Text** for source model groups that are not mapped yet. Leave them black to let xLights choose a color that is easy to read.
+
+## Import Compare
+
+Colors of the previews that compare the vendor's model with yours in the import window.
+
+| Color | Used for |
+| --- | --- |
+| **Background** | The background of the previews |
+| **Vendor Model** | The part of the vendor's model you are mapping from |
+| **Your Model** | The part of your model you are mapping to |
+| **Rest of Model** | The other nodes of both models |
+
+## Theme <a href="#buttons" id="buttons"></a>
+
+![The Theme settings: Suppress Dark Mode, Import, Export and Reset Defaults](<../../../../.gitbook/assets/prefs-colors-theme-buttons.png>)
+
+### Suppress Dark Mode
+
+Windows only. Tick this to keep xLights light when Windows is in dark mode. It takes effect the next time you start xLights.
 
 ### Import
 
-Import Color Settings from a .xtheme file saved on the computer.
+Import color settings from a .xtheme file saved on the computer.
 
 ### Export
 
-Export Color Settings as a .xtheme file to use/import on other computers.
+Export color settings as a .xtheme file to use/import on other computers.
 
 ### Reset Defaults
 
-Reset Colors to the xLights Default colors
+Resets all colors to the xLights default colors. xLights asks you to confirm first.
 
-### Cancel
+## Saving or Canceling
 
-Cancel Color Changes and Close Preference Dialog
+On Windows and Linux, click **OK** to keep your color changes, or **Cancel** to put the old colors back.
 
-### Ok
+On a Mac there is no **OK** or **Cancel** button. Color changes apply as you make them. To be able to go back, use **Export** before you start.
 
-Save Color Changes and Close Preference Dialog
+On all systems, save the layout afterwards, or the new colors are gone the next time you open the show.

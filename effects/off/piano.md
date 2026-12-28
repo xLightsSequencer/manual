@@ -4,40 +4,65 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (618).png>)
 
-![](<../../.gitbook/assets/image (527).png>)
+![Settings of the Piano effect](<../../.gitbook/assets/effect-piano-settings.png>)
 
-The Piano effect displays a piano keyboard effects where the keys modulate based on the beat and frequency of the sequence audio. In addition to generating the effect using xLights inbuilt capability to process sound waves , you can also use an externally created Polyphonic Transcription notes file or an external midi file.
+The Piano effect shows a piano keyboard and presses the keys that a timing track names. The labels of the marks in the track are the notes.
 
-| Option/Setting             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Notes Source**           | <p>Indicates what the source for generating the Piano effects is.<br></p><p>Options are:</p><p>Audacity Timing file, Midi file, xLights generated Polyphonic Transmission or Notes Source.<br></p><p>If Polyphonic transmission is selected, then a window will be displayed and there will be a pause whilst the timings are first generated.<br></p><p>If ‘Audacity Timing file’ is selected, you will be prompted for the location of the Audacity file.<br></p><p>If ‘Midi file’ is selected, you will be prompted for the location of the Midi file.<br></p><p>If Notes Source is selected, then a timing track source can be used (further described after the table). This is the preferred option.</p> |
-| **Type**                   | Indicates how the piano keys should be displayed - ‘True Piano’ or ‘Bars’.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Start Midi Channel**     | The Start and End Midi channels defines the range that the Piano keys should emulate. The wider the range, the more keys are required. 64 corresponds to the ‘Middle C’ key on the Piano.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **End Midi Channel**       | See Start Midi Channels.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Show Sharps and Flats**  | If selected , then the Sharp and Flat ‘Black’ keys of the piano are shown and played.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| **Vertical Scale**         | <p>Used to adjust the height of the effect vertically i.e. lengthen or shrink the effect. </p><p>Can be adjusted via the Value Curves options.</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| **Horizontal Offset**      | Controls the position of the effect horizontally i.e. can be shifted left or right.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| **File**                   | The name and location of the polyphonic transmission label file or Midi file if one of these have been selected as the source.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Track**                  | If a Midi file is selected , a list of Tracks that the file contains is displayed. You can select one of them or All (in which case the tracks are merged).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Midi Start Time Adjust** | If a Midi file has been selected , this attribute can be used to adjust the synchronisation of the midi file to the song being sequenced in case they are slightly off from each other.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Midi Speed Adjust**      | If a Midi file has been selected , this attribute can be used to adjust the tempo (increase or slow down). It is used to try to match tempos of the songs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Option/Setting | Description |
+| --- | --- |
+| **Type** | How the keys are shown: True Piano (default) or Bars. |
+| **Start MIDI Channel [0-127]** | The lowest key to show (default 60). Start and End set the range of the keyboard: the wider the range, the more keys are drawn. 60 is the ‘Middle C’ key on the piano. |
+| **End MIDI Channel** | The highest key to show (0 to 127, default 72). |
+| **Show Sharps and Flats** | Shows and plays the black keys. On by default. |
+| **Fade notes** | Fades a key while its note lasts. Off by default. |
+| **Track** | The timing track with the notes. |
+| **Vertical Scale** | <p>Height of the keyboard (0 to 100, default 100).</p><p>Has a value curve.</p> |
+| **Horizontal Offset** | Moves the keyboard to the side (0 to 100, default 0). |
 
-Set the source to timing track and select the Track from the list of Timing tracks you have generated in the sequence.
+The colors of the palette are used in this order: white keys, black keys, pressed white keys, pressed black keys, and the lines between the keys.
 
-![](../../.gitbook/assets/base64706f90a114b58098.png)
+## Get the notes into a timing track
+
+You can import the notes from a file, or let xLights find them in the audio.
+
+1. Right-click the name of a timing track and choose **Import Notes**.
+2. Enter a **Track name**.
+3. In **Notes from**, choose **Audacity Timing File**, **Music XML File** or **MIDI File**. If the sequence has audio, you can also choose **Polyphonic Transcription**, which makes xLights find the notes in the song. This takes a while and is not stable: save your sequence first, because xLights can crash.
+4. Choose the **File**. Polyphonic Transcription doesn't need one.
+5. For a Music XML or MIDI file, choose the **Track in the file**. If the notes don't line up with the song, change **Move start (seconds)** and **Length (%)**.
+6. Click **Import**.
+7. In the Piano effect, select the new track in **Track**.
+
+More about this is in [Timing Tracks](../../chapters/chapter-four-sequencer/timing-tracks.md#import-notes).
+
+{% hint style="info" %}
+**iPad:** Add a timing track and choose **Import Notes (MIDI / MusicXML / Audacity)…** as the type. Polyphonic Transcription isn't on the iPad: do it on the desktop, save, and open the sequence on the iPad afterwards.
+{% endhint %}
+
+
+## Type the notes yourself
+
+You can also use any timing track and change its labels. Select the track in **Track**.
+
+![Timing marks labeled C, D, A and G, and the Track setting of the Piano effect](<../../.gitbook/assets/effect-piano-timing-labels.png>)
 
 Then, expand the view so that you can see the labels of the timing track and change the labels to match the required keys. The label can be the key letter or can be the MIDI value of the key.
 
 You can also specify multiple values in one label and accordingly multiple keys will be depressed.
 
-![](../../.gitbook/assets/base64241615b467b5a5cc.png)
+![A timing mark labeled A B G, and the model preview with three keys down](<../../.gitbook/assets/effect-piano-multiple-notes.png>)
 
-You can use a value of C# to depress the C# key , C to depress the C key or multiple values such as C F A to depress three keys.
+You can use a value of C# to depress the C# key, C to depress the C key or multiple values such as C F A to depress three keys.
 
 Multiple key formats are supported:
 
-* 1-127: midi codes
-* C4 or c#4: note and octave
-*   C or C#: notes (assumed to be 4th octave)
+* 0-127: MIDI codes
+* C4 or C#4: note and octave (C4 is Middle C, 60)
+* C or C#: notes (assumed to be 4th octave)
+* Bb or Bb4: a flat instead of a sharp
 
-    Keys are separated by space, comma or colons.
+Capital or small letters both work. Keys are separated by a space, comma, colon or semicolon.
+
+{% hint style="success" %}
+**Tools > Check Sequence** tells you when a Piano effect uses a timing track that is missing or that has no notes.
+{% endhint %}

@@ -1,29 +1,40 @@
 # Rendering
 
+Rendering is the step in which xLights works out the color of every light for every frame of the sequence.
 
+### When rendering happens
+
+* When you add or change an effect, xLights renders that part of the sequence by itself, in the background.
+* Tick **Suspend Render** at the bottom left of the grid to stop this while you make many changes. See [Sequencer](sequencer.md#suspend-render).
+* Press **Esc** to cancel a render that is running.
+* [Render All](render-all.md) renders the whole sequence again.
+
+All platforms, the iPad included, use the same render engine.
 
 ### Render Buffer
 
-The Render Buffer is used to generated Effects data onto. For each Model/Group/Submodel, xLights creates a Rectangular Grid to render effects on to. The size of the buffer depends on the model type and settings. 16 strand by 40 pixels Mega Tree will have a 16x40 render buffer.
+xLights draws each effect onto a render buffer. For each Model/Group/Submodel, xLights creates a rectangular grid to render effects on to. The size of the buffer depends on the model type and settings. A Mega Tree of 16 strands by 40 pixels will have a 16x40 render buffer. The picture shows it lying on its side.
 
-<figure><img src="../../.gitbook/assets/image (6).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (6).png" alt="Render buffer drawn as a grid of pixels, 40 wide and 16 high"><figcaption></figcaption></figure>
 
 The Effect is overlaid onto the render buffer to calculate the color data of the individual pixels or lights.
 
-<figure><img src="../../.gitbook/assets/render1.gif" alt=""><figcaption><p>Matix Render Buffer</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/render1.gif" alt="An effect moving over the render buffer of a matrix"><figcaption><p>Matrix Render Buffer</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/render.gif" alt=""><figcaption><p>Custom Model Render Buffer</p></figcaption></figure>
-
-
+<figure><img src="../../.gitbook/assets/render.gif" alt="An effect moving over the render buffer of a custom model"><figcaption><p>Custom Model Render Buffer</p></figcaption></figure>
 
 ### Group Render Buffer
 
-Default Minimal Grid will Draws a 2D grip over the models in the group and attempt to put each pixel in its own box, Up to the Max Grid Size, Normally 400x400.
+A new group uses **Minimal Grid**. It draws a 2D grid over the models in the group and attempts to put each pixel in its own box, up to the **Max Grid Size** of the group (10 to 4000, default 400, so 400x400).
 
-<figure><img src="https://lh7-rt.googleusercontent.com/slidesz/AGV_vUczyTTS52yvM3s0r22roSTXII8KMXFtsIisgK6_JOQvKRAhHiX905wvuGvDP8yBO5Lum-UbjLGl9rzaET-bOR1fW4sGRMmO_x0cFR49xjeBamL-GypUP5QjdRH3qVWEzC578qELX3UeRoeT9cf04FIf8Hrtsg=s2048?key=1gBjmeJmolgwdkZH-qLraA" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/sequencer-group-render-buffer.png" alt="A grid drawn over all the models of a group, with the pixels falling in its boxes"><figcaption></figcaption></figure>
 
+Minimal Grid is one of several ways to lay out the models of a group in the buffer. Others put the models side by side (**Horizontal Stack**, **Vertical Stack**), on top of each other (**Overlay - Centered**, **Overlay - Scaled**), or give each model its own copy of the effect (**Per Model Default**). Set **Default Layout Mode** and **Max Grid Size** for the group on the Layout tab, or choose another **Render Style** for a single effect in [Layer Settings](layers/layer-settings.md).
 
+{% content-ref url="../chapter-four-tabs/model-groups.md" %}
+[model-groups.md](../chapter-four-tabs/model-groups.md)
+{% endcontent-ref %}
 
 ### Model Rendering Low Level Model
 
-<div data-full-width="true"><figure><img src="../../.gitbook/assets/xLights Rendering.pptx.png" alt=""><figcaption><p>Credit: Keith Westley</p></figcaption></figure></div>
+<div data-full-width="true"><figure><img src="../../.gitbook/assets/xLights Rendering.pptx.png" alt="Flow of low level model rendering, from the effect settings to the channel data"><figcaption><p>Credit: Keith Westley</p></figcaption></figure></div>

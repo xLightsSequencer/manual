@@ -1,62 +1,68 @@
 # New Sequence
 
-To create a new sequence, either use the New Sequence icon, select New Sequence from the File menu or press Ctrl N. The following screen is displayed:
+To create a new sequence, either use the New Sequence icon, select **New Sequence** from the File menu or press **Ctrl+N** (**Cmd+N** on a Mac). The following screen is displayed:
 
-![](<../../../.gitbook/assets/pasted image 0 (5).png>)
+![First page of the new sequence wizard with the buttons Musical Sequence, Animation and Effect Sequence](<../../../.gitbook/assets/new-sequence-wizard.png>)
 
 {% hint style="info" %}
-If you do change your mind about creating a sequence, click on the Don’t Create Sequence button.
+If you do change your mind about creating a sequence, click on the **Don't Create Sequence** button.
+{% endhint %}
+
+{% hint style="info" %}
+**iPad:** the steps are different. See [New sequence on the iPad](#new-sequence-on-the-ipad).
 {% endhint %}
 
 ### Musical Sequence
 
-If creating a music sequence, click on Musical Sequence. A ‘Choose Audio File’ window will open, defaulting to your media directory.
+If creating a music sequence, click on Musical Sequence. A **Choose Audio file** window will open, defaulting to your media directory.
 
-![](../../../.gitbook/assets/base64c280805619ce1406.png)
+You can select one of these types to filter which files can then be selected:
 
-You can select ‘FPP Audio files’ or ‘xLights Audio files’ to filter which file types can then be selected.
+| Type | Files |
+| --- | --- |
+| **FPP Audio Files** | \*.mp3, \*.ogg, \*.m4p, \*.mp4, \*.m4a, \*.aac, \*.wav, \*.flac, \*.wma, \*.au, \*.mkv, \*.mov |
+| **xLights Audio Files** | \*.mp3, \*.ogg, \*.m4p, \*.mp4, \*.avi, \*.wma, \*.au, \*.wav, \*.m4a, \*.mid, \*.mkv, \*.mov, \*.mpg, \*.asf, \*.flv, \*.mpeg, \*.wmv, \*.flac |
+| **xLights Sequence Package** | \*.zip, \*.piz, \*.xsqz. xLights takes the music out of the package and copies it to the ImportedMedia folder in your show folder, together with any alternate audio tracks. |
 
-FPP Audio files: \*.mp3;\*.ogg;\*.m4p;\*.mp4
-
-xLights Audio files: \*.mp3;\*.ogg;\*.m4p;\*.mp4;\*.avi; \*.wma;\*.au;\*.wav;\*.m4a;\*.mid;\*. mkv;\*.mov;\*.mpg; \*.asf; \*.flv;\*.mpeg.
-
-If in doubt, select FPP Audio files.
+If in doubt, select FPP Audio Files.
 
 {% hint style="danger" %}
-The most common supported files on the FFP are .mp3 and .ogg. There is limited support for .mp4 and .m4p files for audio. Constant Bit Rate (CBR) audio works well. Variable Bit Rate(VBR) is quite uncommon.
+The most common supported files on the FPP are .mp3 and .ogg. There is limited support for .mp4 and .m4p files for audio. Constant Bit Rate (CBR) audio works well. Variable Bit Rate (VBR) is quite uncommon.
 {% endhint %}
 
 Select the frames per second (fps) for your sequence.
 
-![](<../../../.gitbook/assets/pasted image 0 (36).png>)
+![Wizard page with the frame rate buttons 40fps (25ms), 20fps (50ms) and Custom](<../../../.gitbook/assets/new-sequence-frame-rate.png>)
 
-The most common one used is 20fps (50ms).
+The most common one used is 20fps (50ms). With 40fps (25ms) movement is smoother, but the files are larger. **Custom** lets you type a frame interval from 10 to 1000 ms.
 
-On the Timing tab you can select one or more of a number of timing bar options, which will generate timing marks automatically (similar to those that can be done via Audacity).
+On the **Timings** tab you can select one or more of a number of timing options, which will generate timing marks automatically (similar to those that can be done via Audacity).
 
-If intending to create an xLights sequence, on the next screen, select the View that you wish to use on the sequencer screen (use the Drop down if the View displayed is not what you require) and then press Quick Start.
+If intending to create an xLights sequence, on the next screen, select the View that you wish to use on the sequencer screen (use the drop-down if the View displayed is not what you require) and then press **Quick Start**. Besides your own views you can choose **All Models**, or **Empty** to start without any models. The view that is selected at first is set with **Default View** in [**Preferences > Sequences**](settings/sequences.md).
 
-![](../../../.gitbook/assets/base64ba39807d3fe0c7f9.png)
+![Wizard page with Select a View, the Quick Start button and the More Options button](<../../../.gitbook/assets/new-sequence-select-view.png>)
 
-The next screen displayed will be the sequencer grid and all the models from the selected View, will be displayed.
+The next screen displayed will be the sequencer grid and all the models from the selected View will be displayed.
 
-![](../../../.gitbook/assets/base641d1cbe887d36d1da.png)
+If you selected **More Options** from the previous screen, then you are presented with this screen.
 
-If you selected More options from the previous screen, then you are presented with this screen.
+![Wizard page Import Data (Optional) with a button for each program and the Skip button](<../../../.gitbook/assets/new-sequence-import-data.png>)
 
-If creating an xLights sequence, at this stage you can select ‘Done’ and import timing marks later (either via the Timings menu or by Right Clicking on the Sequencer menu). Alternatively, you can click on the Timings tab now – this will lead to the Timings menu.
+Use it to bring in a sequence from Light-O-Rama, HLS, Vixen, Glediator or Lynx, or a rendered xLights sequence, as a data layer. See [Data Layers](sequence-settings.md#data-layers).
 
-Press either Skip or click on Done. If you pressed Skip then the following screen is displayed:
+If creating an xLights sequence, at this stage you can select **Done** and import timing marks later (either via the Timings tab of [Sequence Settings](sequence-settings.md#timings) or by right-clicking a timing track in the sequencer). Alternatively, you can click on the **Timings** tab now.
 
-![](../../../.gitbook/assets/base64e12ed32c8c26bcb8.png)
+Press either **Skip** or click on **Done**. If you pressed Skip then the following screen is displayed:
 
-If you click on the Edit Metadata tab, this will lead to the Sequence Settings dialog box. You can Import a Timing Track or click on any of the tabs for the corresponding functionality.
+![Wizard page Other Optional Tasks with the buttons Edit Metadata, Import Timings and Done](<../../../.gitbook/assets/new-sequence-optional-tasks.png>)
 
-Click on Done when complete.
+**Edit Metadata** and **Import Timings** go to the **Meta Data** and **Timings** tabs of the same window. You can also click on any of the tabs for the corresponding functionality. See [Sequence Settings](sequence-settings.md).
+
+Click on **Done** when complete.
 
 At this stage a new empty sequence has been created. You can...
 
-* Select Save to save the sequence in your show directory – you will be prompted for a sequence name.
+* Select Save to save the sequence in your show folder – you will be prompted for a sequence name.
 * Click on the Sequencer tab and continue with
   * Adding models for this sequence to the sequencer view,
   * Creating/adding timing marks
@@ -64,37 +70,60 @@ At this stage a new empty sequence has been created. You can...
   * Playing the sequence
 
 {% hint style="success" %}
-Ensure that you save the sequence prior to exiting to save the work that has been done so far. By default though, the layout and sequencer changes are saved every 3 mins to a backup file i.e. ‘xxx.xbkp’ file in your show directory (where xxx is the name of the sequence).
+Ensure that you save the sequence prior to exiting to save the work that has been done so far. By default though, the sequence changes are saved every 3 minutes to a backup file next to the sequence, ‘xxx.xbkp’ (where xxx is the name of the sequence). A sequence that was never saved is backed up as ‘\_\_.xbkp’ in your show folder. See [Backup and Recovery](backup-and-recovery.md).
 {% endhint %}
 
 ### Animation Sequence
 
-If creating an animation sequence, click on Animation Sequence. No media/audio file is required or requested for.
+If creating an animation sequence, click on **Animation**. No media/audio file is required or requested for. The other steps are the same as for a musical sequence.
 
-The new sequence wizard adds a default timing track for you so the sequence has somewhere to place timing marks from the start.
+The new sequence wizard adds a default timing track for you, called New Timing, so the sequence has somewhere to place timing marks from the start.
 
 ### Effect Sequence
 
-An Effect Sequence is a special sequence type designed for reusable effect overlays that won't interfere with other models on your controllers. Effect sequences are saved as sparse V2 FSEQ files containing only the exact channel ranges used, with no default timing tracks and no view selection. This makes them well suited to short, reusable effects that can be layered on top of other sequences.
+An Effect Sequence is a special sequence type designed for reusable effect overlays that won't interfere with other models on your controllers. Effect sequences are saved as sparse V2 FSEQ files containing only the channel ranges used. This makes them well suited to short, reusable effects that can be layered on top of other sequences.
+
+After you choose the frame rate, the sequence is created straight away, without a view. The **Display Elements** window opens so that you can add only the models that the effect needs.
 
 ### Metronome Timing Track
 
-This option enables you to create a timing track with marks at fixed intervals of your choice e.g every 1 second or every 5 secs. This is especially useful for animation sequences so that you don’t then have to go through and create timing marks manually.
+This option enables you to create a timing track with marks at fixed intervals of your choice, e.g. every 1 second or every 5 seconds. This is especially useful for animation sequences so that you don’t then have to go through and create timing marks manually.
 
-![](../../../.gitbook/assets/base64d9d1301cdc77f1f5.png)
+![Timings tab with the Add Timing Track window open and Metronome chosen as the type](<../../../.gitbook/assets/new-sequence-metronome-type.png>)
 
-Click on Timing and then from the drop down window , select the Metronome option.
+Click on the **Timings** tab, click **New** and then select **Metronome** as the **Type**.
 
-In the popup window select the timing interval between each mark in milli secs ie 1000 for every 1 sec, 5000 for 5 every secs etc.
+In the popup window select the timing interval between each mark in milliseconds, i.e. 1000 for every 1 second, 5000 for every 5 seconds.
 
-![](../../../.gitbook/assets/base64aa7ee647e09995e0.png)
+![Metronome timing window with 5000 milliseconds](<../../../.gitbook/assets/new-sequence-metronome-interval.png>)
 
-It must be a multiple of the base timing selected (ie 50 millisecs if 20fps was selected on the previous screen).
+The interval must be a multiple of the frame interval that you selected earlier (i.e. 50 milliseconds if 20fps was selected). If it isn't, xLights rounds it and tells you. Then give the track a name.
 
-Click on Done when complete. xLights will create a Timing track with timing marks at the specified intervals.
+**Metronome w/ Tags** also puts a label on each mark, and can vary the interval:
 
-The subsequent process is the same as in the Musical Sequence. By default, xLights will create an animated sequence that is 30 seconds in length. To change this , click on File, Sequence Settings and you can change the Sequence Duration.
+| Option | Description |
+| --- | --- |
+| **Interval (ms)** | The time between two marks. |
+| **Vary the interval at random** | Makes the time between marks different each time. **Shortest interval (ms)** sets the lower limit. |
+| **Number the marks from 1 to** | Labels the marks 1, 2, 3 and so on, up to this number, then starts again at 1 (default 4). |
+| **Or use these words** | Labels the marks with your own words instead of numbers. Put a comma between the words. |
+| **Use the labels in random order** | Picks the labels at random. |
 
-![](<../../../.gitbook/assets/image (739).png>)
+Click on **Done** when complete. xLights will create a timing track with timing marks at the specified intervals.
 
-![](<../../../.gitbook/assets/image (816).png>)
+The subsequent process is the same as in the Musical Sequence. By default, xLights will create an animated sequence that is 30 seconds in length. To change this, click on **File > Sequence Settings** and you can change the **Sequence Duration (seconds)**. Click **Set Default** next to it to use that length for new animations and effect sequences.
+
+![File menu with Sequence Settings selected](<../../../.gitbook/assets/file-menu-sequence-settings.png>)
+
+![Info / Media tab of an animation with Sequence Duration (seconds) marked](<../../../.gitbook/assets/sequence-settings-duration.png>)
+
+### New sequence on the iPad
+
+1. In the sequence list, tap **+**.
+2. Choose **Musical**, **Animation** or **Effect**, and tap **Next**.
+3. For **Musical**, tap **Browse…** and choose the music file. Copy it into the show folder when asked, so that the sequence can find it on your other devices. For **Animation** and **Effect**, set the duration (30 seconds at first) and the frame interval: 25, 50 or 100 ms.
+4. Tap **Next**, then **Save…**, and choose the name and the place for the sequence.
+
+A musical sequence gets a frame interval of 50 ms. You can change it later on the **Render** tab of the [Sequence Settings](sequence-settings.md).
+
+There are no steps to choose a view, import data or add timing tracks. Add the models and timing tracks in the sequencer afterward. See [Sequencing on the iPad](../../chapter-seven-ipad/sequencing.md).

@@ -4,7 +4,7 @@
 
 ### LOR to DMX Channel conversion
 
-The following table describes the conversion of a LOR Unit id to a DMX address. As an example, if you have a controller with a Unit id of 03, then when converted to run under DMX, the channel ranges will be 33 to 48.
+The following table shows which DMX address a 16-channel LOR controller gets from its unit ID. For example, a controller with unit ID 03 uses DMX channels 33 to 48.
 
 | LOR Unit ID | DMX Address | LOR Unit ID | DMX Address |
 | ----------- | ----------- | ----------- | ----------- |
@@ -16,7 +16,7 @@ The following table describes the conversion of a LOR Unit id to a DMX address. 
 | 06          | 81          | 16          | 337         |
 | 07          | 97          | 17          | 353         |
 | 08          | 113         | 18          | 369         |
-| 09          | 129         | 29          | 385         |
+| 09          | 129         | 19          | 385         |
 | 0A          | 145         | 1A          | 401         |
 | 0B          | 161         | 1B          | 417         |
 | 0C          | 177         | 1C          | 433         |
@@ -27,158 +27,245 @@ The following table describes the conversion of a LOR Unit id to a DMX address. 
 
 ## Running LOR in DMX mode
 
-The following diagram shows an example of how LOR controllers can be connected in DMX mode. Refer to the table above of Unit IDs to DMX channel conversions.
+You can run LOR controllers that support DMX together with your other DMX lights. xLights then sends DMX instead of the LOR protocol, either through a DMX dongle on your computer or through an E1.31 to DMX bridge on your network.
 
-![](https://lh6.googleusercontent.com/ZnAkRO230t1gqoo\_oKnf70rwFxwfDi66PQRTNIqSFZwPKM-QejOmY4uKxCuHnxdRMZa8KacviV7vF68Kw3oEX\_IDgj\_0ns0WHrzGnW-WPillGrK4ZFDGeYSx9iL278KRv2gHiAL2)
+The following diagram shows an example of how LOR controllers can be connected in DMX mode. The table above shows which DMX address belongs to which unit ID.
 
-![](https://lh5.googleusercontent.com/YneUk4XYocaquvQJ45Lz95Mn-t1cQsWSX4-f1Sf0PRVZrQ8nsh7YbZ3POWv1pro3QaPHINc94556KPVyrRJ2DZII9VwVuZLCIPOnRxvbbgRxyAv4VDdHjh0GtngpwDvzl4QbO0nI)
+![A computer, a DMX dongle, DMX devices and LOR controllers wired in one DMX line](<../.gitbook/assets/lor-dmx-topology.png>)
 
-You must use the LOR hardware utility to set the DMX start address on a LOR controller if the controller doesn’t have on board channel selection. The next diagram shows an example of how LOR controller addresses are set in a DMX universe. The controllers do not need to be physically connected in order of the controllers start address. The controllers can be put in any order.
+If the controller has no switches for its unit ID, use the LOR Hardware utility to set it. This is a Windows program from Light-O-Rama.
 
-![](https://lh5.googleusercontent.com/bwNbH862Xcn265vgIp9p5u2jNRvmQGWUFP6a7\_\_1QU8-5YH60MmcrVzXf64VzbQxDRVa0bOyH-kis5lxri-L6s-uzDj7RRE5BF2BJ9SRNj9Cl8DGEVNQlX049zEfjGIPSeIUeIi-)
+![The LOR Hardware utility](<../.gitbook/assets/lor-hardware-utility.png>)
+
+The next diagram shows an example of the addresses of LOR controllers in a DMX universe. The controllers can be connected in any order. They do not have to follow the order of their start addresses.
+
+![A DMX line with the start address and the last channel of each controller](<../.gitbook/assets/lor-dmx-channel-setup.png>)
 
 ## Converting a LOR sequence and importing into xLights
 
 _This section is based on a video created by Clyde Lindsey._
 
-First ensure that within LOR, all the channels for the controller have been defined and are in sequence. Tools, Channel configuration will display an image similar to the following.
+First make sure that all channels of the controller are defined in LOR and are in sequence. In LOR, **Tools > Channel Configuration** shows a window similar to this one.
 
-![LOR\_CL1.png](https://lh6.googleusercontent.com/ueA25UCiy5Kg3nYFYwDUT4lAwo-okjG5NVRj8HIhSEqUCwDlQ7nCQFPBnH\_nw9sRRRbK8HSMN-NbNGhCKycEmQCQWTga0LpHJQku0L6m-sSzUAXINUGy-znWKjVlHEko9t9dx\_ED)
+![The Channel Configuration window of LOR with the 16 channels of unit 03](<../.gitbook/assets/lor-channel-configuration.png>)
 
-If there are any channels missing use the ‘Add Channels’ function to add the missing (unused) channel.
+If channels are missing, use **Add Channels** to add the missing (unused) channels.
 
-Note that in the image, the Unit id is 03 and the Channels (Circuit) values run from 1 to 16. However, referring to the LOR Unit Id to DMX channel mapping table Unit id 03 corresponds to Channel number 33. If Units prior to Unit 3 have not been defined, then you need to define them so as to ‘utilise’ the missing channels. Use the ‘Insert Device’ function to ‘Insert Device Above’ the current device (Unit 03) as a LOR 16 channel device – Unit id 01. Repeat this step and add another device - Unit id 02.
+In the picture, the unit ID is 03 and the circuits run from 1 to 16. In the table above, unit ID 03 starts at channel 33. If you have no units 01 and 02 in LOR, add them, so that the channels before 33 exist too. Insert a device above unit 03, as a LOR 16 channel device with unit ID 01. Do the same for unit ID 02.
 
-![LOR\_CL3.png](https://lh6.googleusercontent.com/TMsj0Wj7j\_OYfu91NxH1jrX2Cqp71n9fRkOlYdDnfLYolOvE6s87Gzxn7g9VSxzIolpSEHp2qfvBp6tQsyCsSQqQxCOatDg9uX-c8bkPGEpHBk\_SS14OTDWyRLkvQWz8puzxbtPa)
+![The Add Device window of LOR, adding unit 02 as a 16 channel device](<../.gitbook/assets/lor-add-device.png>)
 
-Therefore Channels 1-32 (Unit 1 and 2) have been defined – even if not required in LOR, and channels 33 – 48 belonging to Unit 03 are the ones that we are interested in.
+Channels 1 to 32 (units 01 and 02) are now defined, even if you do not use them in LOR. Channels 33 to 48 belong to unit 03 and are the ones we need.
 
-![LOR\_CL4.png](https://lh3.googleusercontent.com/nylhTMxJt0jpgb4f4vJmQZ5Ej-PqowQGcC6JVeM6LRf166NhBzEn8vfkzCVWAM4YF0Wn-0T0eLm6Wt1PEZBrArelabYrKf6sNLh5wuV8FiF6k11tGIFcfCW4g0kbNJlopYhu04zY)
+![The LOR sequence with units 01 and 02 above unit 03, and the Channel Settings window](<../.gitbook/assets/lor-channel-settings.png>)
 
-On the xLights setup screen, the corresponding channels must be defined.
+{% hint style="info" %}
+The channel numbers must match if you use a data layer or **Tools > Convert**, or if xLights must control the LOR controllers directly. If you only use **Import Effects**, you match the channels by name and the numbers do not matter.
+{% endhint %}
 
-You can define it as a USB, with a network type of LOR, and set up the COM port (obtained from the LOR device manager) and you will need to try different baud rates.
+### Controller definition
 
-![](<../.gitbook/assets/image (49).png>)
+Next, define the same channels in xLights. You do this on the **Controllers** page of the **Layout** tab.
 
-However, there is sometimes a lag associated with the sequence when you use this option.
+{% hint style="info" %}
+**iPad:** The iPad can import LOR sequences, but it cannot send to a LOR or DMX adapter. Use an E1.31 to DMX bridge on your network, or an FPP, or run the show from a computer.
+{% endhint %}
 
-It is preferable to use a controller as an E131 to DMX bridge if possible and then define the channels as E131.
+#### With a USB adapter
 
-![LOR\_CL6.png](../.gitbook/assets/2022-08-02\_00h32\_30.png)
+1. Click **Add** and choose **Add DMX/LOR/DLight/Renard**.
+2. Set **Protocol** to **LOR**.
+3. Set **Port** to the port of your adapter.
+4. Set **Speed** to the speed that your LOR network uses. If you do not know it, try the speeds one by one.
+5. Set **Channels** to the number of channels, here 48 or more. The picture below still shows 512, the number that a new controller starts with.
 
+{% tabs %}
+{% tab title="Windows" %}
 
+The ports are named COM1, COM2 and so on. Device Manager in Windows shows the number of your adapter under **Ports (COM & LPT)**.
+{% endtab %}
 
-For the three devices were defined in LOR, only 48 channels need to be defined, but to preserve a buffer for future use, an extra 16 channels corresponding to an additional LOR device, (i.e. a total of 64 channels) will be defined in Universe 1 as E1.31.
+{% tab title="Mac" %}
+
+Plug in the adapter first. Its name starts with `/dev/cu.`.
+{% endtab %}
+
+{% tab title="Linux" %}
+
+Plug in the adapter first. The names of USB adapters usually start with `/dev/ttyUSB` or `/dev/ttyACM`.
+{% endtab %}
+{% endtabs %}
+
+![A LOR controller on COM3 in the list of controllers, with its settings](<../.gitbook/assets/lor-serial-controller.png>)
+
+Some LOR setups lag behind the music this way, because the line is too slow for all the channels. You can then:
+
+* Set **Protocol** to **LOR Optimised**. It sends less data. Set **Devices** to the number of LOR controllers you have. Then set the **Device Type**, the number of channels and the **Unit ID** of each one, as they are on the real controllers.
+* Use an E1.31 to DMX bridge, as described next, and run the LOR controllers in DMX mode.
+
+See [USB Controller](../chapters/chapter-four-set-up/lighting-networks/usb-controller.md) for all the settings, also those of [LOR Optimised](../chapters/chapter-four-set-up/lighting-networks/usb-controller.md#lor-optimised).
+
+#### With an E1.31 to DMX bridge
+
+This is the better choice if you can use it.
+
+1. Click **Add** and choose **Add E1.31/ArtNET/DDP**.
+2. Set **IP Address** to the address of the bridge, and **Protocol** to **E131**.
+3. Set the universe and the number of channels.
+
+![An E1.31 controller in the list of controllers, with its settings](<../.gitbook/assets/lor-e131-controller.png>)
+
+The three devices in this example need 48 channels. We use 64 channels in universe 1, so that there is room for one more LOR controller later.
 
 ### Model definition
 
-Next create a new Model definition that matches the LOR Channels of Unit 03.
+Next, create models that match the LOR channels of unit 03.
 
-![LOR\_CL7.png](https://lh4.googleusercontent.com/kXBZix47UelIC-eQuCywyajeQ78xlkDuiR\_okYsJF3Yjf8azVXX0F7zEd\_A3dhpzOx3hJvtAj2wvF\_0PTR\_Y-HacEKGpbzsHFHc132Mg6atkjmAu2iZhMpvME1Vnd9IqN1tV4yHf)
+![The settings of the model Small Tree 1 in xLights, with one string, one light and start channel 33](<../.gitbook/assets/lor-model-small-tree.png>)
 
-Let’s say that this was 16 single channels Trees. In that case create a model ‘Small Tree 1’, with 1 channel. The start channel must be set to 33 (not 1) as this corresponds to the 1st channel of Unit 3.
+Let's say that these are 16 small trees with one channel each. On the **Layout** tab, add a tree and set it up like this:
 
-Then you can copy the model, update the name (Small Tree 2) and change the starting channel to 34 and repeat this for all 16 channels, increasing the start channel by 1 each time until the last one is 48.
+| Setting | Value |
+| --- | --- |
+| **Name** | Small Tree 1 |
+| **String Type** | **Single Color** |
+| **# Strings** | 1 |
+| **Lights/String** | 1 |
+| **Strands/String** | 1 |
+| **Controller** | **Use Start Channel** |
+| **Start Channel** | 33 |
+
+Set **String Type** first. Until you do, **Lights/String** is called **Nodes/String**. You can only change **Start Channel** when **Controller** is set to **Use Start Channel**.
+
+The start channel is 33 and not 1, because 33 is the first channel of unit 03.
+
+Then copy the model, change the name to Small Tree 2 and set its start channel to 34. Repeat this for all 16 channels. The last one has start channel 48.
 
 {% hint style="success" %}
-If within the LOR Unit 03 definition, there are unused channels, you do not have to create a model for that channel or channel range. For example, let’s say within Unit 03, channels 10-14 are not used. In which case, you would create 9 Trees (1 -9), and then another 2 trees (for 15-16). This is different to the setup tab where you must cover the entire range of channels from 1 onwards.
+If unit 03 has channels that you do not use, you do not need a model for them. For example, if channels 10 to 14 of unit 03 are not used, create 9 trees for channels 1 to 9 and 2 trees for channels 15 and 16. The last two have start channels 47 and 48. This is different for the controller. There you must cover the whole range of channels from 1 onwards.
 {% endhint %}
 
-The next step is to use the Layout tab to align the models (the Trees) as required. Save the model definition.
+Move the trees to the right places in the layout preview, and click **Save**.
 
 ### Import sequence data
 
-Create a new music sequence, add timing tracks and add the models you have defined to the sequencer tab.
+Create a new musical sequence, add timing tracks if you want them, and add the models to it. See [New Sequence](../chapters/chapter-five-menus/file/new-sequence.md).
 
-Using the Import, Import Effects menu, change the ‘Import file’ file to LOR Music Sequence - LMS, navigate to where the LOR LMS file is and select the file to Import.
+Choose **Import > Import Effects**. Go to the folder with your LOR sequence. In the list of file types, choose **LOR Music Sequences (\*.lms)**, select the file and open it.
 
-![](<../.gitbook/assets/image (628).png>)
+![The window to choose a file to import, with the file type LOR Music Sequences marked](<../.gitbook/assets/image (628).png>)
 
-On the Map Channels dialog, all the xLights models will appear on the left hand side and all the LOR Channels on the right side.
+xLights can import these LOR files:
 
-![](<../.gitbook/assets/image (456).png>)
+| File | Made by |
+| --- | --- |
+| .lms | LOR music sequences |
+| .las | LOR animation sequences |
+| .lpe | LOR Pixel Editor |
+| .loredit | LOR S5. Faces in the sequence also become timing tracks for lip sync. |
+| .sup | SuperStar |
 
-Do not select the Map by Strand/CCR option in this case.
+The **Import Effects** window opens. Your xLights models are on the left. The LOR channels are on the right.
 
-Highlight the 'Map To' Cell – in line with the model name. Double Click the LOR model name (as identified by the labels in LOR) in the right 'Available' list. You can also drag and drop channels from the 'Available' list to the 'Map To' column. Repeat this for all the channels.
+![The Import Effects window with xLights models on the left and LOR channels on the right, nothing mapped yet](<../.gitbook/assets/lor-import-unmapped.png>)
 
-When Done, Save the mapping first, so that you can re-use it later.
+Leave **Map strands and CCR ribbons** off for this example.
 
-![](<../.gitbook/assets/image (199).png>)
+1. Click the row of a model.
+2. Double-click the LOR channel for it in the list on the right. You can also drag the channel to the row.
+3. Repeat this for all the models.
 
-Click OK to start the process.
+The pictures are from a show with pixel arches. There, each LOR channel goes to one node of an arch instead of to a whole model.
 
-![](<../.gitbook/assets/image (1055).png>)
+**Auto Map** fills in everything that has the same name in both. If your xLights models have the names of your LOR channels, this saves a lot of work. The other options are described in [Import](../chapters/chapter-five-menus/import.md).
 
-Double Click the model name and then double click the stand name to see the effects on the nodes.
+When you are done, click **Save Map...** first, so that you can use the mapping again for your other sequences. Use **Load Map...** to open it. The file type can stay on **Text Mapping (\*.xmap)**.
 
-![](<../.gitbook/assets/image (1002).png>)
+Click **Import** to start.
 
-Click on the Render All icon and play the sequence.
+![The Import Effects window with the nodes of an arch mapped to LOR channels and the Import button marked](<../.gitbook/assets/lor-import-mapped.png>)
 
-![](<../.gitbook/assets/image (1016).png>)
+Hold **Shift** and double-click the name of a model in the sequencer to see its strands. Double-click a strand to see the effects on its nodes.
 
-{% hint style="success" %}
-**If you were importing data from a Singing face where your model has multiple channels, then you need to double click in the Channel column, but against the node row instead.**
+![The nodes of the model Arch1 in the sequencer with the imported effects](<../.gitbook/assets/lor-imported-node-effects.png>)
+
+Click **Render All** in the toolbar and play the sequence.
+
+![The Render All button, marked, to the right of the save buttons](<../.gitbook/assets/lor-render-all.png>)
+
+{% hint style="info" %}
+**iPad:** Choose **Tools > Import Effects...** in an open sequence. See [Import Effects](../chapters/chapter-seven-ipad/sequencing.md#import-effects). The iPad cannot read .xmap files from a computer. It uses its own mapping files.
 {% endhint %}
 
 {% hint style="success" %}
-**The Convert tab has an option to ‘convert a LOR sequence file with a ‘Show verbose Channel map’ setting that will provide details of the LOR to xLights channel mappings . You can simulate a conversion and review the mapping details first.**
+**If you import a singing face and your model has several channels, map the channels to the rows of the nodes, not to the row of the model.** Click the arrow in front of the model, and then the one in front of the strand, to see the nodes.
 {% endhint %}
 
-Instead of using the Import tab to import the data as an editable effect, you can also import the data as a Data Layer. The process is much more efficient, however you cannot directly edit the data after your have imported it. That option has also been described in this chapter.
+{% hint style="success" %}
+**Tools > Convert** can show you which xLights channel each LOR channel becomes. Turn on **List every channel in the messages (LOR and HLS files)** and convert the file once. See [Convert](../chapters/chapter-five-menus/tools/convert.md).
+{% endhint %}
+
+### Use a data layer instead
+
+You can also bring in the LOR data as a data layer. This is quicker, because you do not map anything. But you cannot edit the data afterwards, and the channel numbers in LOR and xLights must match.
+
+Open **File > Sequence Settings**, go to **Data Layers** and click **Import**. See [Sequence Settings](../chapters/chapter-five-menus/file/sequence-settings.md).
 
 ## Common Scenarios
 
 ### Scenario 1
 
-A user is still using LOR for 8 controllers this year. How should he set them up ? Should he run it in DMX if the controller support DMX?
+**A user still has 8 LOR controllers this year. How should they be set up? Should they run in DMX mode if they support it?**
 
-The general rule is that you can do 96 channels of LOR with xLights if the LOR controllers are in LOR mode. In this case, put the LOR controllers in DMX mode and then xLights can do it all. The user can can import all the LOR sequences, schedule them play them, edit them, etc.
+If the controllers support DMX, that is the simplest choice. Put them in DMX mode, and xLights can run everything. You can import your LOR sequences, edit them and play them.
+
+You can also leave them in LOR mode. The number of channels is then limited by the speed of the LOR line. With the **LOR** protocol, 48 channels at 57600 or 96 channels at 115200 is a safe number. 8 controllers of 16 channels have 128 channels, so use **LOR Optimised** in that case.
 
 ### Scenario 2
 
-A user has an E682 and an E6804 running pixels and 2 CMB16 and 1 CMB24 controllers. How should they be configured and connected ? Is a cross over cable required?
+**A user has an E682 and an E6804 that run pixels, and 2 CMB16 and 1 CMB24 controllers. How should they be set up and connected? Is a crossover cable needed?**
 
-Plug in the USB, same com port that would be used, if running it from LOR. No crossover cable is required if running from a LOR network. On the setup screen, add LOR channels via USB device. Put in at least 48 channels. Set the com port as required. After the LOR USB row, add in universes of 510 for the E68x controllers.
+Plug in the USB adapter. Use the same port that LOR uses. You do not need a crossover cable on a LOR network.
+
+Add a controller with **Add DMX/LOR/DLight/Renard** and set **Protocol** to **LOR**. Set **Channels** to at least 56, which is 16 + 16 + 24. Set the **Port**. Below it, add the E68x controllers with **Add E1.31/ArtNET/DDP**, with universes of 510 channels.
 
 ### Scenario 3
 
-A user is using comm4 and the USB to ethernet dongle. How should they be configured?
+**A user has the LOR USB adapter on COM4. How should it be set up?**
 
-Network Type – LOR, Port – COM4, Baud rate – 57600, Num channels (160 as example).
+| Setting | Value |
+| --- | --- |
+| **Protocol** | LOR |
+| **Port** | COM4 |
+| **Speed** | 57600 |
+| **Channels** | 48, for example, which is 3 controllers of 16 channels |
 
-Note: Baud Rate of 250000 is for DMX only.
+A speed of 250000 is for DMX. For DMX, xLights sets the speed for you.
+
+On a Mac or on Linux, the port has another name. See [With a USB adapter](#with-a-usb-adapter).
 
 ### Scenario 4
 
-A user is setup is a mixture of LOR and DMX Channels i.e. intermixed LOR -DMX-LOR-DMX.
-
-LOR Controller 1, LOR Controller 2, LOR Controller 3, DMX Universe 1 ch. 1-126,
-
-LOR Controller 4, LOR Controller 5, DMX Universe 1 ch. 127-183.
-
-How should this be configured?
+**A user has LOR and DMX channels mixed: LOR controllers 1, 2 and 3, then DMX universe 1 channels 1 to 126, then LOR controllers 4 and 5, then DMX universe 1 channels 127 to 183. How should this be set up?**
 
 #### Option 1
 
-Use Universe 1 for all the LOR and DMX channels.
+Run the LOR controllers in DMX mode and use universe 1 for everything.
 
-Since the DMX is already set (channels 1-183), add an LOR entry with Universe 1 starting at 184 until the last channel for controller #5 (16 x 5 = 90), for a total of 274 total channels. You can 'reserve' additional channels should you need them later upto 510/512.
+The DMX channels are 1 to 183. Put the LOR controllers after them. In the table at the top of this page, the first free address after 183 is 193, which is unit ID 0D. The five controllers have 5 x 16 = 80 channels. With unit IDs 0D, 0E, 0F, 10 and 11 they use channels 193 to 272, so the universe needs 272 channels. You can reserve more channels for later, up to 510 or 512.
 
 #### Option 2
 
-Keep it simple with DMX - Universe 1, LOR - Universe 2 and then start with Universe 3 with the RGB controllers.
+Keep them apart: DMX in universe 1, LOR in universe 2, and the RGB controllers from universe 3 onwards.
 
 {% hint style="success" %}
-All the channels in LOR must be mapped exactly including blank ones in between. Setup your AC LOR channels first in XL4 and then start with your first prop in the same order as your LOR sequences. Otherwise the convert process will indicate that channels are unmapped.
+**Tools > Convert** needs every LOR channel in xLights, including the empty ones in between. Put your LOR controllers first in the list of controllers, and then your other controllers in the same order as in your LOR sequences. Otherwise the messages say that channels are not mapped.
 {% endhint %}
 
 {% hint style="success" %}
-LMS to xLights XML via Import Effects is done via model mapping so channel numbers don't matter. However, if using the LMS to xLights via Data Layer import option, channel numbers need to match models between LMS and xLights configurations.
+**Import > Import Effects** maps by model, so the channel numbers do not matter. A data layer uses the channel numbers, so they must be the same in LOR and in xLights.
 {% endhint %}
 
 {% hint style="success" %}
-When importing timing grids, xLights searches the LMS file for a section called \<timingGrids> which needs to contain a subsection called \<timingGrid> which must contain an attribute called "type=freeform". So, in case you can't import a LOR timing grid, you can open your LMS file in any editor that can view XML in a nice format like, Notepad++, and search for some of those terms to see why your timing grids aren't found inside the file.
+When importing timing grids, xLights searches the LMS file for a section called \<timingGrids> with a subsection called \<timingGrid> that has the attribute type="freeform". If you can't import a LOR timing grid, open the LMS file in an editor that shows XML, such as Notepad++ on Windows, and search for these terms.
 {% endhint %}

@@ -4,19 +4,28 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (212).png>)
 
-![](<../../.gitbook/assets/image (61).png>)
+![Settings of the Curtain effect](<../../.gitbook/assets/effect-curtain-settings.png>)
 
 The Curtain effect creates a color transition of one or more colors across the face of a model depicting a curtain opening or closing based on the options selected.
 
 Used most effectively on models such as a mega tree, a matrix, whole house or grouped arches. Can also be used on singular items such as each arch.
 
-| **Option/Settings** | Description                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Curtain edge**    | <p>Denotes how the curtain edge will come together (i.e. close) or open – depending on the ‘Effect’ setting value.</p><p></p><p>Examples: </p><p>Center – Two curtains will move from the outside to the inside (center) of the model or from the inside (center) to the outside of the model. </p><p>Bottom – The curtain sweep will be from the top, closing or opening out towards the bottom.</p> |
-| **Effect**          | Denotes whether the curtain should open, close, open then close or close then open. Used in conjunction with the curtain edge direction.                                                                                                                                                                                                                                                              |
-| **Swag Width**      | <p>Defines the curve of the curtain effect. A value of zero will depict a straight curtain edge. A value of 10 will depict a curved curtain edge with a sweeping drop. </p><p>Can be adjusted via the Value Curves options.</p>                                                                                                                                                                       |
-| **Swag Speed**      | <p>Defines the speed at which the curtains will close or open. </p><p>Can be adjusted via the Value Curves options.</p>                                                                                                                                                                                                                                                                               |
-| **Repeat**          | If true, the the action will repeat multiple times. If false, it only happens once.                                                                                                                                                                                                                                                                                                                   |
+| **Option/Settings** | Description |
+| ------------------- | ----------- |
+| **Curtain Edge** | Where the edge of the curtain ends up when it is closed (default **left**). See the table below. |
+| **Effect** | Denotes whether the curtain should **open** (default), **close**, **open then close** or **close then open**. With **open** the model starts covered. |
+| **Swag Width** | Defines the curve of the curtain effect (0 to 10, default 3). A value of zero will depict a straight curtain edge. A value of 10 will depict a curved curtain edge with a sweeping drop. Has a value curve. |
+| **Swag Speed** | Defines the speed at which the curtains close or open (0 to 10.0, default 1.0). At 1.0 the movement takes the whole effect. A higher value finishes earlier, and a value below 1.0 doesn't finish. Has a value curve. |
+| **Repeat** | If ticked, the movement starts again each time it finishes, so **Swag Speed** is the number of times it runs. If not, it only happens once. |
+
+| Curtain Edge | How the curtain hangs |
+| ------------ | --------------------- |
+| **left** | One curtain that hangs from the right side and closes toward the left. |
+| **center** | Two curtains that hang from the left and right sides and meet in the center. |
+| **right** | One curtain that hangs from the left side and closes toward the right. |
+| **bottom** | One curtain that closes from the top toward the bottom. |
+| **middle** | Two curtains that close from the top and bottom and meet in the middle. |
+| **top** | One curtain that closes from the bottom toward the top. |
 
 {% hint style="success" %}
 You can use the curtain effect layered with any other effect as a mask to reveal the other effect.

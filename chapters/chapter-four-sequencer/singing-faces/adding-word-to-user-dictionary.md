@@ -1,67 +1,77 @@
 # Adding Word to User Dictionary
 
-{% hint style="warning" %}
-This is an advance method, It is recommended to use the User Lyric Dictionary Dialog instead.&#x20;
+xLights uses dictionaries to break down the words of your lyrics into phonemes (the sounds of a word). Names, slang and made-up words may be missing. A word that is missing gets no phonemes, so the face keeps its mouth still. You can add such words to your own dictionary.
+
+## Adding a word
+
+Select **Tools > User Lyric Dictionary**. The **Lyric Dictionary** window opens.
+
+![Lyric Dictionary window with a new word and words added before](<../../../.gitbook/assets/sequencer-lyric-dictionary.png>)
+
+1. Type the new word in **Word**.
+2. In **Sounds like**, type one or more words that xLights knows and that together sound like the new word, with a space between them. In the picture, 'zoo black' is used for the made-up word 'zorblax'. The sounds appear after **Phonemes**.
+3. Click **Add**. The word appears under **Your words**.
+4. If you know the phonemes, you can type them yourself. Double-click the phonemes of the word under **Your words** and change them. You can leave **Sounds like** empty in that case.
+5. Click **Save**. If **Save** is grayed out, the phonemes of a word are missing or wrong.
+
+{% hint style="info" %}
+**iPad:** Open your show folder, then go to **Tools > User Lyric Dictionary…** and tap **+**. Enter the word and its phonemes, with a space between the phonemes, and tap **Done**. Then tap **Save**. The iPad has no **Sounds like** box, so you need to know the phonemes.
 {% endhint %}
 
-{% content-ref url="../../chapter-five-menus/tools/" %}
-[tools](../../chapter-five-menus/tools/)
-{% endcontent-ref %}
+The new word works right away. Go back to the timing track, right-click the word and select **Breakdown Word** (on the iPad, touch and hold it and select **Breakdown This Word**). The image shows the result after adding the word 'zorblax'.
+
+![Phonemes below a word that was added to the dictionary](<../../../.gitbook/assets/sequencer-user-word-phonemes.png>)
+
+If xLights already knows the word, it asks whether to use your own phonemes instead. This is how you change the way a word is broken down.
+
+To change a word later, double-click its phonemes under **Your words**. To remove words, select them and click **Delete**. On the iPad, tap a word to change it, or swipe to delete it. Click **Save** when you are done.
+
+{% hint style="info" %}
+Phonemes are written with a space between them. For example, 'sleigh' is S L EY1. The number after a vowel tells how strongly it is spoken.
+{% endhint %}
 
 ## User Dictionary File Location
 
-The standard\_library and extended\_library are built-in dictionaries which contain information that assist xLights in converting each word into phonemes. Each word in the dictionary is listed with its associated phonemes. As xLights proceeds with the breakdown process there may occasionally be a word that it cannot find in these dictionary files. When this happens there is a simple process to add that word to the user\_dictionary.
+Your words are saved in a file with the name user_dictionary in your show folder. It is part of your show, so it is there on every computer that uses this show folder.
 
-When xLights is first installed, this file is located in this folder:  C:\Program Files\xLights\  This folder is the default folder that xLights is installed into. This can change if you decide to install xLights somewhere else.
+The other dictionaries, standard_dictionary and extended_dictionary, come with xLights. Don't change them, because they are replaced each time you install a new version. If you have a dictionary file with one of these names in your show folder, xLights uses that one instead of its own.
 
-To keep this file from being overwritten in future installs you should move the user\_dictionary file to the folder where you store your sequences.
+To look at them:
 
-The user\_dictionary can be moved to the Show Directory and xLights will read it from there. If you do this xLights will load the user\_dictionary in the show directory and skip the user\_dictionary in Program Files.&#x20;
+* **Windows:** They are in the dictionaries folder, in the folder where xLights is installed. This is normally C:\Program Files\xLights.
+* **Mac and iPad:** They are inside the xLights app.
+* **Linux:** They are in the share/xLights/dictionaries folder, in the folder where xLights is installed. This is normally /usr.
 
 ## Editing the User Dictionary
 
-The user\_dictionary is a simple text file which can be edited by using a text editor such as windows notepad or any other text editor, such as Notepad++, to open this file. This is only dictionary file that you should make any additions to because the other two files will be overwritten each time xLights is installed. When you first open the user\_dictionary file it will contain the information shown below.
+{% hint style="warning" %}
+This is an advanced method. It is recommended to use the **Lyric Dictionary** window instead.
+{% endhint %}
 
-![](<../../../.gitbook/assets/pasted image 0 (21).png>)
+If you have a long list of words, you can edit the file itself. The user_dictionary file is a simple text file without an extension. Open it with a text editor, such as Notepad on Windows or TextEdit on a Mac, and save it as plain text. If your show folder doesn't have the file yet, add one word in the **Lyric Dictionary** window first.
 
-Before continuing, create a text file containing all the words that xLights did not have an associated  phoneme breakdown created. Name this something easily identifiable, such as ‘missing words.txt’ and put it in the same folder as the sequences. There is no special formatting, just a list of words, one per line, is required. One thing to note here is that if you have any hyphenated words such as ‘screa-um’ you should break the word into two words such as ‘screa’ and ‘um’’ for this list.
+Each line has one word, followed by its phonemes. Put spaces between them, not tabs. Lines that start with ## are comments. If you save in the **Lyric Dictionary** window later, xLights writes the file again without your comments.
 
-Then in your internet browser open to the following webpage… [http://www.speech.cs.cmu.edu/tools/lextool.html](http://www.speech.cs.cmu.edu/tools/lextool.html) as shown here:
+```
+WOWZA  W AW1 Z AH0
+SLEIGH  S L EY1
+```
 
-![](<../../../.gitbook/assets/pasted image 0 (22).png>)
+A word with a hyphen, such as 'screa-um', can be added as it is. If xLights doesn't find the whole word, it looks up the parts, 'screa' and 'um'.
 
-Then click the ‘'Choose File' button and browse to find the file you created or enter this name into the file box.
+## Dictionaries for other languages
 
-Then click the 'Compile' button.
+xLights comes with English dictionaries only. To break down lyrics in another language, you need two text files for that language, without an extension and saved as UTF-8:
 
-Once the processing has completed another web page will appear similar to this:
+| File                                   | What is in it                                                                                    | Example of a line               |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------- |
+| The language, then \_dictionary        | The words of the language, each with its sounds                                                  | BONJOUR  FR_B FR_ON FR_J FR_OU FR_R |
+| The language, then \_phoneme\_mapping | The sounds of the language, each with its mouth shape: AI, E, etc, FV, L, MBP, O, U or WQ | FR_B MBP                        |
 
-![](<../../../.gitbook/assets/pasted image 0 (23).png>)
+For French, for example, the files are french_dictionary and french_phoneme_mapping. Put both in your show folder, in a media folder, or in a folder named dictionaries inside one of these.
 
-Click the work 'link'
+The right-click menus of the timing track then let you select the language for **Breakdown Words** and **Breakdown Word**. **Automatic** finds the language of each phrase by itself. Your own user_dictionary is used first in every language.
 
-Another web page similar to this will appear.
-
-![](<../../../.gitbook/assets/pasted image 0 (24).png>)
-
-Here click the file with the .dict extension such as 0548.dict, then a web page will appear with the words and their phoneme breakdown as shown below.
-
-![](<../../../.gitbook/assets/pasted image 0 (25).png>)
-
-Before following the rest of this process, close the current sequence and exit xLights.
-
-If your user\_dictionary is not open, open it now. Highlight and copy this list and paste it into your open user\_dictionary and save the newly modified file. There is a small bug in xLights at the time this document was written which you need to compensate for. After pasting in the newly added words do a search and replace with a ‘ ‘ (space) for any ‘tab’ characters in the user\_dictionary. Between the "word" and the "phonemes" requires two spaces ('  ') and one space(' ') is required between phonemes.
-
-![](<../../../.gitbook/assets/image (1104).png>)
-
-
-
-This process will work for one to how ever many words that you have. But if you just want to quickly check one word past the following link into your browser.
-
-[http://www.speech.cs.cmu.edu/cgi-bin/cmudict](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)
-
-This is the online CMU Pronouncing Dictionary. Here you will look up each word that Papagayo did not find in its dictionaries. Let’s take the first word 'ooky'. There is a box below the title ‘Look up the pronunciation for a word or a sentence in CMUdict (v. 0.7a)’ where you will enter this word. Then click the 'Pronounce it!’ button. If a red dot appears with the phrase ‘not in dictionary; consider using the LOGIOS tool discussed above, which is able to generate missing pronunciations by rule.’ Then you need to click the ‘LOGIOS’ link which takes you to the previously discussed web page.
-
-Now that you have updated the user dictionary you should reopen xLights and load the previously saved sequence and find the newly added dictionary words and do a right click ‘Breakdown Word’ for the missing phonemes.  The image now shows the results after adding the word ‘honkey’ to the user\_dictionary file.
-
-![](<../../../.gitbook/assets/pasted image 0 (26).png>)
+{% hint style="info" %}
+**iPad:** You can't select a language on the iPad. It always breaks down words in English. Your own words in user_dictionary do work.
+{% endhint %}

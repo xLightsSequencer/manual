@@ -4,17 +4,17 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (162).png>)
 
-![](<../../.gitbook/assets/image (457).png>)
+![Lines settings with the default values](<../../.gitbook/assets/effect-lines-settings.png>)
 
-This is the Lines effect. It was inspired by the Mystify Screensaver in Windows.
+The Lines effect draws lines between points that move around and bounce off the edges of the model. It was inspired by the Mystify Screensaver in Windows. Each line uses the next color of the palette.
 
-The settings accept fractional (float) values, allowing finer control and more variation in the line movement.
+**Speed** accepts fractional values, such as 1.5, allowing finer control of the line movement. The other sliders use whole numbers.
 
-| Option/Settings | Description                            |
-| --------------- | -------------------------------------- |
-| **Lines**       | Number of lines.                       |
-| **Points**      | Number of points on each line.         |
-| **Thickness**   | Thickness of each line.                |
-| **Speed**       | Speed of each line.                    |
-| **Tails**       | Adds "tails" as the line moves around. |
-| **Fade Tails**  | Sets if tails fade away                |
+| Option/Settings | Description |
+| --- | --- |
+| **Lines** | Number of lines (1 to 20, default 2). |
+| **Points** | Number of points on each line (2 to 6, default 3). With 3 or more points the line is a closed shape, such as a triangle. |
+| **Thickness** | Thickness of each line (1 to 10, default 1). Has a value curve. |
+| **Speed** | Speed of each line (0.0 to 10.0, default 1.0). Has a value curve. |
+| **Trails** | Number of copies of the line that follow behind it as it moves around (0 to 10, default 0). |
+| **Fade Trails** | When enabled (default), the older trails fade out. When disabled, all trails have the full brightness. |

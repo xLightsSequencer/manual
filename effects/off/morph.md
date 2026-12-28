@@ -8,51 +8,98 @@
 
 {% tabs %}
 {% tab title="Start" %}
-![](<../../.gitbook/assets/image (756).png>)
+![Morph settings, Start tab](<../../.gitbook/assets/effect-morph-start.png>)
 {% endtab %}
 
 {% tab title="End" %}
-![](<../../.gitbook/assets/image (723).png>)
+![Morph settings, End tab](<../../.gitbook/assets/effect-morph-end.png>)
 {% endtab %}
 
 {% tab title="Options" %}
-![](<../../.gitbook/assets/image (314).png>)
+![Morph settings, Options tab, with Auto Repeat and the Swap Start and End button](<../../.gitbook/assets/effect-morph-options.png>)
 {% endtab %}
 {% endtabs %}
 
 The Morph effect creates a Movement across a model of one or many strands of lights with a head and tail. The Morph effect looks best on mega trees, arches and matrix models but is not limited to those models.
 
-In the Color selection there can be from 1 to 8 colors used for the morph. The color selection is from left to right. If one color is selected the whole morph will be that color. If two colors are selected the Head will be set to the first selected color and the Tail with the second selected color.
+In the Color selection there can be from 1 to 8 colors used for the morph. The color selection is from left to right.
 
-If three colors are selected the Head will morph from color1 to color2 then will morph to Color 3. If more than 3 colors are selected then the tail will continue to morph from color3 to color4 to color 5 to color 6. Note if you only want the tail to morph then set color1 and color2 to the same color. If a color gradient color is used then the color morphing can be almost infinite.
+| Colors selected | Head | Tail |
+| --- | --- | --- |
+| 1 | Color 1 | Color 1 |
+| 2 | Color 1 | Color 2 |
+| 3 | Color 1 | Changes from color 2 to color 3 |
+| 4 or more | Changes from color 1 to color 2 | Changes from color 3 to color 4, and on through the other colors |
 
-A morph can start anywhere and end anywhere on a model. The starting and ending locations are specified by the X,Y coordinates on the Start/End tabs.
+If you select four or more colors and only want the tail to change color, then set color 1 and color 2 to the same color. If a color gradient color is used then the color morphing can be almost infinite.
 
-| Option/Setting                                                        | Description                                                                                                                                                                           |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Start : X1a**                                                       | Defines the first lateral position starting point (0 is bottom).                                                                                                                      |
-| **Start : Y1a**                                                       | Defines the first vertical position starting point (0 is left).                                                                                                                       |
-| **Start : X1b**                                                       | Defines the second lateral position starting point (100 is top).                                                                                                                      |
-| **Start : Y1b**                                                       | Defines the second vertical position starting point (100 is right)                                                                                                                    |
-| **Start : Head Length**                                               | Defines how long the head will be and is depicted by the head effect on the grid.                                                                                                     |
-| **Start : Link Points**                                               | Enabling this option will cause the X,Y B points to be linked to the X,Y A points.                                                                                                    |
-| <p><strong>Morph</strong></p><p><strong>Quickset Options</strong></p> | These options allow the user to quickly choose a commonly used morph type and direction. These are customizable after they are selected.                                              |
-| **End : X2a**                                                         | Ending position 2 on the horizontal axis (100 is top).                                                                                                                                |
-| **End : Y2a**                                                         | Ending position 2 on the vertical axis.                                                                                                                                               |
-| **End : X2a**                                                         | Ending position 2 on the horizontal axis.                                                                                                                                             |
-| **End : Y2b**                                                         | Ending position 2 on the vertical axis.                                                                                                                                               |
-| **End : Head Length**                                                 | Defines the relative size of the head when the morph reaches the end points.                                                                                                          |
-| **End : Link Points**                                                 | Enabling this option will cause the X,Y b points to be linked to the X,Y a points.                                                                                                    |
-| **Head Duration**                                                     | Defines how long the head will show during the morph before it changes to the body colors.                                                                                            |
-| **Acceleration**                                                      | Defines a non-linear speed for the movement of the morph.                                                                                                                             |
-| **Repeat Count**                                                      | This is used when selecting a single morph and you want it to repeat x number of times.                                                                                               |
-| **Repeat Skip**                                                       | Sets the number of legs on the model that the morph will skip when the repeat option is enabled.                                                                                      |
-| **Stagger**                                                           | This is used in conjunction with the single line morph and repeat. It can be set to positive or negative values for left or right sweeping type morphs. Small values look best (1-4). |
-| **Show Head at Start**                                                | When used with the stagger option, the head of each morph will show prior to the morph moving based on the stagger interval.                                                          |
-| **Swap Start and End Points**                                         | Button to Quickly swap the start and end points of a morph, which effectively reverses the morph.                                                                                     |
+A morph can start anywhere and end anywhere on a model. It moves from a start line, between the points 1a and 1b, to an end line, between the points 2a and 2b. The points are set with X,Y coordinates on the Start and End tabs. X is horizontal, from 0 (left) to 100 (right). Y is vertical, from 0 (bottom) to 100 (top). With the default values the morph sweeps from the bottom to the top over the whole width of the model.
 
-{% hint style="success" %}
-Open and use the Effect Assist window. The window will display a grid corresponding to the x,y start and end coordinates. If you then grab a slider for the morph effect and move it, the Effect Assist window shows exactly where the coordinate is being moved to, making it easier to determine what is being done to the effect. Double click to reset the coordinates to defaults.
-{% endhint %}
+All the sliders have a value curve.
 
-![](<../../.gitbook/assets/image (830).png>)
+| Option/Setting | Description |
+| --- | --- |
+| **Start: X1a** | Horizontal position of the first start point (default 0, left). |
+| **Start: Y1a** | Vertical position of the first start point (default 0, bottom). |
+| **Start: X1b** | Horizontal position of the second start point (default 100, right). |
+| **Start: Y1b** | Vertical position of the second start point (default 0, bottom). |
+| **Start: Head Length** | The length of the head at the start (0 to 100, default 1). It changes to the head length of the End tab along the way. |
+| **Start: Link Points** | When enabled, point 1b is the same as point 1a, so the morph starts at a single point instead of a line. **X1b** and **Y1b** are then grayed out. Off by default. |
+| **Start: Quick Set** | <p>Quickly sets all the points for a commonly used morph. You can change them after that.</p><p><strong>Full Sweep Up</strong>, <strong>Down</strong>, <strong>Right</strong> and <strong>Left</strong> use the whole width or height of the model. <strong>Single Sweep Up</strong>, <strong>Down</strong>, <strong>Right</strong> and <strong>Left</strong> are a single line along the edge, for use with the repeat options.</p> |
+| **End: X2a** | Horizontal position of the first end point (default 0, left). |
+| **End: Y2a** | Vertical position of the first end point (default 100, top). |
+| **End: X2b** | Horizontal position of the second end point (default 100, right). |
+| **End: Y2b** | Vertical position of the second end point (default 100, top). |
+| **End: Head Length** | The length of the head when the morph reaches the end points (0 to 100, default 1). |
+| **End: Link Points** | When enabled, point 2b is the same as point 2a, so the morph ends at a single point. **X2b** and **Y2b** are then grayed out. Off by default. |
+| **Options: Head Duration** | The percentage of the effect time that the head takes to cross the model (0 to 100, default 20). The rest of the time only the tail shows. In the sequencer grid this is the wide part of the effect. |
+| **Options: Acceleration** | Changes the speed of the morph along the way (-10 to 10, default 0). Positive values speed up toward the end, negative values slow down. |
+| **Options: Repeat Count** | The number of extra copies of the morph that are drawn beside it (0 to 250, default 0). For example, use it to repeat a single line on every strand of a tree. |
+| **Options: Repeat Skip** | The distance in pixels between the copies (1 to 100, default 1). |
+| **Options: Stagger** | Starts the copies one after the other instead of all together (-100 to 100, default 0). It can be set to positive or negative values for left or right sweeping type morphs. Small values look best (1-4). |
+| **Options: Show Head at Start** | When enabled, the full head shows at the start position from the first frame, instead of growing in. With **Stagger**, the head of each copy shows before that copy starts to move. Off by default. |
+| **Options: Auto Repeat** | When enabled, xLights works out how many copies are needed to cover the model, and **Repeat Count** is ignored. **Repeat Skip** is still used. Off by default. |
+| **Options: Swap Start and End** | Button to quickly swap the start and end points of a morph, including their value curves, which effectively reverses the morph. |
+
+## Setting the points with the mouse or your finger
+
+{% tabs %}
+{% tab title="Windows" %}
+Open the Effect Assist window with **View > Windows > Effect Assist** or its button on the toolbar. By default it opens by itself when you select a Morph effect. The window displays a grid with the four points. If you move a slider of the morph effect, the Effect Assist window shows exactly where the point is being moved to. You can also change the points on the grid:
+
+* Drag a point to move it.
+* Drag inside the shape to move the whole morph.
+* Hold **Ctrl** while you drag to move only left and right, or **Ctrl+Shift** to move only up and down.
+* Drag with the right mouse button on an empty part of the grid to draw a new start line. Hold **Ctrl** to draw a new end line.
+* Double click to send each point to the nearest corner of the grid.
+
+Moving a point on the grid turns off its value curves.
+{% endtab %}
+
+{% tab title="Mac" %}
+Open the Effect Assist window with **View > Windows > Effect Assist** or its button on the toolbar. By default it opens by itself when you select a Morph effect. The window displays a grid with the four points. If you move a slider of the morph effect, the Effect Assist window shows exactly where the point is being moved to. You can also change the points on the grid:
+
+* Drag a point to move it.
+* Drag inside the shape to move the whole morph.
+* Hold **Cmd** while you drag to move only left and right, or **Cmd+Shift** to move only up and down.
+* Drag with the right mouse button on an empty part of the grid to draw a new start line. Hold **Cmd** to draw a new end line.
+* Double click to send each point to the nearest corner of the grid.
+
+Moving a point on the grid turns off its value curves.
+{% endtab %}
+
+{% tab title="iPad" %}
+There is no Effect Assist window. The settings have a **Morph Editor** grid above the tabs. Drag the blue points 1a and 1b to set the start line, and the orange points 2a and 2b to set the end line.
+
+Two controls also differ:
+
+* **Quick Set** has its own list, with full sweeps, single sweeps and two diagonals.
+* The swap button is called **Swap Start / End**. It also swaps the two **Link Points** settings.
+{% endtab %}
+
+{% tab title="Linux" %}
+Same as Windows.
+{% endtab %}
+{% endtabs %}
+
+![Effect Assist window with the start points 1a and 1b at the bottom and the end points 2a and 2b at the top](<../../.gitbook/assets/effect-morph-assist.png>)

@@ -1,57 +1,115 @@
-# Editing xLights\_rgb.xml
+# Editing xlights\_rgbeffects.xml
 
-## Editing the xlights\_rgb.xml File
+## Editing the xlights\_rgbeffects.xml File
 
 {% hint style="warning" %}
-This is **very dangerous** proceed at your own risk.
+This is **very dangerous**. Proceed at your own risk. A mistake in this file can cost you your whole layout.
 {% endhint %}
 
-Most of the configuration data is stored in an xml file ‘xLights\_rgbeffcts.xml’ in your show directory. Occasionally, a corruption of a component of the file may occur and you will be asked to edit this file. This section describes the contents of this file and how to safely edit it . Before you edit the file, backup the file (F10 from when in xLights will back up this and other xml files from your show directory).
+Most of your layout is stored in the file `xlights_rgbeffects.xml` in your show folder. Occasionally a part of the file may get damaged, and someone who helps you may ask you to edit it. This section describes what is in the file and how to edit it safely.
+
+### Try This First
+
+You often do not need to edit the file at all. **File > Restore Backup** puts back an older version of it. See [Restore Backup](../chapters/chapter-five-menus/file/backup-and-recovery.md#restore-backup).
+
+If you still need to edit the file:
+
+1. Press **F10** in xLights, or choose **File > Backup**. This backs up this file and the other files of your show.
+2. Close xLights on every computer and iPad that uses the show folder. If xLights is open, it can write over your changes.
+3. Edit the file as described below.
+
+{% hint style="info" %}
+**iPad:** The iPad app cannot edit this file as text. Restore a backup in the app, or edit the file on a computer. See [Back Up and Restore](../chapters/chapter-seven-ipad/show-folder-and-settings.md#back-up-and-restore).
+{% endhint %}
+
+### Choose an Editor
+
+{% tabs %}
+{% tab title="Windows" %}
+
+Notepad++ is a good free editor for this. It is described below.
+{% endtab %}
+
+{% tab title="Mac" %}
+
+Notepad++ is not made for the Mac. Use a text or code editor that can show XML and fold its sections. Do not use a word processor. If you use TextEdit, turn off smart quotes, because they break the file.
+{% endtab %}
+
+{% tab title="Linux" %}
+
+Notepad++ is not made for Linux. Use a text or code editor that can show XML and fold its sections.
+{% endtab %}
+{% endtabs %}
 
 ### Using Notepad++
 
-One of the most useful free utilities is Notepad++. Download and install the latest version of Notepad ++ if you do not already have it installed.  The following description has been based on Notepad++ version 6.9 running on Windows. Depending on your version, the screen and options may be slightly different.  Once installed, install/activate the XML Tools Plugin.
+Download and install the latest version of Notepad++ if you do not have it. The pictures show an older version, so your screen and options may be slightly different. Once installed, open the **Plugins** menu and install the **XML Tools** plugin.
 
-![](https://lh4.googleusercontent.com/bUjDAveOwSlRuklQB6Eed\_W8V8LLQNY1mcmoW93v8sGk6t5ZukmByzTS3BxIxvdFunmIFeIfICFdSgtnnJGluyZpcDEWFh5wBAztTMO6TegXqNuSN-zEtLQ4pEt6i9hxGXYiuCqS)
+![The Plugin Manager of Notepad++ with XML Tools ticked](<../.gitbook/assets/xml-notepad-plugin-manager.jpg>)
 
-### The rgb.xml Effects File
+### The xlights\_rgbeffects.xml File
 
-Navigate to your show directory (or where you have the file that is to be edited) and open the ‘xlights\_rgbeffects.xml ‘ file.
+Go to your show folder (or the folder with the file that must be edited) and open `xlights_rgbeffects.xml`.
 
-![](https://lh6.googleusercontent.com/n3K\_Qd3UotfEzzOXPN3CboY3xfccJZC3myWxQ3HEyp7QJMFfIxJZfWvxXfRHhA70ZMMbJirEnIkR\_KnXKLxaNpbBM7NL9WJO-Qbv2nGKpWVJkfcPveFlBFhxNsc8EwGO2Gn3EG5Y)
+![The Open window of Notepad++ with xlights_rgbeffects selected in the show folder](<../.gitbook/assets/xml-open-rgbeffects.jpg>)
 
-When open and compressed, the xml structure is similar to the following:
+When the sections are closed, the file looks similar to this:
 
-![](https://lh6.googleusercontent.com/T673NdsyjtaXURCfnYLf90sO5RWtw3NINy8ziuYYAkQrH7\_vG\_yKExWA6mS0LcnblG5saarZwk2kyuetLHCB5bQijcLwfEi-mPgUgbtG-hiKiIOWMTNR9eRqbK8zk\_uxwEQECWmG)
+![The file with all its sections closed](<../.gitbook/assets/xml-sections-collapsed.png>)
 
-The xml file contains the definitions of your Models, Effects, Palettes, Views, Model Groups, Perspectives, Settings etc.  Click on the ‘+’ sign to expand that section. In the following image, the View section has been expanded.
+These are the main sections. Your file may not have all of them, and the order can differ.
 
-![](https://lh3.googleusercontent.com/0lUNt5E\_LyIa2GM\_cqitbAHjajI1x27pou0fExaimk\_N3KVVuOhcc1M5-PhVAcKR3vrxGrqNdOMcRWX2pYfcCX8frwsNpUuyLDISHAVBGnrWAJzWZcoTZRJlEBGz8\_PhrxhJBpk7)
+| Section | What is in it |
+| --- | --- |
+| `models` | Your models |
+| `modelGroups` | Your model groups |
+| `view_objects` | The 3D objects, such as the house and the ground |
+| `layoutGroups` | Extra previews |
+| `views` | Views for the sequencer |
+| `effects` | Effect presets, in older shows |
+| `perspectives` | Perspectives (saved window layouts) |
+| `palettes` | Color palettes, in older shows |
+| `modelSets` | Model sets, which are models that move together |
+| `colors` | Your own xLights colors |
+| `settings` | Settings of the show, such as the background picture |
+| `Viewpoints` | Saved camera positions |
 
-In the following image, the Settings section has been expanded.
+Some things are in other files in the show folder:
 
-![](https://lh6.googleusercontent.com/DQaya4zt7iKO2dlEAixJJkr57JsiQ9K\_CE\_NXkF51itU\_Xo3joQS2FFVGSUaiQu3si3\_f2rdO8nBj3ctPR4gnb6X4HL4Q\_O13g9r01L6x\_8eHNpzNAupylsyfKkChwYcioK4Tw0x)
+| File | What is in it |
+| --- | --- |
+| `xlights_networks.xml` | Your controllers |
+| `xlights_effectpresets.json` | Effect presets |
+| `xlights_keybindings.xml` | Keyboard shortcuts |
 
-In the following image, the Models section has been expanded.
+Click the **+** sign to open a section. In the following picture, the `views` section is open.
 
-![](https://lh6.googleusercontent.com/b02GjDfl86Yxwc0Nnqj-DJDxiHIOQoX4KKJ6IRJ2ju-aQXVRl1XO3bpfPel96N3McnVe2wIItZL9Bxb3T5xvOY8Qc-HzeAPhACJrHSujQuS1kh-V6IfkMa5Aym4FQ7f2e2qcMddI)
+![The file with the views section open](<../.gitbook/assets/xml-views-expanded.jpg>)
 
-In the following image, the Models Groups section has been expanded.
+In the following picture, the `settings` section is open too.
 
-![](https://lh6.googleusercontent.com/CEwIadxhfQqzihW\_dBypV7ee2\_\_SuyGLP9hnPliQpq3\_NnR568k0DJD\_cH28BfoQpiQnp8hIpoLypjfblgfG4BbDu8JhZmGvnbBWG4EeoJAyMSfcwEncIJGQOjVn\_Q7jDifZl4FJ)
+![The file with the settings section open](<../.gitbook/assets/xml-settings-expanded.jpg>)
 
-Each xml section is made up of a pair of matching tags. When you highlight a tag , notepad will highlight the end tag pair. This could be on the same line or after a few lines.
+In the following picture, the `models` section is open.
 
-![](https://lh4.googleusercontent.com/x0Y1fTFHF3c1BV6gf17roGGpAzgB6aQzSu2LXjGfjfwrd5DHRRt7rVMbfL1mfj2Goyiz\_m6WUqRu2W0h\_oHXldumEXarE-lCfJ7xBv78ksTfMoXQO1QkMCT\_q\_JSL4wqKrybTDPp)
+![The file with the models section open, one line for each model](<../.gitbook/assets/xml-models-expanded.jpg>)
 
-Ctrl Alt Shift B and Ctrl Alt Shift A will indent and expand the individual attributes.
+In the following picture, the `modelGroups` section is open.
+
+![The file with the modelGroups section open, one line for each group](<../.gitbook/assets/xml-model-groups-expanded.jpg>)
+
+Each section starts and ends with a tag. The two tags belong together, such as `<views>` and `</views>`. When you click one of them, Notepad++ highlights the other. It can be on the same line or many lines further down.
+
+![The start tag and the end tag of modelGroups, both highlighted](<../.gitbook/assets/xml-matching-tags.jpg>)
+
+In the version in the pictures, **Ctrl+Alt+Shift+B** indents the file and **Ctrl+Alt+Shift+A** puts each attribute on its own line. If the keys do not work in yours, look in **Plugins > XML Tools**.
 
 {% hint style="info" %}
-If you have been requested to delete a section, highlight the beginning and end tags and press delete.
+If you have been asked to delete a section, select everything from the start tag up to and including the end tag, and press **Delete**. If you delete only one of the two tags, the file is broken.
 {% endhint %}
 
-When complete, click on the ‘Validate now’ to ensure that the xml is complete and well formed.
+When you are done, choose **Plugins > XML Tools > Validate now**. In newer versions the name can be slightly different. It tells you if the file is still well formed.
 
-![](https://lh3.googleusercontent.com/aps\_lWiJXBsiGZXMoC3tXh-dJnfsypGUVuRxl8icXpBddE8yau-ldjLN9ZGBz82izKKdWb0Csd86tu-tFKbVzHm-EIw8LOEZA-uuUM-Eas1auqG4yvprK8epyc\_EsGRm1JtOJBjQ)
+![The XML Tools menu with Validate now marked](<../.gitbook/assets/xml-validate-now.jpg>)
 
-Click on Save to save the file and press ok.
+Save the file. Then open xLights and check your models on the **Layout** tab before you save anything. If something is wrong, use **File > Restore Backup** to go back to the backup you made.
