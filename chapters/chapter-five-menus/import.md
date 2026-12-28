@@ -164,7 +164,7 @@ Do you import often? Give Import Effects a key of its own in [**File > Key bindi
 
 When an AI service is set up on the [Services](file/settings/services.md) page of the preferences, **AI Map** can map the donor sequence's models to the models in your layout for you. Review and adjust the suggested mappings before clicking **Import**, as automatic matches are not guaranteed to be correct.
 
-Imports of xLights sequences can also be run from Lua scripts with a saved map file, so that repetitive imports can be automated. See [Lua Scripting](tools/lua-scripting.md).
+Imports of xLights sequences can also be run from Lua scripts with a saved map file, so that repetitive imports can be automated. See [Run Scripts (Lua and Python)](tools/lua-scripting.md).
 
 ### Importing a SuperStar Sequence
 

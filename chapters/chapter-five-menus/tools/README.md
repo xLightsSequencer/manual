@@ -150,9 +150,9 @@ Look through the **Status** and **Issues** columns when the run ends. A sequence
 
 ### FPP Connect
 
-![The FPP Connect window](<../../../.gitbook/assets/tools-fpp-connect-window.png>)
+![The FPP Connect window](<../../../.gitbook/assets/fpp-connect-dialog.png>)
 
-FPP Connect uploads sequences with their music, and your channel and model setup, to one or more Falcon Players (FPP).
+FPP Connect uploads sequences with their music, and your channel and model setup, to one or more Falcon Players (FPP) and to some other controllers that can play sequences by themselves.
 
 {% content-ref url="fpp-connect.md" %}
 [fpp-connect.md](fpp-connect.md)
@@ -414,7 +414,11 @@ This window finds show folders that you used on this computer before. It reads t
 
 ### End Automation Edit Sessions
 
-Ends every edit session you allowed for scripts and AI assistants that control xLights through the automation port. Their changes stay and can still be undone.
+Ends every edit session you allowed for scripts and AI assistants that control xLights through the automation port. It also ends the permission of a web page, program or computer that you allowed to control xLights. Their changes stay and can still be undone. It does nothing while nothing is allowed.
+
+{% hint style="info" %}
+**iPad:** the button is in **Settings > Automation**, under **Connection**. It shows only while something is allowed to edit.
+{% endhint %}
 
 {% content-ref url="automation-and-ai-assistants.md" %}
 [automation-and-ai-assistants.md](automation-and-ai-assistants.md)

@@ -8,4 +8,4 @@ These pages are for people who share a show with others, or who want xLights to 
 * [Live Collaboration](chapter-six-advanced-features/live-collaboration.md): edit one sequence together at the same time.
 * [Command Line](chapter-six-advanced-features/command-line.md): render, check or open sequences from a script, with or without a window.
 
-To write your own scripts inside xLights, see [Lua Scripting](chapter-five-menus/tools/lua-scripting.md).
+To write your own scripts inside xLights, see [Run Scripts (Lua and Python)](chapter-five-menus/tools/lua-scripting.md).

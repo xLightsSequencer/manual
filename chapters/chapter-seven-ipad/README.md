@@ -136,7 +136,7 @@ If a menu closes as soon as it opens, tap an empty spot in the grid to clear the
 | **Convert** old sequence formats                                             | [Convert](../chapter-five-menus/tools/convert.md) on a computer     |
 | Data layers in a sequence                                                    | Render that sequence on a computer. The iPad leaves them out.       |
 | VAMP plugins and **Polyphonic Transcription**                                | A computer                                                          |
-| [Scripts](../chapter-five-menus/tools/lua-scripting.md) and command line rendering | A computer                                                    |
+| [Run Scripts](../chapter-five-menus/tools/lua-scripting.md) and command line rendering | A computer                                                    |
 | Change keyboard shortcuts                                                    | A computer. Shortcuts on the iPad are fixed.                        |
 | **Color Replace**, the **Shift** commands and the Command Palette            | A computer                                                          |
 | Make an [effect symbol](../chapter-four-sequencer/effect-symbols.md), or link effects to one | A computer. You can rename, delete and convert symbols on the iPad. |
