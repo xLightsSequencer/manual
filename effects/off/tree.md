@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (1065).png>)
 
-![Tree effect settings](<../../.gitbook/assets/image (949).png>)
+![Tree effect settings](<../../.gitbook/assets/effect-tree-settings.png>)
 
 The Tree effect fills the model with a tree that has several rows of branches. It is best used on a tree type of model such as a mega tree.
 

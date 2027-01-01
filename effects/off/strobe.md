@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (185).png>)
 
-![Strobe effect settings](<../../.gitbook/assets/image (1080).png>)
+![Strobe effect settings](<../../.gitbook/assets/effect-strobe-settings.png>)
 
 The Strobe effect flashes lights at random places on the model. Each flash gets a random color from the palette, so one or multiple colors can be used.
 

@@ -6,7 +6,7 @@
 
 {% tabs %}
 {% tab title="Position" %}
-![Position tab of the Shockwave effect](<../../.gitbook/assets/image (1018).png>)
+![Position tab of the Shockwave effect](<../../.gitbook/assets/effect-shockwave-settings.png>)
 {% endtab %}
 
 {% tab title="Options" %}
@@ -26,7 +26,7 @@ One or multiple colors can be used for the effect. If multiple colors are used, 
 | **Options: Acceleration** | Changes the speed on the way (-10 to 10, default 0). Positive values start slowly and speed up. Negative values start fast and slow down. |
 | **Options: Cycles** | Number of rings during the effect (1 to 100, default 1). With a timing track, this many rings start at each mark. |
 | **Options: Blend Edges** | If selected, the edges of the ring are soft. If not selected, they are sharp. On by default. |
-| **Options: Scale to Buffer** | If selected, the ring fits models of any size: with a radius of 100, it is as wide as the longer side of the model. If not selected, they are numbers of pixels. On by default. |
+| **Options: Scale to Buffer** | If selected, the ring fits models of any size: with a radius of 100, it is as wide as the longer side of the model. If not selected, the radius and the width are numbers of pixels. On by default. |
 | **Options: Timing Track** | A timing track can be selected to trigger the shockwave. When set, a new shockwave is started at each mark in the chosen timing track instead of running over the whole effect. |
 | **Options: Filter** | Uses only the marks whose label contains this word. Leave it empty to use all marks. |
 | **Options: Regex** | Treats the filter as a regular expression, which can match any part of the label. |

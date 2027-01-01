@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (775).png>)
 
-![Snowstorm effect settings](<../../.gitbook/assets/image (605).png>)
+![Snowstorm effect settings](<../../.gitbook/assets/effect-snowstorm-settings.png>)
 
 The Snow Storm effect paints a picture of blowing particles, similar to an ice or dust storm. Some lists in xLights call it **Snowstorm**.
 

@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (328).png>)
 
-![Settings of the Pinwheel effect](<../../.gitbook/assets/image (836).png>)
+![Settings of the Pinwheel effect](<../../.gitbook/assets/effect-pinwheel-settings.png>)
 
 The Pinwheel effect generates a rotating pinwheel arrangement or radial rays type of effect.
 

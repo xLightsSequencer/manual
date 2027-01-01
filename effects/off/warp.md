@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (1009).png>)
 
-![Warp effect settings](<../../.gitbook/assets/image (1171).png>)
+![Warp effect settings](<../../.gitbook/assets/effect-warp-settings.png>)
 
 The Warp effect distorts the pixels in the layers below it. By itself it does nothing, so put it on a layer above another effect.
 

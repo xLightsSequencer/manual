@@ -109,7 +109,7 @@ Touch and hold something to see what you can do with it. This replaces the right
 
 ![The menu that opens when you touch and hold an effect](<../../.gitbook/assets/ipad-effect-menu.png>)
 
-The menu of an effect has **Play Effect**, **Copy**, **Cut**, **Edit Timing...**, **Lock**, **Disable**, **Randomize Settings**, **Reset to Defaults**, **Convert To...**, **Edit Description...**, presets and **Delete**. It can also select every effect in the same row, model or column. **Paste Here** is in the menu after you copy an effect.
+The menu of an effect has **Play Effect**, **Copy**, **Cut**, **Edit Timing...**, **Lock**, **Disable**, **Randomize Settings**, **Reset to Defaults**, **Convert To...**, **Edit Description...**, presets and, at the bottom, **Delete**. It can also select every effect in the same row, model or column, and **Create Timing From Effect(s)** makes a timing track from all the effects of the model. **Paste Here** is in the menu after you copy an effect.
 
 For [effect symbols](../chapter-four-sequencer/effect-symbols.md), the menu has **Create Symbol from Effect...**. It also has **Link to Symbol...** when the sequence has a symbol, and **Unlink from Symbol** when the effect is linked to one. **Tools > Effect Symbols...** lists the symbols in the sequence.
 

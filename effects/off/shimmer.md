@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (571).png>)
 
-![Settings of the Shimmer effect](<../../.gitbook/assets/image (1028).png>)
+![Settings of the Shimmer effect](<../../.gitbook/assets/effect-shimmer-settings.png>)
 
 The Shimmer effect provides an effect whereby the lights rapidly turn on and off. One or multiple colors can be used for the effect.
 

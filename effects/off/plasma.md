@@ -4,7 +4,7 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (551).png>)
 
-![Settings of the Plasma effect](<../../.gitbook/assets/image (813) (1).png>)
+![Settings of the Plasma effect](<../../.gitbook/assets/effect-plasma-settings.png>)
 
 The Plasma effect generates cycles of changing color to give an illusion of a liquid organic movement effect.
 
