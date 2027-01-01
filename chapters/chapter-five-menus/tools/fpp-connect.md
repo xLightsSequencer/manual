@@ -2,54 +2,122 @@
 
 ## FPP Connect
 
-![FPP Connect Dialog](<../../../.gitbook/assets/image (159).png>)
+![FPP Connect Dialog](<../../../.gitbook/assets/fpp-connect-dialog.png>)
 
-The FPP Connect Dialog is used to upload files to a Falcon Player(FPP) that is being used as a show player, remote player, or in bridge mode. The channel inputs, channel outputs, model configurations and one or more sequences (including associated audio) can be uploaded to one or more FPP instances. FPP Connect only supports FPP 2.0 and newer.
+The FPP Connect dialog (Tools → FPP Connect) uploads your show to one or more Falcon Player (FPP) devices. A device can be a show player, a MultiSync remote, or a bridge. It can receive the sequences (and their audio or video), your channel inputs and outputs, your model definitions for the Display Testing page, and the UDP output list that tells a player where to send pixel data. FPP Connect also lists other supported controllers, such as Falcon V4/V5 boards and ESPixelStick, and uploads sequences to them in the file format they support.
 
-On startup, xLights will attempt to auto-discover all the FPP instances on your network. If none are found, Click the Add FPP button to manually add a device by its IP Address.
+On startup, xLights discovers the FPP devices on your network. If one is missing, click **Add FPP** and enter its IP address, or click **Re-Discover** to search again.
 
-![List of FPP Devices](<../../../.gitbook/assets/image (117).png>)
+{% hint style="warning" %}
+**Several options here rewrite settings on the device and restart FPP's player service (fppd), which interrupts a running show.** UDP Out, Upload Outputs and Models can all do this. Before an upload, check what each row will send, and do not upload while the show is running.
+{% endhint %}
 
-The Upload Checkbox Column will "Enable" the FPP instances for xLights to upload data to it. If unchecked xLights will not upload any data to that device.
+## The device list
 
-![Upload Enable Column](<../../../.gitbook/assets/image (466).png>)
+![List of FPP Devices](<../../../.gitbook/assets/fpp-connect-device-list.png>)
 
-The Location Column will display the DNS host name and IP address. The Description Column DNS Host description value. The Version Column is the FPP software version installed on the device.
+Each row is one device. The choices you make for a device are remembered for that device (by its serial number) and are loaded the next time you open the dialog.
 
-![FPP Host Information, IP Address and Version](<../../../.gitbook/assets/image (792).png>)
+| Column | What it does |
+| --- | --- |
+| **Upload** | Includes this device in the upload. If it is unticked, nothing is sent to it. |
+| **HostName/IP Address** | The device's host name and current IP address. Right-click the heading to sort by host name or by IP address. |
+| **Mode** | The FPP mode: player, remote, bridge and so on. "w/multisync" is added when MultiSync is enabled. |
+| **Media** | Uploads the sequence's audio (MP3, WAV) or video file. Only the device that plays the audio needs it. |
+| **UDP Out** | Uploads the player's list of network outputs (E1.31, ArtNet, DDP). See below. |
+| **Add Proxies** | Adds proxy entries (FPP 8 and later) on this device for the controllers in xLights whose FPP Proxy field names it. It only adds entries. |
+| **Upload Outputs** | Uploads the outputs of the device itself, taken from xLights: the pixel ports of a cape or hat, LED panels, virtual matrix and serial outputs. Fppd may be restarted. This column was called **Pixel Hat/Cape** in older versions. |
+| **FSEQ Type** | The sequence file format to upload. See below. |
+| **Models** | Uploads model definitions for FPP's Display Testing page and overlays. See below. |
+| **Playlist** | For players. Adds each uploaded sequence that is not already in the chosen playlist to the end of it. Sequences are never removed or reordered. |
+| **Description** and **Version** | Information from the device: the description from its network settings, and its FPP version. |
 
-The FSEQ Type Column allows the user to select which FSEQ file version to upload to each FPP device. V1 FSEQ files are required for FPP 2.5 and lower. The V2 FSEQ file format is a compressed files format that only works with FPP 2.6 and newer. The V2 FSEQ Sparse file format is the same a V2 but limits the channel range to what is required for that FPP instances output devices. If using FPP 2.6 or newer, it is recommended to use the V2 file format on the Standalone/Master FPP devices and the V2 Sparse file format on FPP remote devices. For FPP 2.5 and lower, V1 file format must be used. xLights will select a default FSEQ version based on the FPP version and if a Pixel Hat/Cap is attached or if a LED matrix is set up. This can be changed by the user if needed.
+![Upload Enable Column](<../../../.gitbook/assets/fpp-connect-upload-column.png>)
 
-![FSEQ Version Selector](<../../../.gitbook/assets/image (1193).png>)
+Right-click a heading for shortcuts: **Upload** and **Upload Outputs** offer Select All and Deselect All (Upload can also select the devices on a given subnet), **Media** offers Deselect All, and **HostName/IP Address** sorts the list by host name or IP address.
 
-If the Media checkbox is selected, xLights will upload the Media Files.
+### UDP Out
 
-![Media Upload Column](<../../../.gitbook/assets/image (925).png>)
+![UDP Out](<../../../.gitbook/assets/fpp-connect-udp-out.png>)
 
-If the Model checkbox is selected, xLights will upload the Model Data for the display testing page.
+UDP Out controls whether xLights replaces the device's **Output to Other Controllers** list (the E1.31, ArtNet and DDP outputs).
 
-![Model Upload Column](<../../../.gitbook/assets/image (1086).png>)
+* **None**: the device's existing output list is left exactly as it is.
+* **All**: the whole list is replaced with one row for every Ethernet controller in your xLights Setup tab. A row is switched on if the controller is Active in xLights, and off if not. The sparse channel range of the sequence is widened to include these outputs, and fppd is restarted.
+* **Proxied**: the same as All, but only for the controllers whose FPP Proxy field in xLights names this device. Use it on a device that acts as a proxy to other controllers, such as an F16V3.
 
-The UDP Out dropdown will enable xLights to upload The E1.31 and DDP Channel Output definitions from the Setup Tab in xLights. 'All' should be selected on Player FPP Devices that will send E1.31, DDP, or Artnet data to another controller and 'Proxied' should be used for any FPP Devices that act as a proxy tunnel to other controllers like a F16v3.
+If a device has no saved choice and is the only player on the network, xLights starts with **All**. Check the column before your first upload.
 
-![](<../../../.gitbook/assets/image (28).png>)
+{% hint style="danger" %}
+**Use None on a player whose MultiSync remotes play their own copy of the sequence.** With All, the player starts sending live pixel data to every Active controller again, including the remotes that already play their own file, which can cause flashing or black frames. Set All only on a player that really does send the pixel data to the other controllers over the network.
+{% endhint %}
 
-The Playlist drop allows the user to select a predefined Playlist in FPP to add the uploaded Sequences too.
+### FSEQ Type
 
-![PlayList Drop-Down](<../../../.gitbook/assets/image (800).png>)
+![FSEQ Version Selector](<../../../.gitbook/assets/fpp-connect-fseq-type.png>)
 
-The Pixel Hat/Cap Column will display if a Output device is attached and configured. Devices like PiCaps, Matrix PiHat, F8-B, etc will appear if they are configured in FPP. If the Checkbox is selected the input channels will be configure. For Matrix PiHat the panel start channel will also be configured.
+The choices depend on the device. The common ones are:
 
-![Hat/Cap Information](<../../../.gitbook/assets/image (964).png>)
+* **V1**: required by FPP 2.5 and older, and the only format some controllers accept.
+* **V2 zstd**: compressed. FPP 2.6 and newer.
+* **V2 Sparse/zstd**: compressed, and holds only the channel ranges the device outputs. **This is recommended**, unless your device does not support it. Use it on remotes, and on a player when its UDP Out is None (the player then holds only the channels of its own outputs).
+* **V2 Sparse/Uncompressed**, and for Falcon and some other boards **V2 zlib**, **V2 Sparse/zlib** and **V2 Uncompressed**.
 
-You can then select one or more sequences to upload. The sequence FSEQ files are listed here. If the sequence is an audio sequence then the media file will also be uploaded if the media checkbox is selected.
+Because a sparse file keeps only the channels of its own device, upload to every device that plays pixels from a local file.
 
-![Sequence Selection](<../../../.gitbook/assets/image (218).png>)
+### Models
 
-There is a Right Click Menu to Select All Sequences, Clear Selections, Select Highlighted, or Deselect Highlighted.
+![Models](<../../../.gitbook/assets/fpp-connect-models.png>)
 
-![](<../../../.gitbook/assets/image (951).png>)
+The Models choice uploads the model definitions xLights knows to FPP, for its Display Testing page and pixel overlays.
 
-When the upload button is clicked all selected items will be uploaded to the FPP instances with the Upload Option checked and the dialog will close. Cancel will close the dialog without uploading any changes.
+* **None**: nothing is sent.
+* **All**: every model.
+* **Local**: only the models on this device's own controller.
 
-![Add FPP, Upload, and Cancel Button](<../../../.gitbook/assets/image (866).png>)
+It is usually not needed to play a show. Fppd restarts if anything changed, and newer versions warn you when the models already on the device are out of date.
+
+### Media
+
+![Media Upload Column](<../../../.gitbook/assets/fpp-connect-media-column.png>)
+
+If the Media checkbox is ticked, xLights uploads the media for each selected sequence. On a MultiSync setup tick it only on the device that plays the audio.
+
+### Playlist
+
+![PlayList Drop-Down](<../../../.gitbook/assets/fpp-connect-playlist.png>)
+
+Choose an existing FPP playlist on a player to add the uploaded sequences to. Sequences already in the playlist are left where they are.
+
+## Choosing the sequences
+
+![Sequence Selection](<../../../.gitbook/assets/fpp-connect-sequence-list.png>)
+
+The list at the bottom shows the FSEQ files found in the folder chosen by **Folder**. **Filter** chooses between a *Recursive Search* of the sub-folders and *Only Current Directory*. Tick the sequences to upload; the number selected is shown next to the Folder choice. If a sequence has audio and Media is ticked for a device, the audio is uploaded too.
+
+![Right-click menu](<../../../.gitbook/assets/fpp-connect-sequence-menu.png>)
+
+The right-click menu on the list has Select All, Clear Selections, Select Highlighted, Deselect Highlighted, Select Batch Render (the sequences from the last Batch Render) and Select Failed Uploads (the ones that failed last time).
+
+## Uploading
+
+![Add FPP, Upload, and Close Buttons](<../../../.gitbook/assets/fpp-connect-buttons.png>)
+
+* **Add FPP** adds a device by IP address.
+* **Re-Discover** searches the network again.
+* **Keep Open** keeps the dialog open after an upload, so you can upload again.
+* **Upload** sends everything selected to every device whose Upload box is ticked. A progress window lists what was sent to each device, for example "Sent playlist, UDP outputs, models".
+* **Close** closes the dialog without uploading.
+
+## Typical setups
+
+| Setup | Upload | Media | UDP Out | Upload Outputs | FSEQ Type |
+| --- | --- | --- | --- | --- | --- |
+| One player that sends live pixel data to your controllers | Player | Player | **All** | As needed | V2 Sparse/zstd |
+| A player with MultiSync remotes that each play their own sequence | Player and every remote | Only the device that plays the audio | **None** on all devices | On remotes with pixel ports | V2 Sparse/zstd on remotes |
+| A remote that is a proxy to other controllers (such as an F16V3) | That device | Off | **Proxied** | As needed | V2 Sparse/zstd |
+
+### Check before and after an upload
+
+* Before you click Upload, a player that uses MultiSync should show **player w/multisync** in the Mode column.
+* After the upload, check the progress window. If the line for a player that should not send pixel data contains "UDP outputs", its UDP Out was All, and the outputs to your remotes may need switching off again in FPP.
