@@ -236,3 +236,11 @@ The User Lyric Dictionary Dialog allows the user to manually add word phonemes b
 ### 2nd xLights
 
 **MacOS** - This menu option will launch the second instance of xLights that can be used for mapping sequences.
+
+### End Automation Edit Sessions
+
+Ends every edit session you allowed for scripts and AI assistants that control xLights through the automation port. Their changes stay and can still be undone.
+
+{% content-ref url="automation-and-ai-assistants.md" %}
+[automation-and-ai-assistants.md](automation-and-ai-assistants.md)
+{% endcontent-ref %}
