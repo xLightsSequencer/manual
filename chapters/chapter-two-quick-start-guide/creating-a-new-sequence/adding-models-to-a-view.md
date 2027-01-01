@@ -3,7 +3,7 @@
 ## Adding Models to a View
 
 {% hint style="info" %}
-All models are added to the Master View if you left **Select a View** at **All Models** when creating a New Sequence. This section can then be skipped unless you are adding new models to an existing sequence.
+All models are added to the Master View if you left **Start with:** at **All Models** when creating a New Sequence. This section can then be skipped unless you are adding new models to an existing sequence.
 {% endhint %}
 
 Models added to the layout after a sequence was created must be added to a View so that the models are then available to place effects against. Each sequence has a 'Master View' that is automatically created. The Master View defines a list of models that are specific to that sequence only. For this example, we will use the Master View.

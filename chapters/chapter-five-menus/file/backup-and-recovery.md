@@ -47,7 +47,7 @@ It is a good practice to also separately back up any files that you may have use
 Backing up the show folder (and media folder if it is different) to an alternate location is the simplest way to ensure that you have the files required.
 
 {% hint style="info" %}
-**iPad:** use **File > Back Up Show Folder…**. The backup goes into the same Backup folder in the show folder, so a computer that uses this show folder can restore it too. **Backup on Launch** and **Backup on Save** are off until you turn them on in the settings. There is no alternate backup. See [Show folder and settings](../../chapter-seven-ipad/show-folder-and-settings.md).
+**iPad:** use **File > Back Up Show Folder…**. The backup goes into the same Backup folder in the show folder, so a computer that uses this show folder can restore it too. **Back Up Show Folder on Open** and **Backup on Save** are off until you turn them on under **Settings > Backup**. There is no alternate backup. See [Show folder and settings](../../chapter-seven-ipad/show-folder-and-settings.md).
 {% endhint %}
 
 ## Recovery

@@ -96,7 +96,7 @@ The file name will appear after an image is selected.
 
 | Option | Description |
 | --- | --- |
-| **Image** | A png, bmp, jpg or gif file. A webp file can be chosen, but it doesn't show. |
+| **Image** | A png, bmp, jpg, gif or webp file. |
 | **Transparency** | How see-through the picture is (0 to 100, default 0). |
 | **Brightness** | How bright the picture is (0 to 100, default 100). |
 

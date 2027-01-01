@@ -24,6 +24,8 @@ Flames, cold sparks and CO2 jets can hurt people and start fires, and xLights is
 
 xLights doesn't fire flames, cold sparks and CO2 jets until you tick **Enable SFX Output (flame, spark, CO2)** in **Preferences > Output**. It is off by default. While it is off, xLights sends 0 to these machines when it outputs to lights. Fountains and the other machines are not affected. A sequence that is played by FPP is not affected either: it fires the machines whatever this setting says.
 
+Only the SFX effect and the [DMX](dmx.md) effect can fire flames, cold sparks and CO2 jets. Other effects can do it only if you turn on **Allow Pixel Effects To Fire** in the settings of the model.
+
 {% hint style="info" %}
 **iPad:** In the Layout Editor, open **Controllers** with no controller selected. The setting is under **Global Output Settings**.
 {% endhint %}

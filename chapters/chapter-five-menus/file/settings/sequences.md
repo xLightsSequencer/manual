@@ -88,11 +88,11 @@ When enabled (the default), the Model Blending option in the sequence settings d
 
 ![The Default View list](<../../../../.gitbook/assets/prefs-sequences-default-view.png>)
 
-Select a View to default as the Master View when creating a new sequence.
+Select the View that is chosen at first on the **View** page when you create a new sequence. If you leave it empty or select **Master View**, **All Models** is chosen.
 
 ### Default Sequence Duration and FPS
 
-The default length and frame rate (fps) of a new sequence are not set in Preferences. Set them with the **Set Default** buttons beside **Sequence Duration** and **Sequence Timing** on the **Info / Media** tab of [Sequence Settings](../sequence-settings.md). The duration applies to animation sequences (media sequences take their length from the audio file), and the fps sets the default timing for new sequences.
+The default length and frame rate (fps) of a new sequence are not set in Preferences. Set them with the **Set Default** buttons beside **Sequence Duration** and **Sequence Timing** on the **Info / Media** tab of [Sequence Settings](../sequence-settings.md). The duration applies to animation and effect sequences (media sequences take their length from the audio file). The frame rate gets the **Default** mark in the [new sequence wizard](../new-sequence.md).
 
 ## Media/Resource Directories
 

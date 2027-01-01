@@ -92,7 +92,8 @@ Select a model and scroll through the properties below the list. They have the s
 * **Groups**: tap **+** on the **Groups** tab, or select several models and choose **Group** in the bar. Swipe a group to delete it. See [Model Groups](../chapter-four-tabs/model-groups.md).
 * **Submodels**: open them from the properties of the model. See [SubModels](../chapter-four-tabs/sub-models.md).
 * **Custom models**: the grid editor opens full screen.
-* **Faces and states**: you can edit the definitions, but the editor is a plain list. Set up a complicated face on a computer.
+* **Faces and states**: you can edit the definitions, but the editor is a plain list. For a state, type a name under **Add state** and then choose its nodes. Set up a complicated face on a computer.
+* **Dimming Curve**: add an entry named **all** for every color, or **red**, **green** and **blue**. Then set its **brightness** and **gamma**.
 * **Objects**: you can add objects only in 3D and in the Default preview. See [Objects](../chapter-four-tabs/objects.md).
 
 The iPad cannot print wiring views, save them as pictures, or export models as DXF. Use a computer for those.

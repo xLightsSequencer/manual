@@ -24,7 +24,7 @@ If a photo from a phone or camera appears on its side, rotate it in a picture ed
 
 | **Options/Setting** | **Description** |
 | --- | --- |
-| **Image** | The picture file used to represent the prop: PNG, BMP, JPG/JPEG or GIF. WebP pictures can be chosen but don't show; save them as PNG first. |
+| **Image** | The picture file used to represent the prop: PNG, BMP, JPG/JPEG, GIF or WebP. |
 | **Off Brightness** | Brightness of the picture when the channel is off, so the prop stays visible in the layout (0 to 200, default 80). 100 is the normal brightness of the picture, which it has when the channel is fully on. Choose a low value such as 10 to see clearly whether the prop is on. At 100 there is no difference, and above 100 the prop looks brighter when it is off. |
 | **Read White As Alpha** | When enabled, the white, gray and black parts of the picture become see-through depending on how dark they are: white stays solid, gray is partly see-through and black disappears. Use it to remove a black background. Colored parts don't change. |
 

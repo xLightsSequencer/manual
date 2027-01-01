@@ -1,6 +1,6 @@
 # Command Palette
 
-The Command Palette is a searchable launcher that lets you find and run almost anything in xLights without hunting through the menus. Press **Ctrl+Shift+K** (**Cmd+Shift+K** on a Mac) on any tab, or choose **Help > Find a Command…**, start typing, and pick what you want.
+The Command Palette is a searchable launcher that lets you find and run almost anything in xLights without hunting through the menus. Press **Ctrl+Shift+K** (**Cmd+Shift+K** on a Mac) on any tab, or choose **Help > Find a Command...**, start typing, and pick what you want.
 
 ![Command Palette with a search typed in and the matching commands below it](<../../.gitbook/assets/sequencer-command-palette.png>)
 
@@ -32,5 +32,5 @@ Only commands that are currently enabled appear in the palette. If a command dep
 {% endhint %}
 
 {% hint style="info" %}
-**iPad:** the Command Palette is not in the iPad menus. Look for commands in the [menu bar](../chapter-seven-ipad/README.md) instead.
+**iPad:** open a sequence and choose **Edit > Command Palette…**, or press **Cmd+Shift+K** on a keyboard. Tap a result to run it. An effect is added at the play marker, on the row of the selected effect. If no effect is selected, it goes on the first model row.
 {% endhint %}

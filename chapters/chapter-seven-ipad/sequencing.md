@@ -6,17 +6,18 @@ This page covers what is different when you sequence by touch. What the effects,
 
 Tap **+** on the sequence list.
 
-![The New Sequence sheet with Musical chosen](<../../.gitbook/assets/ipad-new-sequence.png>)
+![The New Sequence sheet with the musical type chosen](<../../.gitbook/assets/ipad-new-sequence.png>)
 
 1. Choose the type.
-   * **Musical**: a sequence for a song. The length comes from the music.
+   * **Musical sequence**: a sequence for a song. The length comes from the music.
    * **Animation**: a sequence without music.
-   * **Effect**: a short sequence that you build to use as an effect somewhere else.
+   * **Effect sequence**: a short overlay, without music, to play over other sequences.
 
    Then tap **Next**.
-2. For **Musical**, tap **Browse...** and choose the music file. If it is outside the show folder, the app offers to copy it into your show or media folder. Do that, so that your other devices can find it.
-3. For the other types, set **Duration (seconds)** and **Frame interval**. They start at 30 seconds and 50 ms.
-4. Tap **Next**, then **Save...**, choose a place inside the show folder, and save.
+2. For **Musical sequence**, tap **Browse...** and choose the music file. If it is outside the show folder, the app offers to copy it into your show or media folder. Do that, so that your other devices can find it.
+3. For the other types, set **Duration (seconds)**. It starts at 30 and can be up to 3600, which is one hour.
+4. Choose the **Frame rate**: **20 fps (50 ms)** is the normal choice, **40 fps (25 ms)** gives smoother movement, and **Custom** takes a **Frame interval (ms)** from 10 to 1000.
+5. Tap **Next**, then **Save...**, choose a place inside the show folder, and save.
 
 You can change the frame interval later in **Sequence Settings**.
 
@@ -108,11 +109,17 @@ Touch and hold something to see what you can do with it. This replaces the right
 
 ![The menu that opens when you touch and hold an effect](<../../.gitbook/assets/ipad-effect-menu.png>)
 
-The menu of an effect has **Play Effect**, **Copy**, **Cut**, **Edit Timing...**, **Lock**, **Disable**, **Randomise Settings**, **Reset to Defaults**, **Convert To...**, **Edit Description...**, presets and **Delete**. It can also select every effect in the same row, model or column. **Paste Here** is in the menu after you copy an effect. **Tools > Effect Symbols...** lists the symbols in the sequence.
+The menu of an effect has **Play Effect**, **Copy**, **Cut**, **Edit Timing...**, **Lock**, **Disable**, **Randomize Settings**, **Reset to Defaults**, **Convert To...**, **Edit Description...**, presets and **Delete**. It can also select every effect in the same row, model or column. **Paste Here** is in the menu after you copy an effect.
+
+For [effect symbols](../chapter-four-sequencer/effect-symbols.md), the menu has **Create Symbol from Effect...**. It also has **Link to Symbol...** when the sequence has a symbol, and **Unlink from Symbol** when the effect is linked to one. **Tools > Effect Symbols...** lists the symbols in the sequence.
 
 With several effects selected, it has the commands that work on all of them. You can align their starts, ends or centers, match their length, close the gaps between them, or snap them to the closest timing mark.
 
 On an empty spot, the menu has **Paste Here** after you copy an effect. If you selected a box, it also has **Create Random Effects** and **Clear Selected Range**.
+
+### Edit Menu
+
+The **Edit** menu in the menu bar also has **Color Replace...**, **Shift Effects...**, **Shift Effects And Timing...**, **Shift Selected Effects...**, **Effect Presets...** and **Command Palette...**. **Find / Replace...** searches the labels of timing marks, such as the words of the lyrics, and not the effects. See [Edit on the iPad](../chapter-five-menus/edit.md#edit-on-the-ipad).
 
 ### Row Name Menu
 
@@ -142,6 +149,7 @@ These settings in the menu change how the grid works.
 | **Effect Backgrounds**          | On           |
 | **Transition Marks**            | On           |
 | **Alternate Timing Format**     | Off          |
+| **Hide Color Update Warning**   | Off          |
 | **Grid Spacing**                | **Medium**   |
 
 ## Timeline, Waveform and Loops
@@ -217,7 +225,7 @@ The menu on the **Colors** tab saves and loads palettes, and has **Update Palett
 
 ### Presets
 
-Touch and hold an effect and choose **Manage Presets...** to open your [presets](../chapter-four-sequencer/effect-presets.md). To save one, touch and hold an effect and choose **Save as Preset...**. To use one on an effect you already have, touch and hold the effect and choose it from the menu.
+Choose **Edit > Effect Presets...**, or touch and hold an effect and choose **Manage Presets...**, to open your [presets](../chapter-four-sequencer/effect-presets.md). To save one, touch and hold an effect and choose **Save as Preset...**. To use one on an effect you already have, touch and hold the effect and choose it from the menu.
 
 ## Sequence Settings
 
@@ -257,6 +265,8 @@ If the sequence has files that cannot be found, a banner says so. Tap **Review**
 4. Tap **Timing** to choose which timing tracks to bring in.
 5. Tap **Apply**.
 
+If both shows have moving heads and the source moves them with DMX effects, the app asks **Convert the DMX moves to Moving Head effects?** when you open the file. Tap **Convert...**, or **Skip**. See [Moving Heads](../chapter-five-menus/import.md#moving-heads).
+
 The whole import is one undo step.
 
 | Type of file     | File names                             |
@@ -267,7 +277,7 @@ The whole import is one undo step.
 | HLS              | .hlsIdata                              |
 | Vixen            | .vix, .tim                             |
 
-Save the mapping with **Save Hints...** if you will import from the same source again, and use **Load Hints...** the next time. The iPad uses .xmaphint files. It cannot load the .xmap and .xjmap mapping files from the desktop.
+Save the mapping with **Save Hints...** if you will import from the same source again, and use **Load Hints...** the next time. If you do not see these buttons, tap **More**. The iPad uses .xmaphint files. It cannot load the .xmap and .xjmap mapping files from the desktop.
 
 ## Export and Share
 
@@ -299,7 +309,10 @@ These work with any keyboard connected to the iPad. **Help > Key Bindings...** s
 | **Cmd+C**, **Cmd+X**, **Cmd+V**       | Copy, cut, paste                                              |
 | **Cmd+D**                             | Duplicate                                                     |
 | **Cmd+A**, **Esc**                    | Select all, clear the selection                               |
+| **Cmd+F**                             | Find and replace text in timing marks                         |
+| **Cmd+Shift+P**, **Cmd+Shift+K**      | Effect presets, command palette                               |
 | **Cmd+R**                             | Render all                                                    |
+| **Cmd+=**, **Cmd+-**                  | Zoom the timeline in, out                                     |
 | **Cmd+1**, **Cmd+2**                  | Show or hide the preview, the inspector                       |
 | **T**, **S**                          | Add a timing mark, split a timing mark at the play marker     |
 | **L**, **U**                          | Lock, unlock the effect                                       |

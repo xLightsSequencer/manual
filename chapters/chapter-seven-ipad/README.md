@@ -83,7 +83,8 @@ This is where to find the things you know from the desktop.
 | **File > Backup**, **File > Restore Backup**    | **File > Back Up Show Folder...**, **File > Restore Backup...**            |
 | **File > Export House Preview Video**           | **Tools > Export House Preview...**                                        |
 | **File > Key bindings**                         | **Help > Key Bindings...** (a list to read, not to change)                 |
-| **Edit > Effect Symbol Library**                | **Tools > Effect Symbols...**                                              |
+| **Edit > Effect Symbol Library**                | **Tools > Effect Symbols...**. To make a symbol, touch and hold an effect. |
+| **Color Replace**, the **Shift** commands, [Command Palette](../chapter-four-sequencer/command-palette.md) | The **Edit** menu, near the bottom |
 | **Controllers** page of the **Layout** tab      | **Tools > Edit Layout...**, then **Controllers**                           |
 | **Layout** tab                                  | **Tools > Edit Layout...**                                                 |
 | **Tools > Test**                                | **Tools > Test Lights...**                                                 |
@@ -93,7 +94,7 @@ This is where to find the things you know from the desktop.
 | **Tools > Export Controller Connections**       | **Export Connections...** in the same menu                                 |
 | **Import > Import Effects**                     | **Tools > Import Effects...**                                              |
 | **View > Windows > Display Elements**           | **View > Edit Display Elements...**                                        |
-| **View > Windows > Effect Presets**             | Touch and hold an effect, then **Manage Presets...**                       |
+| **View > Windows > Effect Presets**             | **Edit > Effect Presets...**                                               |
 | **View > Windows > Jukebox**                    | **View > Jukebox...**                                                      |
 | **View > Windows > Find Effect Data**           | **Tools > Find Effect Data...**                                            |
 | **Audio** menu, playback speeds                 | **Playback > Speed**                                                       |
@@ -138,8 +139,6 @@ If a menu closes as soon as it opens, tap an empty spot in the grid to clear the
 | VAMP plugins and **Polyphonic Transcription**                                | A computer                                                          |
 | [Run Scripts](../chapter-five-menus/tools/lua-scripting.md) and command line rendering | A computer                                                    |
 | Change keyboard shortcuts                                                    | A computer. Shortcuts on the iPad are fixed.                        |
-| **Color Replace**, the **Shift** commands and the Command Palette            | A computer                                                          |
-| Make an [effect symbol](../chapter-four-sequencer/effect-symbols.md), or link effects to one | A computer. You can rename, delete and convert symbols on the iPad. |
 | Saved window layouts (perspectives)                                          | A computer. The iPad has **View > Reset Pane Sizes**.               |
 | Print or save wiring views, export models as DXF                             | A computer                                                          |
 | Export a model to LOR, Vixen, LSP, HLS or Minleon formats                    | A computer                                                          |

@@ -194,7 +194,7 @@ Click **Render All** in the toolbar and play the sequence.
 ![The Render All button, marked, to the right of the save buttons](<../.gitbook/assets/lor-render-all.png>)
 
 {% hint style="info" %}
-**iPad:** Choose **Tools > Import Effects...** in an open sequence. See [Import Effects](../chapters/chapter-seven-ipad/sequencing.md#import-effects). The iPad cannot read .xmap files from a computer. It uses its own mapping files.
+**iPad:** Choose **Tools > Import Effects…** in an open sequence. See [Import Effects](../chapters/chapter-seven-ipad/sequencing.md#import-effects). The iPad cannot read .xmap files from a computer. It uses its own mapping files.
 {% endhint %}
 
 {% hint style="success" %}

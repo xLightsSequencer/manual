@@ -175,7 +175,7 @@ A custom model can optionally keep its image visible in the Layout and House Pre
 
 | **Options/Setting** | **Description** |
 | --- | --- |
-| **Background Image** | The picture file: PNG, BMP, JPG/JPEG or GIF. A WebP picture can be chosen but doesn't show in the layout. |
+| **Background Image** | The picture file: PNG, BMP, JPG/JPEG, GIF or WebP. |
 | **Background Image Scale %** | How large the image is drawn relative to the model bounds (10 to 500, default 100 = fit the model). |
 | **Background Image Brightness %** | How bright the image appears (0 to 100, default 20). 0 = black, 100 = full brightness. |
 | **Background Image Transparency %** | How see-through the image is (0 to 100, default 0). Increase it so that props behind the image show through. At 100 the image is not shown. |

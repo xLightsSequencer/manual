@@ -17,7 +17,7 @@ To add a cube, click the **Cube** button above the preview on the Layout tab, th
 | Shape | Choose **Cube** to lay the nodes out in a rectangular box, or **Cylinder** to wrap the layers into a round tube. See below. |
 | Starting Location | The corner where the pixel string wiring starts: **Front** or **Back**, **Bottom** or **Top**, **Left** or **Right**. The default is **Front Bottom Left**. |
 | Direction | Direction of the wiring and how it "snakes" through the nodes. **Horizontal** proceeds left and right based on the front perspective. **Vertical** will go up and down. **Stacked** will wire each layer then move to the next layer. Each can be **Left/Right** or **Front/Back**. The default is **Horizontal Left/Right**. See below for examples. |
-| Strand Style | <p><strong>Zig Zag</strong> - Wiring winds back and forth.</p><p><strong>No Zig Zag</strong> - Wiring follows the direction and starts back at the beginning of the next line.</p><p><strong>Alternate Pixel</strong> (spelled "Aternate Pixel" in xLights) - Wiring 'jumps' over every other node and then winds back through the nodes it skipped.</p> |
+| Strand Style | <p><strong>Zig Zag</strong> - Wiring winds back and forth.</p><p><strong>No Zig Zag</strong> - Wiring follows the direction and starts back at the beginning of the next line.</p><p><strong>Alternate Pixel</strong> - Wiring 'jumps' over every other node and then winds back through the nodes it skipped.</p> |
 | Layers All Start in Same Place | All the wiring for each layer will start in the same location. |
 | Width | Width of the cube in nodes (1 to 100, default 5). **Circumference** for a cylinder. |
 | Height | Height of the cube in nodes (1 to 100, default 5). |

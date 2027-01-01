@@ -1,6 +1,6 @@
 # Moving Head
 
-The Moving Head effect aims, moves and colors DMX moving heads. Put it on a moving head model, or on a group of them to move up to eight heads together. How to set up the model is on the [DMX Moving Head Advance](../../chapters/chapter-four-tabs/models/dmx-model/dmx-moving-head-advance.md) page.
+The Moving Head effect aims, moves and colors DMX moving heads. Put it on a moving head model, or on a group of them to move up to eight heads together. How to set up the model is on the [DMX Moving Head Advance](../../chapters/chapter-four-tabs/models/dmx-model/dmx-moving-head-advance.md) page. [Import Effects](../../chapters/chapter-five-menus/import.md#moving-heads) can convert the moves of heads that were sequenced with the [DMX](dmx.md) effect to Moving Head effects.
 
 To let xLights place moving head effects for a whole song, see [Generate Moving Head Effects](../../chapters/chapter-five-menus/tools/generate-moving-head-effects.md).
 

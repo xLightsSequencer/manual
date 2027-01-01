@@ -30,7 +30,7 @@ More ways to zoom are in [Timeline and Waveform](../../chapter-four-sequencer/ti
 
 ### Previews
 
-This submenu is only there when your show has more previews than the House Preview. Click a preview to open it in its own window, and click it again to close it. With three or more extra previews, **Show All** opens all of them.
+This submenu is only there when your show has more previews than the House Preview. Click a preview to open it in its own window, and click it again to close it. With two or more extra previews, **Show All** opens all of them.
 
 ### Toolbars
 

@@ -76,6 +76,7 @@ These keys change what the drag does. You can press or release them while you dr
 | **Alt** (**Option** on a Mac) | Makes a copy. The ghosts are green. |
 | **Shift** | Locks the time, so that the effects only move to other rows. |
 | **Ctrl** (**Cmd** on a Mac) | Turns snapping to the timing marks on for this drag, or off if it is on. Press it after you start to drag, because **Ctrl** and a click changes the selection. |
+| **Esc** | Cancels the move. The effects stay where they were. |
 
 Snapping needs an active timing track. To have it on all the time, tick **Snap to Timing Marks** in **Preferences > [Effects Grid](../../chapter-five-menus/file/settings/effects-grid.md)**.
 
@@ -200,6 +201,7 @@ Right-click an effect for these commands. The commands not listed here have thei
 | Description | Lets you write a note that stays with the effect. |
 | Lock / Unlock | A locked effect can't be moved, resized or deleted. The keys are **Ctrl+L** and **Ctrl+U** (**Cmd+L** and **Cmd+U** on a Mac). |
 | Disable Render / Enable Render | A disabled effect stays on the grid but doesn't light anything. |
+| Find Possible Source Effects | Only on the row of a node. Lists the effects that may light this node at the place you clicked, in the [Find Effect Data](../../chapter-five-menus/view/windows.md#find-effect-data) window. |
 | Create Symbol from Effect... / Link to Symbol / Unlink from Symbol | Lets several effects share the same settings. See [Effect Symbols](../effect-symbols.md). |
 | Effect Presets | Opens the saved effects. See [Effect Presets](../effect-presets.md). |
 
@@ -316,4 +318,4 @@ Right-click an effect and choose **Split** to divide it into two effects at the 
 | Create random effects | Select a range, press and hold an empty place in it and choose **Create Random Effects**. |
 | Copy a whole model or row | Press and hold the row name. |
 
-With a keyboard you can also use **Cmd+X**, **Cmd+C**, **Cmd+V** and **Cmd+Z**, **Cmd+D** to duplicate, **Option+Cmd+V** to paste at the original time, **L** and **U** to lock and unlock, and **Option+Left** or **Option+Right** to move an effect by one frame. **Cmd+X** cuts all the selected effects, but **Cmd+C** copies only one.
+With a keyboard you can also use **Cmd+X**, **Cmd+C**, **Cmd+V** and **Cmd+Z**, **Cmd+D** to duplicate, **Option+Cmd+V** to paste at the original time, **L** and **U** to lock and unlock, and **Option+Left** or **Option+Right** to move an effect by one frame. **Cmd+X** and **Cmd+C** take all the selected effects.

@@ -66,12 +66,12 @@ The list below **Name** selects the type of face definition. There are three typ
 Many models you download from a vendor already have a face definition.
 
 {% hint style="info" %}
-**iPad:** Go to **Tools > Edit Layout…**, select the model and tap **Faces**. Tap a face definition to change it, or swipe to delete it. The editor shows the parts of the face as a list of names and values. Type other node numbers, or tap the hand button to pick the nodes on the model. Tap **Save** when you are done. Make new face definitions in the desktop app. The iPad editor has no choice for the type of face, and the mouth shapes under **Suggested keys** don't have the names that the Faces effect looks for.
+**iPad:** Go to **Tools > Edit Layout…**, select the model and tap **Faces**. Tap a face definition to change it, or swipe to delete it. The editor shows the parts of the face as a list of names and values. Type other node numbers, or tap the hand button to pick the nodes on the model. Tap **Save** when you are done. To make a new face definition, type a name under **Add** and tap **Add**. It is always of the type **Node Ranges**. Then open it and tap the names under **Suggested keys** to add the mouth shapes, eyes and outline.
 {% endhint %}
 
 ## Single Node
 
-For each phoneme (mouth shape), click the **Nodes** cell to select it. Then click it again to open the list, and select the nodes that will be turned on. To select more than one, hold down **Ctrl** (**Cmd** on a Mac) while you click.
+For each phoneme (mouth shape), double-click the **Nodes** cell to open the list, and select the nodes that will be turned on. To select more than one, hold down **Ctrl** (**Cmd** on a Mac) while you click.
 
 ![Node list open for one of the mouth shapes](<../../../.gitbook/assets/layout-face-single-nodes.png>)
 
@@ -166,7 +166,7 @@ Then select the **Image placement**:
 * **Scale Keep Aspect Ratio** makes the image as large as fits, without stretching it out of shape.
 * **Scale Keep Aspect Ratio Crop** fills the whole matrix without stretching the image out of shape, and cuts off what doesn't fit.
 
-The list shows **Centered** for a new face, but the images are stretched as with **Scaled** until you select something. If you want **Centered**, select another choice first and then **Centered**.
+A new face starts with **Scaled**.
 
 ![Image placement list](<../../../.gitbook/assets/layout-face-image-placement.png>)
 
@@ -304,7 +304,7 @@ Other settings you will often use:
 
 All settings are described on the [Faces effect page](../../../effects/off/faces.md).
 
-The mouth movements should appear automatically on the model.
+The mouth movements should appear automatically on the model. If the model stays dark, check that it has a [face definition](#face-definition). Without one, in the model or in the sequence, the Faces effect lights nothing.
 
 ![Faces effect on the grid with the mouth shapes below it](<../../../.gitbook/assets/sequencer-faces-effect-on-grid.png>)
 

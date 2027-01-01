@@ -101,7 +101,7 @@ The other windows also change how an effect looks:
 * [**Layer Settings**](../../chapters/chapter-four-sequencer/layers/layer-settings.md) sets how the effect is placed on the model, for example its size and rotation.
 
 {% hint style="info" %}
-**iPad:** The settings are in the inspector, on the **Effect**, **Colors**, **Blending** and **Buffer** tabs. They have the same names as on the desktop. There are no padlocks. To get random settings, touch and hold the effect in the grid and choose **Randomise Settings**. To change one setting of several effects, select them, touch and hold the setting and choose **Apply to N Other Selected**. The button with four arrows above the settings copies all the settings to the other selected effects. To start again, choose **Reset to Defaults** from the **…** menu next to the effect name. See [Change Effect Settings](../../chapters/chapter-seven-ipad/sequencing.md#change-effect-settings).
+**iPad:** The settings are in the inspector, on the **Effect**, **Colors**, **Blending** and **Buffer** tabs. They have the same names as on the desktop. There are no padlocks. To get random settings, touch and hold the effect in the grid and choose **Randomize Settings**. To change one setting of several effects, select them, touch and hold the setting and choose **Apply to N Other Selected**. The button with four arrows above the settings copies all the settings to the other selected effects. To start again, choose **Reset to Defaults** from the **…** menu next to the effect name. See [Change Effect Settings](../../chapters/chapter-seven-ipad/sequencing.md#change-effect-settings).
 {% endhint %}
 
 ## Choosing an Effect

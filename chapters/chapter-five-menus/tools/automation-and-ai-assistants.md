@@ -42,7 +42,7 @@ Open **File > Preferences...**, click **Output**, and choose a port under **Auto
 
 ![The Output page of Preferences, with the automation port set to Port A](<../../../.gitbook/assets/preferences-output.png>)
 
-* **API Port**: **Disabled** (the default) turns automation off. **Port A (49913)** or **Port B (49914)** turns it on. Two copies of xLights running at the same time need different ports. If another program already uses the port you choose, the setting goes back to **Disabled**. If the port is taken when xLights starts, xLights tries the other port first. The same setting chooses which copy xFade and xSchedule's Jukebox talk to.
+* **API Port**: **Disabled** (the default) turns automation off. **Port A (49913)** or **Port B (49914)** turns it on. Two copies of xLights running at the same time need different ports. If the port you choose cannot be opened, for example because another program uses it, xLights uses the other port for now. If that one cannot be opened either, automation is off for now. Your choice stays as it is, the list shows **not available** after it, and a message in the status bar says which port is used. The same setting chooses which copy xFade and xSchedule's Jukebox talk to.
 * **API Access From**: with **This computer only** (the default), only programs on this computer can connect. **Other computers too** lets every computer on your network connect. They can then read things such as your list of models and controllers without asking.
 * **API Edit Approval**: who has to be approved by you before they can change anything.
   * **Auto (web pages and other computers)** (the default): web pages and other computers need your approval for everything that changes anything. Programs on this computer need it only for live editing of the open sequence and layout (see [Approving edits](#approving-edits)), not for the older script commands.
@@ -88,6 +88,9 @@ The server lists its tools to the assistant, with a description and parameters f
 * **Layout**: models, groups, 3D objects, submodels, faces, states, wiring, 3D placement and controllers.
 * **Lights**: turn the output to your lights on or off.
 * **Undo**: undo and redo, and undo of only the assistant's own changes to the sequence (it stops at anything you have changed since, so your work is never lost).
+* **Advice**: how to plan and check a good sequence.
+
+The server also offers three ready-made requests: **Sequence a song**, **Improve a section** and **Review a sequence**. Assistants that support MCP prompts can show them to you. **Review a sequence** only reports and changes nothing.
 
 The full command list, with every parameter, is in [`documentation/xlDo Commands.txt`](https://github.com/xLightsSequencer/xLights/blob/master/documentation/xlDo%20Commands.txt) in the xLights source.
 
@@ -102,7 +105,7 @@ The request says who is asking, which sequence, what it says it is going to do, 
 * **Allow** starts an *edit session*. The assistant can then make changes until the session ends.
 * **Deny** refuses. The assistant can't change anything. A web page or another computer can't ask again for 10 minutes.
 
-A session ends when you choose **Tools > End Automation Edit Sessions**, you press **Stop** above the sequencer, the sequence closes, the assistant ends it, or it has not been used for 30 minutes. A session limited to some rows can't change other rows, and can't use the normal undo or redo. A live edit sent without an approved session is refused.
+A session ends when you choose **Tools > End Automation Edit Sessions**, you press **Stop** above the sequencer, the sequence closes or is saved under a new name, the assistant ends it, or it has not been used for 30 minutes. A session limited to some rows can't change other rows, and can't use the normal undo or redo. A live edit sent without an approved session is refused.
 
 While you are in the middle of an edit yourself, such as dragging an effect, or while a dialog is open in xLights, an assistant's change is turned away with a "busy" or "dialog is open" answer. The assistant can try again a moment later.
 
@@ -139,7 +142,7 @@ The iPad app has the same automation interface, in **Settings > Automation**. Tu
 | **Automation API** | **Off** (the default), **Port A (49913)** or **Port B (49914)** |
 | **Access from** | **This iPad only** (the default) or **Other computers too**. Choose **Other computers too** to use an assistant on your computer. Anything on your network can then read the show and the sequence without asking. |
 | **Edit approval** | **Auto (web pages and other computers)** (the default), **Always** or **Never**, as on a computer |
-| **Connection** | Shows the address to give to the assistant, such as `http://192.168.1.30:49913/mcp`. While an assistant is allowed to edit, **End Automation Edit Sessions** is here too. |
+| **Connection** | Shows whether the port is open, and the address to give to the assistant, such as `http://192.168.1.30:49913/mcp`. While an assistant is allowed to edit, **End Automation Edit Sessions** is here too. |
 
 It works only while xLights is on the screen. An assistant can edit, save and render the sequence that is open, change the layout, and turn the output to lights on and off. It can't open, create or close a sequence, so open the sequence first.
 

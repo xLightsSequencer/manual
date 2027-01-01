@@ -111,6 +111,8 @@ This setting is for fixtures that have light channels as well as other channels,
 | Output Only | The effect sets everything except the light: for example the height, the valve or the aim. |
 | Lights Only | The effect sets only the colors of the light. |
 
+On flame, cold spark and CO2 machines, only the [SFX](../../../effects/off/sfx.md) and DMX effects can fire the machine, unless **Allow Pixel Effects To Fire** is ticked for the model on the Layout tab.
+
 The channels an effect doesn't set stay as the layers below leave them. So you can put the color on one layer and the movement on another.
 
 ## Transitions

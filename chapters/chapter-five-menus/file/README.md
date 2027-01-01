@@ -37,7 +37,7 @@ Create a new sequence: a musical sequence, an animation or an effect sequence. Y
 [new-sequence.md](new-sequence.md)
 {% endcontent-ref %}
 
-![First page of the new sequence wizard with the buttons Musical Sequence, Animation and Effect Sequence](<../../../.gitbook/assets/new-sequence-wizard.png>)
+![First page of the new sequence wizard, What kind of sequence?, with the buttons Musical sequence, Animation and Effect sequence](<../../../.gitbook/assets/new-sequence-wizard.png>)
 
 ### ![Open Sequence icon](<../../../.gitbook/assets/file-menu-icon-open-sequence.png>) Open Sequence
 
@@ -182,20 +182,29 @@ The shortcuts are kept in the file xlights\_keybindings.xml, in the show folder 
 
 ### Export House Preview Video
 
-The Export House Preview Video feature will "Play" the loaded sequence and create a video file (.mp4) of the House Preview, with the sound of the sequence. The House Preview window doesn't have to be open.
+The Export House Preview Video feature will "Play" the loaded sequence and create a video file (.mp4) of the House Preview, with the sound of the sequence. The House Preview window doesn't have to be open. The sequence must be rendered first, so use **Render All** if you are not sure.
 
 ![File menu with Export House Preview Video selected](<../../../.gitbook/assets/file-menu-export-house-preview-video.png>)
 
-Choose the **Resolution**, then click **Export...** and choose a name for the video:
+1. Choose the **Resolution**:
 
-* **Current House Preview size**
-* **1280 x 720 (HD)**, **1920 x 1080 (Full HD)**, **2560 x 1440 (QHD)** or **3840 x 2160 (4K UHD)**
-* **Custom**, with your own **Width** and **Height**
+   * **Current House Preview size**
+   * **1280 x 720 (HD)**, **1920 x 1080 (Full HD)**, **2560 x 1440 (QHD)** or **3840 x 2160 (4K UHD, best on YouTube)**
+   * **Custom**, with your own **Width** and **Height**
+2. Set the other options if you like. The preview on the right shows the result. Move the slider below it to see another moment of the sequence, and click **Refresh preview** to draw it again.
+3. Click **Export...** and choose a name for the video.
+
+| Option | What it does |
+| --- | --- |
+| **Colour range** | Keep **Standard / TV**. It is right for YouTube, phones and browsers. **Full / PC** is for players that expect the full range. |
+| **Add glow and colour grade** | Makes the lights glow and the colors stronger in the video. Pick a **Preset**: **Subtle**, **Showcase** or **Vivid**. If you change a slider below it, such as **Glow strength** or **Saturation**, the preset becomes **Custom**. |
+| **Light size (Square/Smooth)** | Draws the lights of square and smooth models smaller or larger, from x0.50 to x4.00. |
+| **Background image brightness (2D)** | Makes the background picture darker, so that the lights stand out. |
 
 The video gets the size you choose, whatever the size of the House Preview on the screen. The codec and the bitrate are set in [**Preferences > Other**](settings/other.md).
 
 {% hint style="info" %}
-**iPad:** use **Tools > Export House Preview…**. Choose the resolution (up to 4K) and **Compressed** or **High Quality**. When the video is ready, you can share it or save it.
+**iPad:** use **Tools > Export House Preview…**. Choose the resolution (up to 4K) and **Compressed (H.264)** or **High Quality (HEVC)**. The glow, light size and background options are not on the iPad. When the video is ready, you can share it or save it.
 {% endhint %}
 
 ### ![Open Show Directory icon](<../../../.gitbook/assets/file-menu-icon-show-folder.png>) Select Show Folder
@@ -286,6 +295,31 @@ As with F10, the unsaved changes of an open sequence are written to its .xbkp fi
 
 {% hint style="info" %}
 **iPad:** there is no alternate backup.
+{% endhint %}
+
+### Git
+
+Git is a free program that keeps every version of your files. Many people use it with a website such as GitHub, to have a copy away from home or to share a show. This submenu is only there when Git is installed on your computer. xLights looks for it when it starts.
+
+| Command | What it does |
+| --- | --- |
+| **Commit...** | Stores the present version of the files in your show folder. Type a short **Commit message** that says what you changed. The first time, xLights makes the show folder a Git repository (a folder that Git keeps the history of). |
+| **Push** | Sends your commits to the server. |
+| **Pull** | Gets newer commits from the server into your show folder. |
+
+* Save your sequence and your layout first. A commit holds the files on the disk, not your unsaved changes.
+* A commit takes in the subfolders too, with music, videos and FSEQ files. It leaves out the **Backup** folder and files larger than 100 MB.
+* **Push** and **Pull** need a server. xLights has no window to set one up, so do that once with Git itself or with a program such as GitHub Desktop.
+* If nothing has changed since the last commit, there is nothing to store. xLights may then say that the commit failed.
+
+To share a show with other people, see also [Sharing a show folder](../../chapter-six-advanced-features/sharing-a-show-folder.md).
+
+{% hint style="warning" %}
+Use a private repository on the server. Your show folder can hold music and sequences that you bought, and the addresses of your controllers.
+{% endhint %}
+
+{% hint style="info" %}
+**iPad:** there is no Git menu.
 {% endhint %}
 
 ### Quit

@@ -30,9 +30,7 @@ There are modes to show numbers and to count down, and color options to cycle th
 The effect also works on a submodel. Then only the nodes that are in the submodel light up.
 
 {% hint style="info" %}
-**iPad:** Use the effect with a **Timing Track**. The **State** list on the iPad shows the names of the definitions instead of the states, so you cannot choose a single state there. Choose it on a computer. The iPad then shows it with "(missing)" behind the name, but it works.
-
-Make the state definitions on a computer too if you can. The iPad can edit them, but only as a plain list, see [Define states on the iPad](state.md#define-states-on-the-ipad).
+**iPad:** Make the state definitions on a computer if you can. The iPad can edit them, but only as a plain list, see [Define states on the iPad](state.md#define-states-on-the-ipad).
 {% endhint %}
 
 ## Definition
@@ -96,7 +94,14 @@ Now type the nodes that light up for each state. In this example each number is 
 
 ### Define states on the iPad
 
-Open **Tools > Edit Layout…**, tap the model and open **States** in the **Model Data** section. You can add a definition, add its values by name, tap the hand to pick nodes, and save. The values have the names that xLights uses in its files: `s001-Name` is the name of the first state, `s001` its nodes and `s001-Color` its color. A new definition also needs the key `Type` with the value `NodeRange`, or no lights turn on. The iPad has no **7 Segment Display** and no **Play**.
+Open **Tools > Edit Layout…**, tap the model and open **States** in the **Model Data** section. The states are shown under the names that xLights uses in its files: `s001-Name` is the name of the first state, `s001` its nodes and `s001-Color` its color.
+
+1. Type a name for the definition and tap **Add**. Then tap the definition to open it.
+2. Under **Add state**, type the name of a state and tap **Add**. This makes the next free number, for example `s001` and `s001-Name`. A name can't have spaces, and the only punctuation it can have is `- _ / \ | #`.
+3. Tap the hand next to `s001` and pick the nodes.
+4. Go back and tap **Save**.
+
+The iPad has no **7 Segment Display** and no **Play**.
 
 ## Use It in a Sequence
 

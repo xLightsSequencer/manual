@@ -141,9 +141,7 @@ These need the desktop version:
 * Saved perspectives and window layouts
 * The AC toolbar
 * Changing key bindings
-* **Color Replace**, the **Shift** commands and the Command Palette
-* Making [effect symbols](../chapter-four-sequencer/effect-symbols.md) and linking effects to them
-* **Alternate Backup**
+* **Alternate Backup** and the **Git** menu
 * Filtering the rows in the sequencer, and **Mark Spot** and **Return to Spot**
 * Printing wiring views, and exporting them as DXF
 

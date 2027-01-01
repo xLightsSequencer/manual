@@ -43,7 +43,7 @@ The list shows the devices that were found. The names start with `/dev/ttyUSB`, 
 {% endtab %}
 {% endtabs %}
 
-If you open the show on another computer, choose the port again.
+If you open the show on another computer, choose the port again. The port that is saved in the show stays in the list, even if its adapter is not plugged in now. If you plug in an adapter while xLights is open, select another controller and then this one again to see the new port.
 
 ### Speed
 
@@ -91,8 +91,10 @@ If the USB adapter is plugged into a Falcon Player instead of this computer, set
 | **IP Address** | The address of the FPP. |
 | **FPP Proxy IP/Hostname** | The proxy, if the FPP is behind another one. |
 | **Protocol** | The protocol of the serial device. |
-| **Port** | The port on the FPP: ttyS0 to ttyS5, ttyUSB0 to ttyUSB5, ttyACM0 to ttyACM5 or ttyAMA0. |
-| **Speed** | 9600 to 921600. Not shown for protocols with a fixed speed. |
+| **Port** | The port on the FPP: ttyS0 to ttyS5, ttyUSB0 to ttyUSB5, ttyACM0 to ttyACM5, ttyAMA0, i2c-1, spidev0.0 or spidev0.1. |
+| **Speed** | 9600 to 921600. Only for the tty ports, and not shown for protocols with a fixed speed. |
+| **I2C Device** | The address of the device (0x00 to 0x7F). Only for the i2c port. |
+| **Speed (kHz)** | The speed of the SPI port. Only for the spidev ports. |
 
 ## LOR Optimised
 

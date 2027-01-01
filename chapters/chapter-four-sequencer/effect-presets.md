@@ -23,7 +23,7 @@ Each preset name is followed by the number of effect layers it uses and its leng
 | \[2+3, 1500ms]    | Two empty layers, and then three layers with effects.                                         |
 
 {% hint style="info" %}
-**iPad:** Touch and hold an effect and select **Manage Presets…**. See [Presets on the iPad](#presets-on-the-ipad).
+**iPad:** Select **Edit > Effect Presets…**, press **Cmd+Shift+P**, or touch and hold an effect and select **Manage Presets…**. See [Presets on the iPad](#presets-on-the-ipad).
 {% endhint %}
 
 ### New Preset
@@ -105,7 +105,7 @@ If you use a base show folder, its presets are under **From Base** at the top of
 
 ### Presets on the iPad
 
-Touch and hold an effect and select **Manage Presets…**.
+Select **Edit > Effect Presets…**, or touch and hold an effect and select **Manage Presets…**.
 
 * **Save:** Select effects on the grid, open the window and tap **Save Selection as Preset**. To save one effect, you can also touch and hold it and select **Save as Preset…**.
 * **Apply:** Select an effect on the grid, select a preset and tap **Apply**. The preset takes the place of the selected effect. If you selected several effects, the preset takes the place of each of them. **Apply Mode** has the same **Relative** and **Using Layers** choices as the desktop. **Auto** uses the one that fits the preset.

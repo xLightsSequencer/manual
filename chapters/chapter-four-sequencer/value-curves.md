@@ -91,7 +91,7 @@ Hover over a preset to see its name.
 
 ### Value Curves on the iPad
 
-The editor has the same types of curves. Turn on **Active** to use the curve. Several sliders have other names than on the desktop, and some of the names don't fit what the slider does. Watch the graph at the top while you move them. For a **Custom** curve, tap an empty place in the graph to add a point and drag a point to move it. This works only while **Cycles** is 1.
+The editor has the same types of curves. Turn on **Active** to use the curve. The sliders have the same names and ranges as on the desktop. The graph at the top shows what they do. For a **Custom** curve, tap an empty place in the graph to add a point and drag a point to move it. This works only while **Cycles** is 1.
 
 **Copy** and **Paste** take a curve to another setting. **Load Preset…**, **Save As Preset…** and **Export…** use the same .xvc files as the desktop.
 

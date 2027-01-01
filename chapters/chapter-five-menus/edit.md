@@ -74,6 +74,9 @@ The iPad has an **Edit** menu in the menu bar. Undo, redo, cut, copy and paste a
 
 * **Paste at Original Time** (**Option+Cmd+V**), **Duplicate** (**Cmd+D**), **Select All** (**Cmd+A**), **Delete** and **Clear Selection** (**Esc**) are in this menu.
 * **Lock Effect** (**L**) and **Unlock Effect** (**U**) protect an effect from changes.
-* The **Shift** commands and **Color Replace** are not in the menu. Use xLights on a computer for them.
-* For presets, touch and hold an effect and select **Manage Presets…**.
+* **Shift Effects…**, **Shift Effects And Timing…** and **Shift Selected Effects…** open one window. Type the milliseconds under **Offset**, check what moves under **Apply To**, and tap **Apply**.
+* **Color Replace…** replaces a color. Pick the **Existing colour** and the color to **Replace with**, and tap **Replace**. Turn on **Selected effects only** to leave all other effects alone.
+* **Find / Replace…** (**Cmd+F**) searches the labels of timing marks, such as the words of the lyrics.
+* **Effect Presets…** (**Shift+Cmd+P**) opens the presets. You can also touch and hold an effect and select **Manage Presets…**.
+* **Command Palette…** (**Shift+Cmd+K**) is in this menu, not in the Help menu.
 * **Effect Symbols…** is in the **Tools** menu.

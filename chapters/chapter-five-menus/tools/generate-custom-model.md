@@ -86,13 +86,9 @@ There are three kinds of props you can use this for:
 
 1. A static prop, such as a wireframe reindeer, where all the lights go on and off together. A photo is enough.
 2. A pixel prop, where each node has three channels.
-3. A single channel prop, such as a singing face, where one channel lights several bulbs. Turn on all its channels and take a photo, as for a static prop. xLights finds the bulbs, but not which channel each one belongs to.
+3. A single channel prop, such as a singing face, where one channel lights several bulbs. Turn on all its channels and take a photo, as for a static prop. xLights finds the bulbs, but not which channel each one belongs to. If each channel lights only one spot, you can record a video instead and [mark the bulbs by hand](generate-custom-model.md#marking-the-bulbs-by-hand).
 
 For a pixel prop you record a video while xLights plays a test pattern. Use the **Prepare** tab for that. For a photo, skip to the [static example](generate-custom-model.md#static-channel-example).
-
-{% hint style="warning" %}
-The type **Single channel** on the **Prepare** tab does not help here. It only flashes all the lights, so xLights cannot tell the channels apart in the video.
-{% endhint %}
 
 #### Recording the test pattern
 
@@ -100,14 +96,14 @@ The type **Single channel** on the **Prepare** tab does not help here. It only f
 
 | Option | Description |
 | --- | --- |
-| **Type** | **Nodes, found automatically** for pixels (default). **Nodes, marked by hand** for pixels when you want to click each bulb yourself. **Single channel** only flashes all the lights. |
+| **Type** | **Nodes, found automatically** for pixels (default). **Nodes, marked by hand** for pixels when you want to click each bulb yourself. **Single channel, marked by hand** for lights that use one channel each. It lights the channels one at a time. |
 | **Number of nodes or channels** | How many pixels the prop has (default 100). |
 | **Start channel** | The start channel of the model (default 1). |
 | **Intensity** | How bright the lights are (1 to 255, default 10). It starts low on purpose, because bright bulbs flare in a video. Leave it there unless the video is too dark. |
 
-Place the camera so that it is steady and sees all the lights. Click **Run Capture Pattern**. The message "Please prepare to video the model ... press ok when ready to start." appears.
+Place the camera so that it is steady and sees all the lights. Click **Run Capture Pattern**. The message "Point the camera at the lights and start recording. Click OK to run the test pattern." appears.
 
-Start recording, then click **OK**. The pattern must start within the first 30 seconds of the video. xLights flashes all the lights twice. With **Nodes, found automatically** all the bulbs then change between red, green and blue a few times, and this tells xLights which bulb is which. With **Nodes, marked by hand** the bulbs light one after another. When a message asks you to stop the video, stop recording.
+Start recording, then click **OK**. The pattern must start within the first 30 seconds of the video. xLights flashes all the lights twice. With **Nodes, found automatically** all the bulbs then change between red, green and blue a few times, and this tells xLights which bulb is which. With the two types that are marked by hand, the bulbs light one after another. When the message "The test pattern is finished. Stop recording." appears, stop recording.
 
 Copy the video from the camera to your computer.
 
@@ -210,7 +206,7 @@ Click **Save** to save the custom model as an `.xmodel` file. Then import it on 
 
 #### Marking the bulbs by hand
 
-Use this when xLights cannot find the bulbs on its own. Record the pattern with the type **Nodes, marked by hand**, and choose the same type on the **Process** tab.
+Use this when xLights cannot find the bulbs on its own. Record the pattern with the type **Nodes, marked by hand**, or **Single channel, marked by hand** for lights that use one channel each. For both, choose **Nodes, marked by hand** on the **Process** tab.
 
 On the **By Hand** page, click the lit bulb in the picture. The video moves on to the next bulb. If no bulb is lit, or the wrong one, use **Skip Back** and **Skip Forward**. **Undo Last Bulb** takes back your last click. Click **Next** when you have marked all the bulbs, then save the model.
 

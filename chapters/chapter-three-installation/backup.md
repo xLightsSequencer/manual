@@ -54,6 +54,18 @@ A backup holds what was last saved. Changes that you haven't saved yet are not i
 
 The [Backup preferences](../chapter-five-menus/file/settings/backup.md) page explains the other settings, such as where backups go and how long they are kept. [Backup and Recovery](../chapter-five-menus/file/backup-and-recovery.md) explains what is saved and how to get it back.
 
+### Keep a History with Git
+
+If you already use Git, xLights can keep a history of your show folder with it. This is optional and does not replace a backup. The menu **File > Git** is only there if Git is installed on your computer. It is not on the iPad.
+
+| Menu item | Description |
+| --- | --- |
+| **Commit...** | Asks for a message and stores the current state of the files in the show folder. The first time, it also sets up Git in this folder. The `Backup` folder and files over 100 MB are not included. |
+| **Push** | Sends the stored changes to your Git server. |
+| **Pull** | Gets changes from your Git server. |
+
+Save your work before you choose **Commit...**. **Push** and **Pull** only work if you have connected the folder to a Git server yourself. xLights does not do that for you. xLights does not load the changed files by itself after a **Pull**. Close xLights and open it again to see them.
+
 ### Install the New Version
 
 {% tabs %}

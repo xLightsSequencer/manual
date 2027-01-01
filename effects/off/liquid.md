@@ -22,7 +22,7 @@ These settings apply to the whole effect:
 | **Type** | How the particles behave: **Powder**, **Elastic** (default), **Spring**, **Tensile**, **Viscous**, **Static Pressure**, **Water**, **Reactive** or **Repulsive**. For example, Water flows freely, Elastic particles bounce, Viscous particles stick together and Powder behaves like sand. |
 | **Lifetime** | How long a particle lives before it disappears, in hundredths of a second (0 to 1000). The default of 1000 is about 10 seconds. At 0 the particles live until the end of the effect. Has a value curve. |
 | **Size** | Size of the particles, in thousandths of a pixel (1 to 10000, default 500). Values above 1000 can make rendering much slower. |
-| **Warm Up Time** | Runs the simulation for a while before the first frame, so the effect begins with particles already in place (0 to 25.00 seconds). 0 (default) starts with an empty model. |
+| **Warm Up Time** | Runs the simulation for a while before the first frame, so the effect begins with particles already in place (0 to 2500, default 0). The unit is a hundredth of a second, so 100 is 1 second. 0 starts with an empty model. |
 | **Despeckle Threshold** | Fills in black pixels inside the liquid with the average color of the pixels around them (0 to 4, default 0, which is off). 1 only fills pixels without any black pixel around them; higher values also fill pixels that have a few. |
 | **Gravity** | Strength of the gravity (-100.0 to 100.0, default 10.0). Negative values push the particles the other way. Has a value curve. |
 | **Gravity Angle** | Direction in which gravity pulls, in degrees (0 to 360, default 0): 0 is down, 90 is left, 180 is up and 270 is right. Has a value curve. |

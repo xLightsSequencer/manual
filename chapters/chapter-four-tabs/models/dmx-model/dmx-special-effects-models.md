@@ -19,7 +19,7 @@ These settings of xLights help you to avoid mistakes while you program:
 | Setting | What it does |
 | --- | --- |
 | **Enable SFX Output (flame, spark, CO2)** | Default off. While it is off, xLights sends 0 to every Flame, Cold Spark and CO2 Jet model when it outputs to lights, so that you can test a sequence with the machines connected. |
-| **Allow Pixel Effects To Fire** (on each Flame, Cold Spark and CO2 Jet model) | Default off. While it is off, a normal effect on a group, on a submodel or with the **Per Head** render style can't fire the machine. When it is on, any lit pixel fires it. See the warning below for other render styles. |
+| **Allow Pixel Effects To Fire** (on each Flame, Cold Spark and CO2 Jet model) | Default off. While it is off, only the DMX effect and the SFX effect can fire the machine. Normal effects can't, whatever their render style. The Servo, State and Faces effects count as normal effects here. When it is on, normal effects on the model or on a group it is in can fire it too. |
 | Safety channel (Flame) or arm channel (Cold Spark) | The machine fires only while this channel is within a range that you set. |
 | Limits such as **Max Burn (s)** and **Max Duty (%)** | **Tools > Check Sequence** warns when a sequence goes over them. They don't stop the machine. |
 
@@ -40,7 +40,7 @@ Know the limits of **Enable SFX Output**:
 Know the limits of **Allow Pixel Effects To Fire**:
 
 * It doesn't stop the DMX effect or the SFX effect. Both are made to fire the machine.
-* It doesn't cover a normal effect that you put directly on the machine's own row with a render style other than **Per Head**, such as **Default**. Some effects, for example Plasma, Butterfly and Video, then write straight to the channels and can fire the machine. Use only the DMX effect or the SFX effect on that row, or set the render style to **Per Head**.
+* When it is on, an effect for the whole house on a group can fire the machine. Leave it off unless you really want that.
 {% endhint %}
 
 ## Add a machine

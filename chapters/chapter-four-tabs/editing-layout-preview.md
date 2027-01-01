@@ -46,6 +46,6 @@ When a Preview is deleted, all the Models currently assigned to it will become u
 
 ## Opening a Preview While Sequencing
 
-When an additional Preview is created, a **Previews** option to select and open it on your sequencer will be available on the **View** menu. Click on the preview name to open the preview in its own window, and click it again to close it. With three or more additional previews, **Show All** opens them together. This option is not available if only the built in previews exist.
+When an additional Preview is created, a **Previews** option to select and open it on your sequencer will be available on the **View** menu. Click on the preview name to open the preview in its own window, and click it again to close it. With two or more additional previews, **Show All** opens them together. This option is not available if only the built in previews exist.
 
 ![The View menu with the Previews submenu open, listing Show All and three previews](<../../.gitbook/assets/layout-view-previews-menu.png>)

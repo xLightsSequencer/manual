@@ -171,6 +171,22 @@ When two computers save the same file before the cloud service has synced, the s
 
 After a merge, the copy and your previous file are in the backup folder of the show, in case you need them.
 
+## Keep Versions with Git
+
+Git is a separate program that keeps every version of your files and can copy them to a server. If it is installed on your computer, the desktop **File** menu has a **Git** submenu. If you do not see it, xLights did not find git.
+
+| Choice | What it does |
+| --- | --- |
+| **Commit...** | Records the show folder as it is now, with a short message from you. The first time, it also sets up git in the show folder. The Backup folders and files over 100 MB are left out. |
+| **Push** | Sends your commits to the server. |
+| **Pull** | Gets the commits that others pushed. |
+
+xLights does not set up the server. Do that once with git itself before you use **Push** and **Pull**. Save your work before you choose **Commit...**, because only saved files are recorded. Use a private place on the server, because the show folder can hold music and sequences that you bought. See [Git](../chapter-five-menus/file/README.md#git).
+
+{% hint style="info" %}
+**iPad:** The app has no git commands.
+{% endhint %}
+
 ## Related Pages
 
 * [Directories](../chapter-four-set-up/directories.md) explains the show folder and the media folders.

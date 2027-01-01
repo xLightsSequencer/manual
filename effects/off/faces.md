@@ -8,7 +8,7 @@
 
 The Faces effect makes a face sing or talk. It lights the mouth shape that goes with each sound of the lyrics, together with the eyes and the outline of the face.
 
-The model needs a face definition, and the lyrics need a timing track with phonemes. [Singing Faces](../../chapters/chapter-four-sequencer/singing-faces/README.md) explains how to make both. When you import a Papagayo file, you only get the timing track, so you still add the Faces effect yourself.
+The model needs a face definition, and the lyrics need a timing track with phonemes. [Singing Faces](../../chapters/chapter-four-sequencer/singing-faces/README.md) explains how to make both. On a model without a face definition, the effect lights nothing. When you import a Papagayo file, you only get the timing track, so you still add the Faces effect yourself.
 
 | **Option/Settings** | Description |
 | ------------------- | ----------- |
@@ -63,7 +63,7 @@ The color palette is used to determine the color of the singing face. If **Force
 
 If **Phoneme** is **(off)**, there is no mouth and every other part moves up one color: the eyes use the 1st color, the outline the 2nd, and so on.
 
-If you choose **Rendered** as the face definition, xLights draws a simple face itself. **Rendered** is not in the list if the model has a face definition made of nodes. It uses the 1st color for the mouth, the 2nd for the outline and the 3rd for the eyes.
+If you choose **Rendered** as the face definition, xLights draws a simple face itself. This only works on a model that has a matrix face: without any face definition nothing lights up, and **Rendered** is not in the list if the model has a face definition made of nodes. It uses the 1st color for the mouth, the 2nd for the outline and the 3rd for the eyes.
 
 {% content-ref url="../../chapters/chapter-four-sequencer/singing-faces/" %}
 [singing-faces](../../chapters/chapter-four-sequencer/singing-faces/)

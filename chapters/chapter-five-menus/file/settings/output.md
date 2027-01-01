@@ -56,7 +56,7 @@ See [Automation and AI Assistants](../../tools/automation-and-ai-assistants.md) 
 
 ### API Port
 
-Turns on the automation port: **Disabled** (the default), **Port A (49913)** or **Port B (49914)**. Scripts, the `xlDo` tool and AI assistants (through MCP) use it to control xLights. When using the Jukebox Panel with xFade or xSchedule, it also determines which instance of xLights to select the effect from. (Older versions called this setting **xFade/xSchedule**.)
+Turns on the automation port: **Disabled** (the default), **Port A (49913)** or **Port B (49914)**. Scripts, the `xlDo` tool and AI assistants (through MCP) use it to control xLights. When using the Jukebox Panel with xFade or xSchedule, it also determines which instance of xLights to select the effect from. If the port can't be opened, for example because another program uses it, the list says that it is not available. If xLights uses the other port for now, the list says that too. Your choice stays as it is. (Older versions called this setting **xFade/xSchedule**.)
 
 ### API Access From
 

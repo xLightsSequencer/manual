@@ -180,7 +180,7 @@ A color wheel has these properties:
 | Scroll Ranges | The values at which the wheel turns continuously. Each range has **DMX Min**, **DMX Max** and the speed at both ends in rpm (-300 to 300, negative = backwards). |
 
 {% hint style="info" %}
-**iPad:** The rows are called **Wheel Channel**, **Wheel Delay (ms)** (0 to 5000) and **Wheel Colours**. Tap the pencil next to **Wheel Colours** to edit the colors.
+**iPad:** The rows are called **Wheel Channel**, **Wheel Delay (ms)** (0 to 5000) and **Wheel Colors**. Tap the pencil next to **Wheel Colors** to edit the colors.
 {% endhint %}
 
 ### Shutter
@@ -219,7 +219,7 @@ A moving head model can have one or two gobo wheels. Set **Gobo Wheel 1 Channel*
 | Rotation Fine Channel | The fine channel for the rotation (0 = none). |
 | Rotation Ranges | What the rotation channel does at which values: **Index** (a fixed angle), **Spin** (a speed in rpm, negative = counter-clockwise) or **Stop**. |
 
-For **Image**, choose one of the built-in pictures (Open, Dots, Star, Breakup, Spiral, Lines, Triangle, Ring, Flower, Bubbles, Vortex, Rays, Tunnel, Cross, Trefoil, Water, Wave, Flames or Reducer). To use your own picture, choose a png, bmp, jpg, gif or svg file in the **File** row of the slot (a webp file can be chosen, but it doesn't work). **Image** then shows **Image File**. The bright parts of the picture let the light through. A file from outside the show and media folders is copied to the **gobos** folder in the show folder.
+For **Image**, choose one of the built-in pictures (Open, Dots, Star, Breakup, Spiral, Lines, Triangle, Ring, Flower, Bubbles, Vortex, Rays, Tunnel, Cross, Trefoil, Water, Wave, Flames or Reducer). To use your own picture, choose a png, bmp, jpg, gif, webp or svg file in the **File** row of the slot. **Image** then shows **Image File**. The bright parts of the picture let the light through. A file from outside the show and media folders is copied to the **gobos** folder in the show folder.
 
 Once the model is set up, the **Beam** page of the [Moving Head effect](../../../effects/off/moving-head.md) lets you pick a gobo by name and set its rotation and shake, so you do not have to remember the DMX values.
 

@@ -38,7 +38,7 @@ Sequence Duration determines the playback length of the sequence in seconds. For
 
 #### Sequence Timing
 
-Sequence Timing dictates the playback speed of the sequence. A Sequence Timing of 50 milliseconds would have a playback speed of 20 frames per second. Click **Change...** to change the Sequence Timing. **Set Default** stores the current value as the default, but you still choose the frame rate each time you create a sequence.
+Sequence Timing dictates the playback speed of the sequence. A Sequence Timing of 50 milliseconds would have a playback speed of 20 frames per second. Click **Change...** to change the Sequence Timing. **Set Default** stores the current value as the default. The [new sequence wizard](new-sequence.md) marks it with **Default**, and you can still choose another one there.
 
 $$
 fps = 1000ms / sequence timing

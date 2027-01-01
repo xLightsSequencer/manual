@@ -4,7 +4,7 @@ An effect symbol is one effect that you use in many places. All effects that are
 
 Use a symbol when the same effect comes back again and again in a sequence, such as the look of a chorus on ten different props. If you decide later that it should be blue, you change it once.
 
-Effect symbols need xLights 2026.13 or later. You make and link them on a computer. On the iPad they work too, but you can only rename, delete and convert them there.
+Effect symbols need xLights 2026.13 or later. They work on the desktop and on the iPad.
 
 | What you use                       | What happens when you change it later                                                                                             |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ Effect symbols need xLights 2026.13 or later. You make and link them on a comput
 ![Right-click menu of an effect with the symbol commands](<../../.gitbook/assets/effect-symbol-create-menu.png>)
 
 {% hint style="info" %}
-**iPad:** The menu of an effect does not show the commands to create, link and unlink symbols. Use a computer for them.
+**iPad:** Touch and hold the effect and select **Create Symbol from Effect…**. Enter a name and tap **Create**.
 {% endhint %}
 
 The effect you used is now linked to the symbol. Linked effects have a small light blue triangle in their bottom right corner.
@@ -30,7 +30,7 @@ The effect you used is now linked to the symbol. Linked effects have a small lig
 There are two ways to add linked effects:
 
 * Copy a linked effect and paste it somewhere else in the same sequence. The new effect is linked too.
-* Select one or more effects that are already on the grid, right-click and select **Link to Symbol**, then the symbol.
+* Select one or more effects that are already on the grid, right-click and select **Link to Symbol**, then the symbol. On the iPad, touch and hold one effect, select **Link to Symbol…** and tap the symbol.
 
 {% hint style="warning" %}
 When you link an effect, it takes over the effect type, settings and colors of the symbol. Its own settings are replaced. It keeps its place and length.
@@ -49,7 +49,7 @@ These things stay separate for each effect:
 
 ## Unlinking an effect
 
-If one of the effects needs to look different, unlink it first. Right-click it and select **Unlink from Symbol**. The effect keeps the settings it has now, and is an ordinary effect again.
+If one of the effects needs to look different, unlink it first. Right-click it (touch and hold it on the iPad) and select **Unlink from Symbol**. The effect keeps the settings it has now, and is an ordinary effect again.
 
 ## Effect Symbol Library
 

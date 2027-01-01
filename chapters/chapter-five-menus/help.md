@@ -104,6 +104,8 @@ The About window shows which version of xLights you have, with the license and a
 
 The Command Palette is a searchable launcher for almost any menu command or effect. Press **Ctrl+Shift+K** (**Cmd+Shift+K** on a Mac) or select **Help > Find a Command...** to open it, then start typing. The list gets shorter as you type, and you do not need to type every letter. Move through the results with the **Up** and **Down** keys and press **Enter** to run the selected command or add the selected effect. You can also click a result to run it. **Esc** closes the palette.
 
+On the iPad, select **Edit > Command Palette…** or press **Cmd+Shift+K**.
+
 ![Command Palette with a search typed in and the matching commands below it](<../../.gitbook/assets/sequencer-command-palette.png>)
 
 {% content-ref url="../chapter-four-sequencer/command-palette.md" %}

@@ -31,7 +31,7 @@ The effect panel groups its settings into Shape, Size, Motion, and Triggers tabs
 | Option/Settings | Description |
 | --- | --- |
 | **Object to Draw** | The shape: Circle (default), Ellipse, Triangle, Square, Pentagon, Hexagon, Octagon, Star, Heart, Tree, Snowflake, Candy Cane, Random, Crucifix, Present, Emoji or SVG. Random uses a different shape each time. |
-| **Character** | Only for Emoji. The font button chooses the font. The number is the code of the character (default 127876, a Christmas tree). The preview shows it. **Browse...** opens a table of all characters. Right-click the preview for a list of often used symbols. |
+| **Character** | Only for Emoji. The font button chooses the font. The number is the code of the character (default 127876, a Christmas tree). The preview shows it. **Browse...** opens the **Choose a Character** window with all characters. Its **Go to** list jumps to the emoji, arrows or symbols. Right-click the preview for a list of often used symbols. |
 | **Skin Tone** | Skin tone for emoji that have one: Default, Light, Medium Light, Medium, Medium Dark or Dark. |
 | **SVG File** | The drawing to use when **Object to Draw** is SVG. |
 

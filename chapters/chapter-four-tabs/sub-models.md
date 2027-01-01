@@ -142,7 +142,7 @@ Other names for the selected submodel. They are used to match it when a sequence
 
 This will flip all the node number rows, top to bottom, bottom to top.
 
-### Flip All SubModels Horizontial
+### Flip All SubModels Horizontal
 
 This will flip all the node number row values, left to right, right to left.
 

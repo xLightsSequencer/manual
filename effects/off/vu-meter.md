@@ -16,7 +16,7 @@ Settings that the selected type does not use are grayed out.
 | --- | --- |
 | **Bars** | <p>The number of bars (1 to 100, default 6). Some types use it for something else:</p><p>For the pulse and jump types, it is the number of frames that it takes to fade out or fall back.</p><p>For the timed sweep and chase types, it is the width of the bar in pixels.</p><p>For <strong>Level Shape</strong>, a higher number gives a star or snowflake more points.</p><p>Except for the <strong>Timing Event Pulse</strong> and <strong>Timing Event Jump</strong> types, xLights uses no more than the width of the model in pixels.</p> |
 | **Type** | What the effect shows (default **Waveform**). See [Types](vu-meter.md#types). |
-| **Timing Track** | The timing track to follow. Only for the **Timing Event** types and **Pulse**. The **Timing Event** types need a track with one row. They do nothing with a lyric track that is broken down into words. |
+| **Timing Track** | The timing track to follow. Only for the **Timing Event** types and **Pulse**. The **Timing Event** types need a track with one row, so their list leaves out lyric tracks that are broken down into words. **Pulse** can use any track. |
 | **Filter Label** | Only reacts to timing marks whose label has this word. It must be the whole word, with the same capital letters. To react to several labels, type them with a semicolon between them, such as `kick;snare`. Then the whole label must be the same as one of them. Leave it empty to react to all marks. Not used by **Pulse**. |
 | **Regex** | Treats the filter as a regular expression, a pattern language for text. |
 | **Sensitivity** | <p>How loud the music must be before the effect reacts (0 to 100, default 70). Some types use it for something else:</p><p>For <strong>Level Shape</strong>, it is the size of the shape.</p><p>For <strong>Spectrogram Peak</strong>, it is how long the peak lines stay up.</p><p>For <strong>Spectrogram Line</strong> and <strong>Spectrogram Circle Line</strong>, it is how many earlier lines stay visible while they fade.</p><p>For <strong>Timing Event Color</strong>, it is the brightness where there is no matching timing mark.</p> |
@@ -26,9 +26,13 @@ Settings that the selected type does not use are grayed out.
 | **Slow Down Falls** | Lets the bars or the shape shrink slowly after a loud moment, instead of jumping back. On at the start. For the **Spectrogram** types and **Level Shape**. |
 | **Start Note**, **End Note** | The range of notes that the effect listens to (0 to 127, default 36 to 84). Notes outside this range are ignored. Use it to follow only the low or only the high notes of a song. These are MIDI numbers, and 60 is Middle C. |
 | **Logarithmic X axis** | Spaces the bars so that the low notes take less room. Only for the **Spectrogram** types. |
-| **Horizontal Offset** | Moves the effect sideways (-100 to 100, default 0). For **Level Shape** and **Spectrogram Circle Line**. Leave it at 0 for the other **Spectrogram** types, because any other number makes each bar only one pixel wide. The value curve of this setting has no effect. |
+| **Horizontal Offset** | Moves the effect sideways (-100 to 100, default 0). For **Level Shape** and **Spectrogram Circle Line**. Leave it at 0 for the other **Spectrogram** types, because any other number makes each bar only one pixel wide. Has a value curve, but only for **Level Shape** and **Spectrogram Circle Line**. |
 | **Vertical Offset** | Moves the effect up or down (-100 to 100, default 0). For **Spectrogram Circle Line**, **Waveform**, **Frame Waveform** and **Level Shape**. Has a value curve. |
 | **Audio Track** | Which music to listen to: **Main** or another track of the sequence, for example only the drums. See [Alternate Audio](../../chapters/chapter-five-menus/file/sequence-settings.md#alternate-audio). |
+
+{% hint style="info" %}
+**iPad:** The **Timing Track** list is empty, so you can't choose a track there. Choose it on a computer. The iPad then uses it.
+{% endhint %}
 
 ## Types
 

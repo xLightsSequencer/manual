@@ -25,5 +25,5 @@ A Duplicate effect can't copy another Duplicate effect. Choose the model that ha
 {% endhint %}
 
 {% hint style="info" %}
-**iPad:** The **Model** list is empty on the iPad, so you can't choose the source there. Add the Duplicate effect in the desktop app. The iPad then plays it.
+**iPad:** **Model** shows **(none)** until you choose a source. "(missing)" after a name means that this model has no effects in the sequence any more. **Layer** isn't limited to the layers that the source has.
 {% endhint %}

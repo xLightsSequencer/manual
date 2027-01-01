@@ -258,6 +258,6 @@ A perspective saves your current window positions, so that you can get them back
 * The previews can stay in the main window, or be detached to a window of their own with the **View** menu.
 * The inspector has the **Effect**, **Colors**, **Blending** and **Buffer** settings, in place of the Effect Settings, Colors, Layer Blending and Layer Settings windows. The **View** menu can open each of them in a new window.
 * **Edit Display Elements…** and **Jukebox…** are in the **View** menu. Touch and hold a jukebox button to link it.
-* For effect presets, touch and hold an effect and select **Manage Presets…**.
+* For effect presets, select **Edit > Effect Presets…**, or touch and hold an effect and select **Manage Presets…**.
 * **Find Effect Data** is in the **Tools** menu. It searches by effect type, by text in the settings and by model name. Touch and hold a node row and select **Find Possible Source Effects** to find what lights up a node.
 * There are no Select Effects and Search Effects windows, and no Suppress Dock.

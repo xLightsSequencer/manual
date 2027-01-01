@@ -95,7 +95,7 @@ Everything else goes through one function, `RunCommand`. You give it the name of
 In Lua the settings are a table:
 
 ```lua
-result = RunCommand('openSequence', { seq = 'Carol of the Bells.xsq', promptIssues = 'false' })
+result = RunCommand('openSequence', { seq = 'My Sequence.xsq', promptIssues = 'false' })
 if result['res'] ~= 200 then
     Log(result['msg'])
 end
@@ -106,7 +106,7 @@ In Python you can write them as named values:
 ```python
 import xlights
 
-result = xlights.RunCommand("openSequence", seq="Carol of the Bells.xsq", promptIssues=False)
+result = xlights.RunCommand("openSequence", seq="My Sequence.xsq", promptIssues=False)
 print(result.get("msg", ""))
 ```
 

@@ -230,7 +230,7 @@ Choose a name for the file, then tick the extra details you want for each port a
 
 ### View Log
 
-View Log opens the log that xLights keeps while it runs. It helps to find the cause of a problem, and people may ask for it when you post a question. The newest messages are at the bottom.
+View Log opens the log that xLights keeps while it runs. It helps to find the cause of a problem, and people may ask for it when you post a question. The newest messages are at the bottom. User names and passwords that are part of a web or controller address are hidden in it.
 
 ![Tools menu with View Log highlighted](<../../../.gitbook/assets/tools-menu-view-log.png>)
 

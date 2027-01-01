@@ -248,6 +248,7 @@ The additional settings (null pixels, brightness, gamma, color order, etc.) will
 | **Channel**                     | For serial protocols, such as **DMX Channel**: the first channel of the model on the port (1 to 512 for DMX).   |
 | **Speed** | For serial protocols that can run at more than one speed. |
 | **Unit ID**, **Start Pixel** | For the LOR enhanced protocols, instead of a channel: the unit and the pixel on it where the model starts. Tick **340 Pixels Per Port** if the ports of the controller are set that way. |
+| **String Unit IDs** | For the LOR enhanced protocols, on a model with more than one string: the unit ID that each string is on, in string order. Read-only. A string that continues on another unit shows that ID after a **+**. |
 | **Set Start Null Pixels**       | Pixels at the start of the string that are skipped (0 to 100).                                                  |
 | **Set End Null Pixels**         | Pixels at the end of the string that are skipped (0 to 100).                                                    |
 | **Set Brightness**              | Brightness of the string, set in the controller (0 to 100).                                                     |
@@ -280,7 +281,7 @@ The first six options in the table below are used for pixels - the color order c
 
 The Color setting is used for Single Color/Node Single Color String types to define which color the string responds to. If set to White, then it lights only when White is on in the sequence. If set to, say, Red, then it will light if Red is on (which is 255,0,0) or if White is on (because White sets 255,255,255 on).
 
-For a **Superstring**, set the number of colors in **Colours** (1 to 32), then each color in the rows below.
+For a **Superstring**, set the number of colors in **Colors** (1 to 32), then each color in the rows below.
 
 #### RGBW Color Handling
 

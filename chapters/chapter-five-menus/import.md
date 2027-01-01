@@ -123,7 +123,7 @@ Some options are only there for some kinds of files. xLights remembers **Lock ef
 | **Convert render style** | When you map a model to a group, changes the render style to Per Model where possible, so the effect runs on each model in the group. | Off |
 | **Remember the source sequence** | Adds the source to **Import > Open Original File**. | On |
 | **Import model blending** | Takes over the model blending setting of the donor sequence. Only for xLights sequences. | On |
-| **Store matrix face definitions in the sequence** | Keeps faces made of pictures in this sequence, and does not add them to the models in your layout. Only for xLights sequences. | On |
+| **Store matrix face definitions in the sequence** | Keeps faces made of pictures in this sequence, and does not add them to the models in your layout. A prop that has its own faces with lights, such as a singing bulb, keeps using its own face. Only for xLights sequences. | On |
 | **Import media** | Copies pictures, videos and shaders from the package that the mapped effects use. **Media Options...** sets the folder for each kind. | On |
 | **Timing Tracks** | Tick the timing tracks you want. Tracks that you already have are not ticked. Right-click for **Select All** and **Select None**. | |
 
@@ -159,6 +159,20 @@ A warning button appears when some mappings of a map file could not be used. Cli
 {% hint style="success" %}
 Do you import often? Give Import Effects a key of its own in [**File > Key bindings**](file/README.md#key-bindings).
 {% endhint %}
+
+### Moving Heads
+
+Some sequences move their moving heads with DMX effects, which only fit the heads they were made for. If your layout has moving heads too, xLights asks **Convert the DMX moves to Moving Head effects?** when you choose such a sequence to import. Click **Convert...**. If you click **Skip**, you can still do it later with the **Moving Heads...** button. Your heads then aim the same way as in the donor sequence.
+
+1. In the **Convert Moving Heads** window, pick a **Pattern**. It matches all your heads to the heads of the donor sequence at once. If you aren't sure, keep the one that is already chosen.
+2. Check the list. **Your head** is a head in your layout, and **Copies** is the donor head that it follows. Choose **(none)** to leave a head out.
+3. Set the options:
+   * **Put all moves on one row** uses your group of these heads, so that the whole move is one effect.
+   * **Get heads in place while they are dark** moves a head to the start of its next move while its light is off.
+   * **Show a report after the import** tells you what was converted, changed and left out.
+4. Click **OK**, and then finish the import as usual. Nothing changes in your sequence until you click **Import**.
+
+You don't have to map the moving heads yourself. If the layout of the donor sequence is missing, xLights doesn't ask at first. Click **Moving Heads...** and choose the xlights\_rgbeffects.xml file of that sequence. If xLights says that the sequence is not compatible with your head setup, correct the settings of that head on the **Layout** tab, or choose **(none)** for it.
 
 ### AI and Lua Auto-Mapping
 
@@ -216,6 +230,8 @@ Select **Tools > Import Effects…** and pick the file. The next screen has your
 
 Other differences:
 
+* **Moving Heads…** converts moving heads as on a computer. In the list, **None** leaves a head out. Tap **Done**, and then **Apply**.
+* On a narrow screen, some buttons are in the **More** menu.
 * **Save Hints…** and **Load Hints…** take the place of the map files. The iPad reads .xmaphint files only. To use a mapping from the desktop, save it there as .xmaphint.
 * SuperStar files have a screen of their own, with the target model, the image size, the layer blending and the image group.
 * There is no **Open Original File** and no **Show compare**.

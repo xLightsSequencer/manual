@@ -33,7 +33,7 @@ The **# Nodes** defines the total number of nodes for the entire model, the **Li
 
 #### Drop Pattern
 
-The drop pattern allows the Poly Line to be used as icicles. It lists how many nodes hang on each drop, separated by commas, and repeats along the line. `3,5,4` makes a drop of 3, then 5, then 4, then 3 again. A negative number makes that drop point up instead of down. `1` is a plain line.
+The drop pattern allows the Poly Line to be used as icicles. It lists how many nodes hang on each drop, separated by commas, and repeats along the line. `3,5,4` makes a drop of 3, then 5, then 4, then 3 again. A negative number makes that drop point up instead of down. `1` is a plain line. While the nodes are spread evenly, the first drop hangs at the first point of the line.
 
 **Alternate Drop Nodes** will skip every other hole to allow wiring down and back up each icicle and prevent wire splicing.
 
@@ -85,11 +85,11 @@ The commands at the top of the menu are:
 
 | **Command** | **Description** |
 | --- | --- |
-| **Enter Segment Size** | Asks for the number of nodes on this segment. It works only after a number has been typed in the **Segments** group; while the nodes are spread evenly, type the number there instead. |
+| **Enter Segment Size** | Asks for the number of nodes on this segment. Type a number from 0 to 100000. As when you type in the **Segments** group, the nodes are then no longer spread evenly. At least one segment must keep its lights. |
 | **Add Point** | Splits the segment in two. Not shown for a curved segment. |
 | **Define Curve** | Turns the segment into a curve. See below. |
 | **Remove Curve** | Makes a curved segment straight again. |
-| **Delete Point** | Removes a point. It works in the 3D view only: tick **3D**, click the point, then right-click it. A Poly Line keeps at least two points. |
+| **Delete Point** | Removes a point. Click the point, then right-click it. A Poly Line keeps at least two points. |
 
 These commands are missing when the model is locked or comes from the base show folder.
 
@@ -105,7 +105,7 @@ You can then modify the straight line segment into a curved segment by selecting
 
 ![Segment right after Define Curve, with a red square on each end](../../../.gitbook/assets/layout-polyline-curve-1-defined.png)![One end of the segment, circled](../../../.gitbook/assets/layout-polyline-curve-2-first-end.png)![The segment bends after the first end was dragged](../../../.gitbook/assets/layout-polyline-curve-3-first-dragged.png)![The other end of the segment, circled](../../../.gitbook/assets/layout-polyline-curve-4-second-end.png)![Curved segment after both ends were dragged, with a red line from each end to its red square](../../../.gitbook/assets/layout-polyline-curve-5-finished.png)
 
-Click the segment's row in the **Segments** group. The curve turns magenta and two straight red lines will be displayed, one from either end. Clicking the curve itself in the preview works only when it is drawn very large, so zoom in first if you want to do that. You can then grab the red square at the end of a line and drag it in any direction to stretch or move the curve.
+Click the curve in the preview, or click the segment's row in the **Segments** group. The curve turns magenta and two straight red lines will be displayed, one from either end. You can then grab the red square at the end of a line and drag it in any direction to stretch or move the curve.
 
 ![The red squares at the ends of the control lines, circled](../../../.gitbook/assets/layout-polyline-curve-7-controls.png)![Larger curve after both red squares were dragged outward](../../../.gitbook/assets/layout-polyline-curve-8-stretched.png)
 

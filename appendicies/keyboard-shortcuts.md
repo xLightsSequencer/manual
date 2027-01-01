@@ -53,7 +53,7 @@ These work on every tab.
 | **Ctrl+C** | **Cmd+C** | **⌘C** | Copy |
 | **Ctrl+V** | **Cmd+V** | **⌘V** | Paste |
 | **Ctrl+,** | **Cmd+,** | - | Preferences |
-| **Ctrl+Shift+K** | **Cmd+Shift+K** | - | [Command Palette](../chapters/chapter-four-sequencer/command-palette.md) |
+| **Ctrl+Shift+K** | **Cmd+Shift+K** | **⇧⌘K** | [Command Palette](../chapters/chapter-four-sequencer/command-palette.md) |
 | **Alt+F4** | **Cmd+Q** | - | Quit or Close xLights |
 
 {% hint style="info" %}
@@ -64,14 +64,14 @@ On Windows, **Ctrl+Insert** copies, **Shift+Insert** pastes and **Shift+Delete**
 
 | Windows and Linux | Mac | iPad | What it does |
 | --- | --- | --- | --- |
-| **Space** | **Space** | **Space** | Plays or stops. On the desktop, stopping goes back to where playback started. On the iPad it pauses |
+| **Space** | **Space** | **Space** | Plays or stops. On the iPad it pauses. On the desktop, stopping goes back to where playback started if **Playhead Mode** in the [Effects Grid preferences](../chapters/chapter-five-menus/file/settings/effects-grid.md) is **Click Moves Playhead** |
 | **Pause** | **Pause** | - | Pause playback. Pressing again will resume from that location |
 | - | - | **⇧Space** | Replay Section |
 | **Home** | **Home** | **Home** | Go to the start of the sequence |
 | **End** | **End** | **End** | Go to the end of the sequence |
 | **,** | **,** | **,** | Previous frame |
 | **.** | **.** | **.** | Next frame |
-| **Esc** | **Esc** | - | Cancel Render |
+| **Esc** | **Esc** | - | Cancel Render. While you move an effect with the mouse, it cancels the move instead |
 | - | - | **⌘R** | Render All |
 | - | - | **⇧⌘R** | Stops or restarts background rendering |
 
@@ -171,6 +171,7 @@ The keys that use timing marks need an active timing track. Without one, the eff
 | **Page Up**, **Page Down** | **Page Up**, **Page Down** | - | Scrolls the rows |
 | **Ctrl+Page Up**, **Ctrl+Page Down** | **Cmd+Page Up**, **Cmd+Page Down** | - | Goes to the first or last row |
 | **Ctrl+F** | **Cmd+F** | - | Shows or hides the box to find a row |
+| - | - | **⌘F** | Find / Replace |
 
 ## Sequence Toolbar Windows
 
@@ -187,7 +188,7 @@ These open the window, or close it when it is open.
 | **Ctrl+F7** | **Cmd+F7** | **⇧⌘D** | Display Elements |
 | **Ctrl+F8** | **Cmd+F8** | - | Effect Assist |
 | **Ctrl+F9** | **Cmd+F9** | - | Effect Dropper (the bar with the effect icons) |
-| **Ctrl+F10** | **Cmd+F10** | - | Effect Presets |
+| **Ctrl+F10** | **Cmd+F10** | **⇧⌘P** | Effect Presets |
 | **Ctrl+F11** | **Cmd+F11** | - | Search Effects |
 | **Ctrl+F12** | **Cmd+F12** | - | Perspectives |
 | **Ctrl+Alt+F8** | **Cmd+Option+F8** | - | Jukebox |

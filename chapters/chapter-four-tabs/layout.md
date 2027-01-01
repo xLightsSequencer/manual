@@ -93,7 +93,7 @@ Click **Print...** to print it. If you only want a picture file, right-click the
 
 ## Filter the Model List
 
-The filter boxes above the lists (**Filter models...** and **Filter groups...**) narrow a long list as you type.
+The filter boxes above the lists (**Filter models...**, **Filter groups...** and **Filter controllers...**) narrow a long list as you type.
 
 * Type one or more parts of the name in any order, in capitals or not. Spaces and underscores don't matter: `all house` finds `grp_all_house_display`.
 * Use `*` for any text and `?` for any one character: `grp_*_house`.

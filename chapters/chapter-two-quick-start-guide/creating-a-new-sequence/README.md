@@ -10,28 +10,34 @@ Click on the **New Sequence** icon, or press **Ctrl+N** (**Cmd+N** on a Mac)
 
 ![The main toolbar with the New Sequence button highlighted](<../../../.gitbook/assets/quickstart-toolbar-new-sequence.png>)
 
-and from the following screen, select **Musical Sequence**.
+and from the following screen, select **Musical sequence**.
 
-![The first page of the wizard with Musical Sequence, Animation and Effect](<../../../.gitbook/assets/quickstart-new-sequence-type.png>)
+![The first page of the wizard with Musical sequence, Animation and Effect sequence](<../../../.gitbook/assets/quickstart-new-sequence-type.png>)
 
-* **Musical Sequence** follows a song.
+* **Musical sequence** follows a song.
 * **Animation** has no music. You choose how long it is.
-* **Effect** is a short sequence for building effects and presets.
+* **Effect sequence** is an overlay to play over other sequences.
 
 Select the media file for the audio.
 
 ![The Choose Audio file window with a song selected](<../../../.gitbook/assets/base64ea12587e51658d98.png>)
 
-Select the frames per second (FPS). 50ms (20 FPS) is the most commonly used one. 25ms (40 FPS) looks smoother but makes larger files. With **Custom** you type another value.
+Under **Frame rate**, select the frames per second (FPS). **20 fps (50 ms)** is good for most sequences. **40 fps (25 ms)** looks smoother but makes larger files. With **Custom...** you type another frame interval, from 10 to 1000 ms. The button marked **Default** is the normal choice.
 
-On the next screen, choose which models go into the sequence under **Select a View**. Leave it at **All Models** to get everything in your layout.
+For an animation or an effect sequence there is no song to select. This page then also asks for the **Duration (seconds)**. An effect sequence is created as soon as you choose the frame rate.
+
+{% hint style="success" %}
+In a hurry? From this page on, you can click **Done** at the bottom of the window to create the sequence right away. The page says which frame rate and models it will use.
+{% endhint %}
+
+On the next page, **View**, choose which models go into the sequence under **Start with:**. Leave it at **All Models** to get everything in your layout. With **Empty** you add the models later.
 
 You can now click on **Quick Start** and create timing marks later, or you can create timing marks now by clicking on the **Timings** tab.
 
-![The wizard page Select a View with Quick Start, More Options and the Timings tab highlighted](<../../../.gitbook/assets/quickstart-new-sequence-select-view.png>)
+![The wizard page View with Quick Start, More Options and the Timings tab highlighted](<../../../.gitbook/assets/quickstart-new-sequence-select-view.png>)
 
 {% hint style="info" %}
-**More Options >>** can import data from another sequencer, such as LOR, Vixen or HLS, and fill in details about the song. You can skip it.
+**More Options** can import data from another sequencer, such as LOR, Vixen or HLS, fill in details about the song, and add timing tracks. You can skip it.
 {% endhint %}
 
 If you forget to do it at this stage and move on to the next screen, you can always create timing marks later: right click the name of a timing track in the sequencer and choose **Add Timing Track**, or use the **Timings** tab in **File > Sequence Settings**. A sequence without a timing track gets an empty one called 'New Timing'.
@@ -69,8 +75,8 @@ xLights creates the sequence and opens the **Sequencer** tab.
 ### On the iPad
 
 1. On the **Sequences** screen, tap **+**.
-2. Under **Type**, choose **Musical**, **Animation** or **Effect**, and tap **Next**.
-3. Under **Content**, tap **Browse…** and pick the song. For an animation or effect sequence, set the duration and the frame interval instead (25, 50 or 100 ms). Tap **Next**.
+2. Under **Type**, choose **Musical sequence**, **Animation** or **Effect sequence**, and tap **Next**.
+3. Under **Content**, tap **Browse…** and pick the song. For an animation or effect sequence, set the **Duration (seconds)** instead, up to 3600 (one hour). Then choose the **Frame rate**: **40 fps (25 ms)**, **20 fps (50 ms)** or **Custom** (10 to 1000 ms). Tap **Next**.
 4. Under **Save**, tap **Save…** and choose the name and the place in your show folder. The sequence is saved right away.
 
 The iPad does not ask for a view or timing marks. Add timing tracks when the sequence is open. The iPad does not use Vamp plugins, but it has the built-in types, such as **Audio Tempo**, **Audio Onsets** and **Audio Chords**.

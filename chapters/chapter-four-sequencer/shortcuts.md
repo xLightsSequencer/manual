@@ -102,12 +102,13 @@ With a keyboard connected, the iPad app has its own set of shortcuts. These are 
 | **S** | Splits the timing mark at the play marker |
 | **⌘Z**, **⇧⌘Z** | Undo and redo |
 | **⌘D** | Duplicates the selected effects |
+| **⇧⌘K** | Opens the Command Palette |
 
 There are no keys that add an effect on the iPad. All iPad shortcuts are in [Keyboard Shortcuts](../../appendicies/keyboard-shortcuts.md).
 
 ### Command Palette
 
-Press **Ctrl+Shift+K** (**Cmd+Shift+K** on a Mac) to open the [Command Palette](command-palette.md), a searchable launcher for any menu command or effect. Start typing and the list filters with a fuzzy match; use the keyboard to navigate and run the chosen command or drop the chosen effect.
+Press **Ctrl+Shift+K** (**Cmd+Shift+K** on a Mac) to open the [Command Palette](command-palette.md), a searchable launcher for any menu command or effect. Start typing and the list filters with a fuzzy match; use the keyboard to navigate and run the chosen command or drop the chosen effect. On the iPad, press **⇧⌘K** or choose **Edit > Command Palette…**.
 
 ### Radial Effect Wheel
 
