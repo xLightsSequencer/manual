@@ -2,116 +2,214 @@
 
 ### Generate Custom Model
 
-The Generate Custom Model function enables you to generate an xLights custom model using a picture or video of the physical item. You should have defined your controller and need to know which channel the model will start on and how many channels.
+Generate Custom Model makes an xLights custom model from your real prop. It finds the lights with a camera, so you do not have to measure or draw them.
 
-Select the Generate Custom Model option from the Tools menu.
+Set up your controller first. You need to know the first channel of the prop and how many nodes or channels it has.
 
-![](../../../.gitbook/assets/base642e3fad4b896231e8.png)
+Select **Tools > Generate Custom Model**.
 
-There are three type of models for which custom models can be generated:
+![Tools menu with Generate Custom Model highlighted](<../../../.gitbook/assets/tools-menu-generate-custom-model.png>)
 
-1. A static model - such as a wireframe silhouette (reindeer or similar) where a row of lights can be turned off or on. You can use the video process described here or even use a photograph of the image.
-2. Pixel based effects where each node is three channels.
-3. Single Channel such as Singing faces where several LED nodes turn on and off for a single channel.
+### Choosing how to build the model
+
+xLights first asks how you want to build the model.
+
+| Choice | When to use it |
+| --- | --- |
+| **From a video or photo** | You record the prop with any camera and open the file in xLights (default). It also handles a photo of lights that are simply on. |
+| **Scan with a camera** | A camera is connected to the computer and the lights are on an FPP. xLights flashes the lights, watches them and builds a new model. |
+| **Scan with a network camera** | The same with a camera on your network. |
+| **Map a model you already have** | The model exists in your layout, but you want its nodes where they really are. |
+
+Choose one and click **Next**.
+
+{% tabs %}
+{% tab title="Windows" %}
+All four choices work. If no camera is connected, **Scan with a camera** and **Map a model you already have** are gray.
+{% endtab %}
+
+{% tab title="Mac" %}
+All four choices work. The camera list has the built-in camera and connected cameras, and an iPhone that macOS offers as a camera. macOS asks for permission the first time xLights uses a camera.
+{% endtab %}
+
+{% tab title="iPad" %}
+Generate Custom Model is not on the iPad, but the iPad can scan lights with its own camera. In the Layout Editor, use **Add Model > Map from lights…**. Connect to an FPP, choose the ports, aim the camera and scan. Then check the result and save it as a Custom Model or a MultiPoint Model.
+{% endtab %}
+
+{% tab title="Linux" %}
+All four choices work if the camera libraries are installed. If they are missing, xLights says which packages to install and opens the video and photo window instead.
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
-The video or photograph should be done with the model in front of a plain dark background with the lights on. There should not be too much of bright light (otherwise the bulbs as they light up cannot be clearly distinguished), neither should it be completed dark, else this will cause a scattered flash effect.
+Take the video or photo, or scan, in front of a plain dark background. There should not be much bright light, or the bulbs do not stand out. It should not be completely dark either, or each bulb becomes a big glowing spot.
 {% endhint %}
 
-Click on the Prepare tab to generate the lights that you need to record a video for.
+### Scanning with a camera
 
-![](../../../.gitbook/assets/base64e006d259f75d8363.png)
+The lights must be connected to an FPP that this computer can reach over the network. The scan controls the lights through it, and xLights pauses its own output meanwhile.
 
-If the model is a pixel based model, select Type-Nodes. If the model is a single channel, select Type-Single Channels.
+1. Put the camera where it sees all the lights and does not move.
+2. Choose **Scan with a camera** and select the **Camera**. Click **Next**.
+3. In the scan window, connect to your FPP and follow the steps. xLights flashes the lights and finds each one.
+4. To keep a copy of the model, click **Save to File…** in the scan window.
+5. When the scan is done, xLights goes to the Layout tab. Click in the layout to place the new model.
 
-The Node/Channels counts refers to the number of Pixel nodes (Type =Nodes) or Channels (Type = channels). A face with 7 channels would have 7 specified as the Channel count.  A star with 100 nodes - would have 100 specified as the count.
+**Scan with a network camera** works the same way, with a camera that offers an RTSP video stream.
+
+| Setting | Description |
+| --- | --- |
+| **Camera** | **Enter the address**, or one of the cameras that **Find Cameras** found. |
+| **Find Cameras** | Looks for ONVIF cameras on your network and adds them to the **Camera** list. |
+| **Address** | The address of the video stream, for example `rtsp://192.168.1.20:554/stream1`. The manual of the camera has the right one. |
+| **Username**, **Password** | The login of the camera, if it has one. |
+
+Set the camera to a fixed exposure before you scan. A camera that keeps adjusting its brightness makes the lights hard to find.
+
+### Mapping a model you already have
+
+Choose **Map a model you already have** when the nodes of a model are in the wrong places, for example in a tree wrapped by hand.
+
+1. Choose the **Camera** and the **Model**.
+2. Click **Light All (aim camera)** and aim the camera so that it sees every light. Do not move it after this.
+3. Set the **Brightness** (1 to 255, default 200), or click **Set Automatically**. Bulbs should be small clear dots.
+4. Click **Start Mapping**. xLights lights one node after another. You can use **Pause** and **Stop**.
+5. Look at the node list. Each node is **Found**, **Missing**, **Manual** or **Guessed**.
+6. Fix the missing ones. **Retry All Missing** tries them again and **Retry Selected Nodes** tries only the ones you selected. You can also select a node and click its place in the picture, or drag a dot to move it. **Guess Missing** places the rest between their neighbors.
+7. Click **Finish...**. For a custom model you can update the model itself or save a new `.xmodel` file. For every other kind of model you save an `.xmodel` file, which you import on the Layout tab.
+
+Scroll to zoom the picture and drag with the right mouse button to move it. If the camera moved, click **Clear Mapping** and start again.
+
+### Using a video or photo
+
+There are three kinds of props you can use this for:
+
+1. A static prop, such as a wireframe reindeer, where all the lights go on and off together. A photo is enough.
+2. A pixel prop, where each node has three channels.
+3. A single channel prop, such as a singing face, where one channel lights several bulbs. Turn on all its channels and take a photo, as for a static prop. xLights finds the bulbs, but not which channel each one belongs to. If each channel lights only one spot, you can record a video instead and [mark the bulbs by hand](generate-custom-model.md#marking-the-bulbs-by-hand).
+
+For a pixel prop you record a video while xLights plays a test pattern. Use the **Prepare** tab for that. For a photo, skip to the [static example](generate-custom-model.md#static-channel-example).
+
+#### Recording the test pattern
+
+![The Prepare tab](<../../../.gitbook/assets/generate-custom-model-prepare.png>)
+
+| Option | Description |
+| --- | --- |
+| **Type** | **Nodes, found automatically** for pixels (default). **Nodes, marked by hand** for pixels when you want to click each bulb yourself. **Single channel, marked by hand** for lights that use one channel each. It lights the channels one at a time. |
+| **Number of nodes or channels** | How many pixels the prop has (default 100). |
+| **Start channel** | The start channel of the model (default 1). |
+| **Intensity** | How bright the lights are (1 to 255, default 10). It starts low on purpose, because bright bulbs flare in a video. Leave it there unless the video is too dark. |
+
+Place the camera so that it is steady and sees all the lights. Click **Run Capture Pattern**. The message "Point the camera at the lights and start recording. Click OK to run the test pattern." appears.
+
+Start recording, then click **OK**. The pattern must start within the first 30 seconds of the video. xLights flashes all the lights twice. With **Nodes, found automatically** all the bulbs then change between red, green and blue a few times, and this tells xLights which bulb is which. With the two types that are marked by hand, the bulbs light one after another. When the message "The test pattern is finished. Stop recording." appears, stop recording.
+
+Copy the video from the camera to your computer.
 
 #### Static Channel example
 
-Set Type = Nodes.  The start channel corresponds to  the start channel of the model definition.
+Turn the lights on and take a photo. Copy it to your computer and open the **Process** tab.
 
-Leave the intensity bar setting in the position that it has defaulted to.
+Choose **Static lights (from a photo)** and click **Next**.
 
-Click on the Run Capture Program.  The following prompt will be displayed.
+![The Model Type page](<../../../.gitbook/assets/generate-custom-model-model-type.png>)
 
-![](../../../.gitbook/assets/base64bf6e2558dbd55f9d.png)
+Click **Browse...**, select the photo and click **Next**.
 
-When your camera is ready, steady and in position, click on OK. The software will flash the lights twice, then run through the model definition, lighting each bulb in turn. When complete the following message will be displayed to stop the video recording. The recording has now been completed.
+![The Choose Media page with a photo of a lit snowman](<../../../.gitbook/assets/generate-custom-model-choose-media-photo.png>)
 
-Upload/Copy the video from the camera onto your PC directory.
+The **Bulbs** page marks each bulb that was found with a red circle.
 
-Click on the Process tab. Select the Type of  lights and press Next.
+![The Bulbs page with three areas of missing bulbs marked](<../../../.gitbook/assets/generate-custom-model-bulbs-photo.png>)
 
-![](../../../.gitbook/assets/base64b40360bacc399105.png)
+In this picture there are three areas where bulbs were missed. The yellow boxes were added for this manual. Move **Sensitivity** to the left to find more bulbs. The text at the bottom of the window shows how big the model is.
 
-When prompted for the location of the video file, browse to and select the video file that was recorded in the earlier Prepare step. Then click on Next.
+If bulbs that belong together are found twice, or the model gets too big, raise **Minimum separation**.
 
-![](../../../.gitbook/assets/base647fb09f7d4ab9fc20.png)
+Click **Next** to see the model.
 
-The red dots are the lights that have been found and retained. The blue dots are the lights that have been found , but have been discarded because they are too close to a red dot. If the dots are too close, then the model generated becomes too big.
-
-![](../../../.gitbook/assets/base6458fd2de17e18d2b9.png)
-
-There are three areas in the image where the lights have not been detected (the yellow boxes have been added for illustration in  the manual only ). Increase the sensitivity (move slider to the right). The window at the bottom of the screen indicates how many nodes have been detected, the number of bulbs detected, how many nodes are missing, which nodes have more than one bulb and the size of the model.
-
-Click Next and the model that is generated is displayed.
-
-![](../../../.gitbook/assets/base64b48bab59585b73a2.png)
+![The Custom Model page with the finished snowman](<../../../.gitbook/assets/generate-custom-model-grid-photo.png>)
 
 {% hint style="info" %}
-Use the ‘-’ and ‘+’ keys to zoom out and zoom in to see the model.
+Use the **-** and **+** buttons to zoom out and in.
 {% endhint %}
 
-Click on Save to name and save the custom model.
+Click **Save** to save the custom model as an `.xmodel` file.
 
-Then use the Import Custom model  function on the Layout screen to import the model that has just been created.
+Then click **Import Custom** on the toolbar of the Layout tab, draw a box in the layout where the model should go, and choose the file.
 
-![](../../../.gitbook/assets/2022-08-02\_20h37\_14.png)
+![The Import Custom button on the Layout tab](<../../../.gitbook/assets/layout-import-custom-button.png>)
 
 #### Pixel Node example
 
-Select Type = Nodes and repeat the same process as described under the Static Lights example (Prepare).
+Record the test pattern as described above, with the type **Nodes, found automatically**, and copy the video to your computer.
 
-Similarly, when your camera is ready, steady and in position, click on OK. The software will flash the lights twice, then run through the model definition, lighting each bulb in turn. When complete a message will be displayed to stop the video recording.
+On the **Process** tab choose **Nodes, found automatically** and click **Next**.
 
-Then using the Process screen, browse to and select the video that has been generated and uploaded to your PC.
+Select the video and set these options, then click **Next**.
 
-Click on Next.
+| Option | Description |
+| --- | --- |
+| **Number of nodes or channels** | The same number as on the **Prepare** tab (default 100). |
+| **Video is steady** | Lets xLights filter out the background, which gives a better result (default on). Untick it if the camera moved. More wrong bulbs may be found then. |
+| **Preview video during scan (slower)** | Shows the video while xLights reads it (default off). |
 
-![](../../../.gitbook/assets/base64c3ea45e8b00268e1.png)
+![The Choose Media page with a video](<../../../.gitbook/assets/generate-custom-model-choose-media-video.png>)
 
-The software will examine the first fifteen seconds on the video to identify the start point (ie when the first of two flashes occurred and will then check that it can determine the pathway of the lights). A ‘Looks ok’ message will be displayed along with the start position on the video (2.95 secs in the example) if this is detected. If it does not work ( a ‘Looks wrong’ message will be displayed) , or the start position does does not look right , you can use the four frame buttons to move the video back or forward.
+xLights looks for the start of the test pattern and shows the frame it found. All your bulbs should be on in it. If they are not, go back and choose another video.
 
-![](../../../.gitbook/assets/base6416b78a77927b14d3.png)
+![The Start Frame page](<../../../.gitbook/assets/generate-custom-model-start-frame.png>)
 
-Click on Next to proceed to the next step. You can adjust the controls if required. The blur can be used (increased) to remove any dead spots, the sensitivity adjusted (right if some bulbs are not detected and left if too many are detected).
+If the start is not found, a message tells you. Check that the camera was steady, that it saw all the lights and that the pattern started within the first 30 seconds, then record again.
 
-If the ‘Video is steady’ is selected, then the software will attempt to filter out some of the background to get a better image. Otherwise it will retain much of the background and try and compensate of an unsteady video camera , but this may generate additional pixels.
+Click **Next** to go on to the **Bulbs** page. Red circles mark the bulbs that were found, and lines join them in node order.
 
+![The Bulbs page after reading the video](<../../../.gitbook/assets/generate-custom-model-bulbs-video.png>)
 
+Change the settings if bulbs are missing or if there are too many. **Restore Defaults** puts them all back.
 
-![](../../../.gitbook/assets/base649b9860a99a700941.png)
+| Setting | Description |
+| --- | --- |
+| **Sensitivity** | Move it left if bulbs are missing and right if too many are found (0 to 255, default 100). |
+| **Minimum separation** | How far apart two bulbs must be (0 to 200, default 20). For photos only. |
+| **Model scale** | Size of the finished model (1 to 100, default 100). |
+| **Guess location of missing nodes** | Places nodes that were not found in a line between the nodes before and after them (default on). For videos only. |
+| **Advanced controls** | Shows the settings below (default off). |
+| **Blur** | Smooths the picture, which helps with dark spots inside a bulb (1 to 5, default 1). |
+| **Despeckle** | Removes small specks (0 to 5, default 0). |
+| **Contrast** | Makes the bulbs stand out more (-20 to 255, default 0). |
+| **Gamma** | Changes the brightness of the darker parts (1.0 to 6.0, default 1.0). |
+| **Saturation** | Ignores light with little color (0 to 100, default 20 for nodes found automatically, otherwise 0). |
 
-If Manual update is selected, then moving the sliders won’t do anything unless the Update button in then pressed.  The Restore Default button is used to restore the sliders and options to the default option.
+The text at the bottom shows the highest node number that was found and the size of the model. To see how many nodes xLights really found, untick **Guess location of missing nodes** and look for gaps in the picture.
 
-The image shows the pixels generated (red dots). The  two yellow boxes (that have been added in the manual only) illustrates spurious pixels. &#x20;
+In the picture above, some bulbs at the right and at the bottom are in the wrong place, because reflections on the floor and at the right pull them away. The next picture shows the same with a lower **Sensitivity**. The two yellow boxes, added for this manual, mark the wrong bulbs.
 
-The window displays the number of nodes, how many bulbs were detected, missing nodes and a list of nodes where more than one bulb has been detected. You want the number of bulbs to match the number of nodes or be as close to it as possible.
+![The Bulbs page with bulbs in the wrong place because of reflections](<../../../.gitbook/assets/generate-custom-model-bulbs-video-stray.png>)
 
-![](../../../.gitbook/assets/base6486b4b39b0fdce3db.png)
+To get rid of them, drag the edges of the picture inward until the reflections are outside. Double-click the picture to undo the trim. Moving **Sensitivity** to the right also helps.
 
-Use the Trim bars (i.e. drag them towards the image) to eliminate the pixels around the image. The number of bulbs should decrease as this occurs. Increasing the sensitivity  can also be used to try and filter out others nodes.
+![The same picture with the right and bottom edges trimmed](<../../../.gitbook/assets/generate-custom-model-bulbs-video-trimmed.png>)
 
-Click Next and the model that is generated is displayed.
+The red boxes, also added for this manual, mark the parts that were cut off.
 
-![](../../../.gitbook/assets/base64d8c3600fd9c0550c.png)
+Click **Next** to see the model.
 
 {% hint style="info" %}
-Use the ‘-’ and ‘+’ keys to zoom out and zoom in to see the model.
+Use the **-** and **+** buttons to zoom out and in.
 {% endhint %}
 
-Click on Save to name and save the custom model.
+![The Custom Model page with the finished star](<../../../.gitbook/assets/generate-custom-model-grid-video.png>)
 
-![](../../../.gitbook/assets/base647484edfa2951d415.png)
+Click **Save** to save the custom model as an `.xmodel` file. Then import it on the Layout tab with **Import Custom**, as in the example above.
 
-Then use the Import Custom model  function on the Layout screen to import the model that has just been created.
+#### Marking the bulbs by hand
+
+Use this when xLights cannot find the bulbs on its own. Record the pattern with the type **Nodes, marked by hand**, or **Single channel, marked by hand** for lights that use one channel each. For both, choose **Nodes, marked by hand** on the **Process** tab.
+
+On the **By Hand** page, click the lit bulb in the picture. The video moves on to the next bulb. If no bulb is lit, or the wrong one, use **Skip Back** and **Skip Forward**. **Undo Last Bulb** takes back your last click. Click **Next** when you have marked all the bulbs, then save the model.
+
+{% hint style="info" %}
+If you close the window before you save, xLights asks first. **Keep Working** takes you back and **Discard** throws the bulbs away.
+{% endhint %}

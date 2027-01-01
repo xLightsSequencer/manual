@@ -4,86 +4,146 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (1143).png>)
 
-![](<../../.gitbook/assets/image (577).png>)
+![State effect settings](<../../.gitbook/assets/effect-state-settings.png>)
 
-The State effect is similar to the Faces effect, but enables you to have similar functionality for props that are not standard ‘Faces’ - such as Reindeer Coro faces, a seven segment FM ‘Tune to sign’ with a colon and a dot etc (image examples as below):
+The State effect turns named groups of lights on a model on and off. It is similar to the [Faces](faces.md) effect, but works for props that are not standard faces, such as a reindeer Coro face or a seven segment FM 'Tune to' sign with a colon and a dot. For example:
 
-![](https://lh5.googleusercontent.com/U-Ie7jC51WfFpfXYA-NYtRucXmtFljR2tD1\_Zs9ymmCHFZYAPB8eRFQwdGOHaVnuII3MhF0anx-zHy-MqHIYQh9uiu1gLHWSi1uoj4YBZave4guki11xXun2mfJIt\_mWzJ\_guwpC)
+![Lit star and reindeer props with eyes and mouths](<../../.gitbook/assets/effect-state-prop-faces.png>)
 
-![](https://lh3.googleusercontent.com/NHO431ihnNuDru\_U1Twlv710RaMCJy\_oKwH8cgNKacYud-nmTUJFr1ruWvI048RN2rI4UuYovNhYTlhiLdJTcyOxzleYpPxosEwahAg\_rmG4NIiLnUXZeFgLza7Bm9XRj7IwfR78)
+![Two seven segment digits made with LED modules](<../../.gitbook/assets/effect-state-prop-digits.png>)
 
-![](https://lh4.googleusercontent.com/mbETnd-OtgIJO-Ku-1oPlaISeU52yjIp4XMNpx7-CRfjec6yuqrNRDedpCC2MqQOLhgHQ4-92b3cj-YHJ3qJumyGKP2K5EeddPg1NfJbdm6i2vXiyu3QY6fteLJplWfNPjhQqBbF)
+![Tall seven segment tune-to sign being built](<../../.gitbook/assets/effect-state-prop-tune-to-sign.png>)
 
-This effect is somewhat similar to the Faces effects i.e uses many of the same concepts.
+You define the states once, on the model. Each state has a name and a list of nodes. One definition can have up to 200 states. On the sequencer, the State effect then turns on one state, or follows the labels of a timing track.
 
-However there are a number of differences and therefore this effect can be used when there are a number of ‘non standard’ elements that you wish to control. You can define upto 40 different combinations of channels to turn on and off (each combination via a state setting).
+There are modes to show numbers and to count down, and color options to cycle through colors or give each state its own color.
 
-There are pre defined state values to support numbers and color options to cycle through or allocate specific colors to specific number digits.
+| Option/Settings | Description |
+| --- | --- |
+| **State Definition** | Which of the state definitions of the model to use. |
+| **State** | Shows one state for the whole effect. Choose the state from the list, or **\<ALL>** for all of them. |
+| **Timing Track** | Shows the states that are named in the labels of a timing track. |
+| **Mode** | What to do with the label of a timing mark: **Default**, **Iterate**, **Countdown**, **Time Countdown** or **Number**. See [Modes](state.md#modes). It is only used with a timing track. |
+| **Color** | **Graduate** (the default), **Cycle** or **Allocate**. See [Colors](state.md#colors). |
+| **Fade(ms)** | Fades the states in at the start and out at the end of each timing mark (0 to 1000 milliseconds, default 0). It is only used with a timing track. |
+
+The effect also works on a submodel. Then only the nodes that are in the submodel light up.
+
+{% hint style="info" %}
+**iPad:** Make the state definitions on a computer if you can. The iPad can edit them, but only as a plain list, see [Define states on the iPad](state.md#define-states-on-the-ipad).
+{% endhint %}
 
 ## Definition
 
-Create a new Custom Model via the layout tab, named ‘Bruno’ (representing the reindeer image) for this example . Similar to other custom models, create or import the channel setup.
+On the **Layout** tab, create a new [Custom Model](../../chapters/chapter-four-tabs/models/custom-model.md), named 'Bruno' (the reindeer) for this example. States also work on other types of models. Select the model and find the **States** row in its settings.
 
-![](https://lh5.googleusercontent.com/AA3G2U65ZcWksfNfoi0D\_1qzM9czlAp1SnFE58vUZ7rqMyQ9N\_aua8IMRKhtr8zEi8X5ZUQe\_f1NByymNYxkQS9UzBFUW6028UJY69mdTF7LUPb-OccEnE8e1Kkc5vRzMkgDHaXN)
+![Settings of the model Bruno with the States row and its button boxed](<../../.gitbook/assets/effect-state-model-properties.png>)
 
-In a second example in this section , a custom model named ‘TuneTo’ has been created (representing the numbers in the Tune To image).
+In a second example in this section, a custom model named 'TuneTo' has been created for the numbers of the 'Tune to' sign.
 
-Then click on the State Property, to open up the State definition window.
+Click the **States** row and then its **...** button. The **Model Definitions** window opens on the **States** tab, with a preview of the model on the right.
 
-![](https://lh6.googleusercontent.com/IzliaKYCvu9bVkuZHmg9Q8UPIk0w3TWamSRF3EIU\_FBOl9-DyPvnQTlsNfAwolxI9c6EhSEcuxIcec-dnSpWlHGOnB-gt7pAsB\_OndrEoaXyzpeNxAt1CBqL0gw2bqheE88Apm37)
+![States tab with the states wink, blink, eyesleft and eyesright](<../../.gitbook/assets/effect-state-definition.png>)
 
-Click on Add and specify a Name for the State (‘State1’ in this example). From the drop down box , select either Single Range or Node ranges.
+1. Click **Add** and type a name for the definition ('State1' in this example).
+2. Choose **Node Ranges** or **Single Nodes** in the drop-down box. With **Node Ranges**, a state can have many nodes. With **Single Nodes**, you choose one node per row. Choose this first, because changing it later empties the definition without asking.
+3. In each row, type the name of a state in the **State** column and its nodes in the **Nodes** column. A row needs both. xLights shows the missing part in red. Do not use spaces, commas, semicolons or colons in the name of a state.
+4. Click **OK**.
 
-You can specify upto 40 different combinations of states along with the channels to be turned on for each state. In the example , ‘wink’ will turn on channels 1,5 and 8 and ‘blink’ will turn on channels 1,2,5,and 8. For this type of effect, any words can be used - just ensure that the same words are used on the timing track and the matching nodes will be turned on.
+In the example, 'wink' turns on nodes 1, 5 and 8, and 'blink' turns on nodes 1, 2, 5 and 8. You can use any words. Just make sure that the same words are used on the timing track.
 
-To can define additional or different combinations by creating a new state definition (say State2) and having another set of upto 40 States defined.
+There are other ways to choose the nodes of a row with **Node Ranges**:
 
-The colors to be turned on, by default are sourced from the model properties, but you can force a specific color to be turned on by selecting the ‘Force Customs Colors’ option which then provides a column to specify the color.
+* Drag a box around the nodes in the preview.
+* Double-click the **Nodes** cell to open a window where you pick the nodes.
 
-Clicking in a cell in the Color column displays the color palette to pick a color.
+For a different set of states on the same model, click **Add** again and make a new definition (say 'State2'). **More...** has commands to copy, rename and import definitions, to export them to other models, and to shift or reverse the nodes.
 
-Similar to other custom models, create or import the channel setup via the Mode Data attribute of the Model definition.
+By default the colors come from the palette of the effect. Tick **Force custom colors** to give the states fixed colors instead. This adds a **Color** column. Double-click a cell in that column to pick the color. A state without a color is white.
 
-![](https://lh5.googleusercontent.com/XdycEnE7cuLlTD9t-yb1dL-JEpA-DnOYRp\_kc3Zzf1h65srvZn1kuEZ9Q58UMeTPecBHPsV6HksCgIBVBwDq065hZSxLoAi61\_3bAbz5SSkXhB8QFly9OCzAUJQvVe2fytHdI8vr)
+To check your work with **Node Ranges**:
 
-![](https://lh5.googleusercontent.com/rqwjnTFONeOLv56DYWArSl3sF0sC4bEaT\_0JZ\_-WpVzxc3O9ub7OOFsMojvGAjpSyuh9hemHCU2EmDqicN\_WO5rLewdffMQX1qp3ATqTDSSnFo52HFhUr8rwYw4JkAtPPqv8cmOh)
+* **Select state** shows one state in the preview. **Play** steps through all of them, and **Speed (ms)** sets how fast.
+* **Model display** shows the lights in **All Colors** or **White Only**.
+* **Output to lights** lights the real prop.
 
-On the sequencer tab, drop the State effect against the Custom model (Bruno in this example).
+With **Node Ranges**, right-click a row to insert, move, sort, clear or delete rows, or to import a submodel or a state definition. With **Force custom colors**, you can also select several rows and change their colors at once.
 
-Edit the timing track and enter the labels to match the state definitions. In this example, select the timing track ‘New Timing’ , create two timing bars (press lower case ‘t’ with the cursor in the waveform area), then double click on the white horizontal line between the two timing marks and enter the label text (eyesleft, eyesright etc) in the pop up window. Ensure that the text exactly matches one of the states defined.
+### Numbers
 
-In the Effects setting window, select ‘State1’ as the state definition, enable and select the Timing Track ‘New Timing’ as the source and select ‘Iterate’ as the Mode.
+For a sign with digits, first create or import the custom model with **Model Data**, in the same way as other custom models. These are the grids of a 'Tune to' sign and of a sign with two digits.
 
-![](https://lh5.googleusercontent.com/qsjwecNo68H2eneRn6K5XbFxPxYvIykEufN8gNurPQlwkxx6gASPFon8KtT2znELdR5t7swztG2rwK7mtl8QW6D0Fmw6ixZNlWZPy6gwd5GbR7fyP0kPkDCjWkLrME6eKi03IhbE)
+![Custom model grid of a tune-to sign](<../../.gitbook/assets/effect-state-tuneto-model-data.png>)
 
-Similar to the way phonemes work on the Faces effect , this will cause the states ‘eyesleft’, ‘eyesright’ and ‘wink’ to be activated. Iterate causes it to loop around equally for the timespan duration selected for the effect.
+![Custom model grid of a sign with two seven segment digits](<../../.gitbook/assets/effect-state-digits-model-data.png>)
 
-You can create multiple Timing tracks and add labels to each track matching the defined states if required. You can also select a specific State to turn on instead of using the Timing track by checking the State attribute and selecting the State value (wink or another from the drop down list).
+Then add a state definition and click **7 Segment Display**. Tick the digits that your sign has, and xLights fills in the names of the states:
 
-If you select ‘Default’ as the mode, then the selected states will be activated once (with equal duration).
+| States | Digit |
+| --- | --- |
+| 0 to 9 | The ones, the digit on the right |
+| 00 to 90 | The tens |
+| 000 to 900 | The hundreds |
+| 0000 to 9000 | The thousands |
+| colon | The colon of a clock |
+| dot | The decimal point |
 
-The Color attribute has the following options:
+Now type the nodes that light up for each state. In this example each number is a state with its own nodes.
 
-* Graduate will start from the first color selected and then transition to the next color.
-* Cycle will change color  at the end of each timing mark.
-* Allocate will allocate a color to each state (‘eyesleft’, ‘eyesright’, ‘wink’) and turn that color on when that state is activated. The allocation depends on how many colors you have selected and how many states are defined.
+![State definition named tuneto with the states 0 to 90](<../../.gitbook/assets/effect-state-seven-segment-definition.png>)
 
-Number is used (for number states) , to turn the matching number on to that color.
+### Define states on the iPad
 
-![](https://lh5.googleusercontent.com/uOyW-X6U2yfeKjRY5G32ocM553SuI-quN8m39GuRYSPc0oVP-4h7KivccwVAeSdF1XpLtvLeiVeioiQpolny4H6iZ\_tc5GRGRs537cSeNM67s8-iERiExNq-i68CY1yiAVVh1cKL)
+Open **Tools > Edit Layout…**, tap the model and open **States** in the **Model Data** section. The states are shown under the names that xLights uses in its files: `s001-Name` is the name of the first state, `s001` its nodes and `s001-Color` its color.
 
-In the example of a 7 segment display below, each number has been created as a state and nodes assigned to it.
+1. Type a name for the definition and tap **Add**. Then tap the definition to open it.
+2. Under **Add state**, type the name of a state and tap **Add**. This makes the next free number, for example `s001` and `s001-Name`. A name can't have spaces, and the only punctuation it can have is `- _ / \ | #`.
+3. Tap the hand next to `s001` and pick the nodes.
+4. Go back and tap **Save**.
 
-The ‘Countdown’ mode is used to Countdown from a specific number to zero. Specify the starting number in the label (if 123 was used in the example just above in this mode , then it would count down from 123 to zero).
+The iPad has no **7 Segment Display** and no **Play**.
 
-The ‘Time Countdown’ mode is used to Countdown in seconds from a specific time until the effect duration runs out. Specify the starting time in the label (if 1.30 was used in the example just above in this mode , then it would count down from 1 minute 30 seconds).
+## Use It in a Sequence
 
-In the 4 digit example, States 1 through 0 control the right most digit, States 00 to 90 control the second last digit from the right, 100 to 900 control the 3rd digit from the right and 1000 to 9000 control the first digit.
+On the **Sequencer** tab, drop the State effect on the model ('Bruno' in this example).
 
-![](https://lh4.googleusercontent.com/gtH\_MWUKLE0NppAo7ho2ipgTS7DJhebMvMQh2BdSlW7vha\_y1TqABf2Uir\_J11f3jhdIXFCdiU-UDH\_Zqwdb6qiN9gsJrGL5\_SqW5BchIOGp6Del0LkhxEufPYNaqPmgHwEJdFFM)
+1. Add a [timing track](../../chapters/chapter-four-sequencer/timing-tracks.md), or select one ('New Timing' in this example). Make two timing marks. For example, press **t** while the sequence plays.
+2. Hold **Shift** and double-click the space between the two marks. Type the names of the states, for example `eyesleft, eyesright, wink`. (Without **Shift**, a double-click plays that part, unless you changed [Double Click Mode](../../chapters/chapter-five-menus/file/settings/effects-grid.md#double-click-mode).)
+3. Select the State effect. In **Effect Settings**, select 'State1' as **State Definition**, select **Timing Track** and choose 'New Timing'.
+4. Select **Iterate** as **Mode**.
 
-In the default mode, if you wish to turn on the number ‘123’, then you would specify ‘100,20,3’ (without quotes) in the label on the timing grid.
+![Timing track with a label, the State effect below it and its settings](<../../.gitbook/assets/effect-state-timing-track.png>)
 
-‘Colon’ and ‘Dot’ represent the colon and dot respectively.
+The states 'eyesleft', 'eyesright' and 'wink' now light up one after the other. Each gets an equal part of the time between the marks.
 
-These state names are predefined to work for a seven segment display. The nodes however can be assigned to each State/ Number as required.
+The names in a label can be separated by a space, a comma, a semicolon or a colon. Upper and lower case do not matter. A `*` or `<ALL>` turns on all the states.
+
+You can create several timing tracks with labels, for example one for each prop.
+
+To turn on one state without a timing track, select **State** and choose the state from the list.
+
+## Modes
+
+| Mode | What it does with the label |
+| --- | --- |
+| **Default** | Turns on all the states in the label together, for as long as the mark lasts. |
+| **Iterate** | Turns on the states in the label one after the other. Each gets an equal part of the time. |
+| **Countdown** | Counts down in seconds from the number in the label, starting at the timing mark. |
+| **Time Countdown** | Counts down from a time, starting at the beginning of the effect. Type minutes and seconds with a colon, such as `1:30`. It shows only minutes and seconds, so start below one hour. |
+| **Number** | Shows a number with one decimal, such as the frequency of an FM station. For `101.5` it uses the state 'dot' and moves the digits one place to the left, so that the 5 is in the ones. |
+
+![Timing track with the labels 123 and 456](<../../.gitbook/assets/effect-state-number-labels.png>)
+
+With the labels above, **Countdown** counts down from 123, and then from 456 at the next mark. Make the marks long enough for the countdown.
+
+In **Default** mode, you name the digits yourself. To turn on the number 123, the label is `100,20,3`.
+
+The countdown and number modes only work with the state names in the table under [Numbers](state.md#numbers).
+
+## Colors
+
+* **Graduate** starts with the first color of the palette and blends through the others until the end of the effect.
+* **Cycle** changes to the next color at each timing mark.
+* **Allocate** gives each state its own color ('eyesleft', 'eyesright', 'wink'). The first state in the definition gets the first color, and so on. When there are more states than colors, the colors repeat.
+
+If **Force custom colors** is ticked in the state definition, those colors are used and this setting does nothing.

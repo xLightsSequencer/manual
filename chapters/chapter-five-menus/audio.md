@@ -4,22 +4,40 @@
 
 ### Speeds
 
-This function enables you to to play the audio during sequencing at normal (Full) speed or to adjust the audio to faster or slower speeds as shown below.  Slower speeds are useful for fine tuning timings to the audio, especially on fast paced songs.  Higher speeds are useful for seeings all the effects used without having to listen to the entire song.
+This menu enables you to play the audio at normal (full) speed, or at a faster or slower speed, as shown below. Slower speeds are useful for fine tuning timings to the audio, especially on fast paced songs. Higher speeds are useful for seeing all the effects without having to listen to the entire song.
 
-![](<../../.gitbook/assets/Audio Speed Options.JPG>)
+![Audio menu with the play speeds and the volume levels](<../../.gitbook/assets/menu-audio.png>)
 
-Click in the waveform and then select one of the speed options. Click Play. The audio will then be played at the selected speed and the vertical visual indicator will move along at the speed being played. &#x20;
+| Slower | Normal | Faster |
+| --- | --- | --- |
+| **Play 3/4 Speed**, **Play 1/2 Speed**, **Play 1/4 Speed** | **Play Full Speed** | **Play 1.5x Speed**, **Play 2x Speed**, **Play 3x Speed**, **Play 4x Speed** |
 
-{% hint style="info" %}
-On Windows, the audio pitch is now preserved when playing at adjusted speeds, so the song stays at its normal pitch even when sped up or slowed down.
+Click in the waveform and then select one of the speed options. Click **Play**. The audio is played at the selected speed and the play marker moves along at the same speed.
+
+The song keeps its normal pitch when it is sped up or slowed down.
+
+To return to normal speed, select **Play Full Speed**.
+
+{% hint style="success" %}
+If you change the speed often, give the speeds a key of their own in [**File > Key bindings**](file/README.md#key-bindings). There are also actions to go one speed up or down. None of them has a key until you set one.
 {% endhint %}
-
-To return to normal speed, select Play Full Speed.
 
 ### Volume
 
-The volume of the audio can also be adjusted to 4 preset options at the lower portion of the Audio Menu.  This can be used in addition to or instead of the audio volume controls on your computer.&#x20;
+The volume of the audio can also be set to 5 preset levels in the lower part of the Audio menu. This can be used in addition to or instead of the volume controls on your computer.
+
+| Option | Volume |
+| --- | --- |
+| **Loud** | 100% |
+| **Medium** | 66% |
+| **Quiet** | 33% |
+| **Very Quiet** | 10% |
+| **Silent** | No sound |
 
 {% hint style="info" %}
-If joining the Zoom help meetings and screen sharing, set the Audio to "Very Quiet" as the volume controls on your computer do not change the volume of the audio that is being shared with others in the meeting.
+If you join the Zoom help meetings and share your screen, set the audio to **Very Quiet**. The volume controls on your computer do not change the volume of the audio that is shared with others in the meeting.
 {% endhint %}
+
+### Speed and volume on the iPad
+
+The iPad has no Audio menu. Choose the speed under **Playback > Speed**, from **1/4x** to **4x**. Set the volume with the slider next to the speaker icon in the sequencer toolbar.

@@ -2,231 +2,370 @@
 
 ## Singing Faces
 
-This section describes how Singing Face functionality i.e. the conversion of phrases from song lyrics or sentences spoken out aloud can be converted to work on Coro faces or Images on a matrix or Mega tree natively in xLights i.e. without using the Papagayo application.
+This section describes how to make faces sing in xLights. You add the lyrics of the song to a timing track, xLights breaks the phrases down into words and then into phonemes (the sounds of the words), and the Faces effect shows the matching mouth shapes. It works on faces built from lights (Coro faces) and with images on a matrix or Mega Tree. You don't need another program, such as Papagayo.
+
+There are three parts to it:
+
+1. Tell xLights which lights, or which images, make each mouth shape. This is the [face definition](#face-definition).
+2. Make a [timing track](#timing-tracks) with the phrases, words and phonemes.
+3. Put a Faces effect on the model and select the timing track. See [Breakdown Words](#breakdown-words).
+
+{% hint style="info" %}
+**iPad:** All three parts work on the iPad, but the screens are different. Each section below says where to look.
+{% endhint %}
 
 ### Face Definition
 
-In the model layout tab, select the singing face model, then click on the ellipsis (three dots) button on the Faces property.
+On the **Layout** tab, select the singing face model. Then click the **...** button of the **Faces** property. The number after **Faces** is the number of face definitions the model has.
 
-![](<../../../.gitbook/assets/image (1124).png>)
+![Faces property of a model with its ... button](<../../../.gitbook/assets/layout-faces-property.png>)
 
-![Face Definition Window](<../../../.gitbook/assets/image (512).png>)
+The **Model Definitions** window opens on its **Faces** tab. The other tabs hold the states and submodels of the same model. The preview on the right shows which nodes the selected row lights up.
 
-The 'Name' dropdown specified the currently selected Face Definition. If the dropdown is empty, then no Face Definition exist for the current model.
+![Faces tab of the Model Definitions window](<../../../.gitbook/assets/layout-face-definition-window.png>)
 
-![](<../../../.gitbook/assets/image (428).png>)
+The **Name** list shows the selected face definition. If the list is empty, the model has no face definition yet.
 
-Click 'Add' to create a new Face Definition.
+![Name list with the Add, More... and Delete buttons](<../../../.gitbook/assets/layout-face-name-row.png>)
 
-![](<../../../.gitbook/assets/image (1054).png>)
+Click **Add** to create a new face definition, and enter a name for it.
 
-'Delete' will delete the current selected Face Definition.
+![Prompt for the name of a new face definition](<../../../.gitbook/assets/layout-face-new-name.png>)
 
-![](<../../../.gitbook/assets/image (384).png>)
+**Delete** deletes the selected face definition. xLights asks first.
 
-Click the ellipsis (three dots) to copy, rename or import a face definition.
+![Question before a face definition is deleted](<../../../.gitbook/assets/layout-face-delete.png>)
 
-![](<../../../.gitbook/assets/image (901).png>)
+Click **More...** for the other things you can do with a face definition.
 
-The drop down box below the 'Name' selector is used to select the type of face definition. There are three types of face definition.
+![More... menu of the Faces tab](<../../../.gitbook/assets/layout-face-more-menu.png>)
 
-![](<../../../.gitbook/assets/image (646).png>)
+| Menu item                         | What it does                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Copy**                          | Makes a copy of the selected face definition.                                                                                         |
+| **Rename**                        | Changes its name.                                                                                                                     |
+| **Delete**                        | Deletes it, like the **Delete** button.                                                                                               |
+| **Import From Model**             | Copies the face definitions of another model in your layout.                                                                          |
+| **Import From File**              | Copies the face definitions from an xLights model file (.xmodel), for example one from the vendor of your face.                       |
+| **Export Faces To Other Model(s)** | Copies the face definitions to other models. This replaces all face definitions those models have, and it cannot be undone.           |
+| **Shift Nodes**                   | Moves all node numbers up or down, for example after you add a node at the start of the string. Only for **Node Ranges**. |
+| **Reverse Nodes**                 | Reverses the node numbers, for a face that is wired from the other end. Only for **Node Ranges**. |
 
-| Type        | Use Case                                                              |
-| ----------- | --------------------------------------------------------------------- |
-| Single Node | Coro Faces with LED Lights/Dumb RGB Nodes. i.e. 7/8 Channel LOR Faces |
-| Node Ranges | Coro Faces with Smart RGB Pixels Faces i.e. Boscoyo Singing Faces     |
-| Matrix      | Smart RGB Pixels/P5/P10 Matrices                                      |
+If an imported face has the same name as one you already have, xLights asks whether to override it. If you answer **No**, the new one gets a number after its name.
+
+The list below **Name** selects the type of face definition. There are three types. When you click **Add**, xLights selects the type that fits the model, and you can change it. Do this before you fill in the face, because changing the type clears what you entered.
+
+![List with the three types of face definition](<../../../.gitbook/assets/layout-face-type-list.png>)
+
+| Type         | Use Case                                                                   |
+| ------------ | -------------------------------------------------------------------------- |
+| Single Nodes | Coro faces with LED lights or dumb RGB nodes, such as 7/8 channel LOR faces |
+| Node Ranges  | Coro faces with smart RGB pixels, such as Boscoyo singing faces            |
+| Matrix       | Smart RGB pixel, P5 and P10 matrices, and Mega Trees                       |
+
+Many models you download from a vendor already have a face definition.
+
+{% hint style="info" %}
+**iPad:** Go to **Tools > Edit Layout…**, select the model and tap **Faces**. Tap a face definition to change it, or swipe to delete it. The editor shows the parts of the face as a list of names and values. Type other node numbers, or tap the hand button to pick the nodes on the model. Tap **Save** when you are done. To make a new face definition, type a name under **Add** and tap **Add**. It is always of the type **Node Ranges**. Then open it and tap the names under **Suggested keys** to add the mouth shapes, eyes and outline.
+{% endhint %}
 
 ## Single Node
 
-For each phoneme, select the channels that will be turned on. Multiple selections can be selected, by holding down the CTRL key.
+For each phoneme (mouth shape), double-click the **Nodes** cell to open the list, and select the nodes that will be turned on. To select more than one, hold down **Ctrl** (**Cmd** on a Mac) while you click.
 
-![](<../../../.gitbook/assets/image (1013).png>)
+![Node list open for one of the mouth shapes](<../../../.gitbook/assets/layout-face-single-nodes.png>)
 
-![](<../../../.gitbook/assets/image (693).png>)
+If you tick **Force custom colors**, a **Color** column appears and each row can have its own color. The face then always uses these colors, and not the colors of the effect. If you untick it again, the colors are cleared.
 
-If force custom colors is selected, then a specific color to be turned on by default. This can be specified for each phenom/row by double clicking in the color column to bring up the color palette.
+![Force custom colors ticked and a blue color for the face outline](<../../../.gitbook/assets/layout-face-single-nodes-colors.png>)
 
-![Color Palette](<../../../.gitbook/assets/image (440).png>)
+Double-click a cell in the **Color** column to select the color.
+
+![Color window of Windows](<../../../.gitbook/assets/image (440).png>)
 
 ## Node Ranges
 
-If ‘Node Ranges’ is selected, then the following window will be displayed.
+If you select **Node Ranges**, the window looks like this.
 
-![](<../../../.gitbook/assets/image (184).png>)
+![Node Ranges face definition without nodes](<../../../.gitbook/assets/layout-face-node-ranges.png>)
 
-Type in the list of node numbers (pixel numbers) for what should be turned for each movement. Example: ("1-12,24-30"). Double click the Nodes Column or Phenom Name to bring up the Node Select Dialog.
+Type the node numbers (pixel numbers) that are turned on for each row, for example "1-12,24-30". You can also draw over the nodes in the preview on the right to add them to the selected row. Hold **Shift** while you draw to take nodes out. Double-click a single node to add it or take it out again.
 
-![](<../../../.gitbook/assets/image (859).png>)
+| Row                                      | When its nodes are on                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Face Outline**, **Face Outline 2**     | When the Faces effect has **Show outline** ticked. Use the second one for a part that needs another color, such as a hat.      |
+| **Mouth - AI** to **Mouth - WQ**         | While that sound is sung. **Mouth - rest** is the closed mouth between words.                                                   |
+| **Eyes - Open**, **Eyes - Closed**       | Depending on the eyes setting of the effect. Rows 2 and 3 are for more parts of the eyes with other colors.                    |
+| **Mouth - AI 2** to **Mouth - WQ 2**     | Together with the first mouth row, for a part of the mouth in another color, such as teeth. Shown with **Force custom colors**. |
 
-Click and drag to select the desired nodes for the selected phenom definition.
+The other controls of this page:
 
-![](<../../../.gitbook/assets/image (169).png>)
+| Control                            | What it does                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Force custom colors**            | Gives each row its own color. See below.                                                                          |
+| **Output to lights**               | Shows what you select on the real lights, so you can find the right nodes on your prop.                           |
+| **Use states as outline**          | Shows a state definition of the model in the preview, to see it together with the face. It is not saved with the face. To light a state as the outline in a sequence, use **Use State as outline** in the Faces effect. |
+| **Outline**, **Eyes**, **Mouth**   | Select what the preview shows, so you can check a complete face.                                                  |
 
-Click Ok when done selecting the nodes for the current phenom name/row.
+Double-click the **Nodes** cell or the name of a row to open the **Select Nodes** window.
 
-There is a right clicked menu that allows the user to import node numbers from a predefined submodel.
+![Select Nodes window for the face outline](<../../../.gitbook/assets/layout-face-select-nodes.png>)
 
-![](<../../../.gitbook/assets/image (805).png>)
+Click and drag over the nodes you want for this row. Drag over them again, or double-click one, to take them out.
 
-If force custom colors is selected, then a specific color to be turned on by default. This can be specified for each phenom/row by double clicking in the color column to bring up the color palette.
+![Nodes selected by dragging](<../../../.gitbook/assets/layout-face-select-nodes-drag.png>)
 
-![](<../../../.gitbook/assets/image (1114).png>)
+The controls on the left help you with it:
+
+| Control                              | What it does                                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| **Select All**, **Select None**, **Invert** | Selects all nodes, no nodes, or the ones that are not selected now.                                        |
+| **From File...**                     | Selects the nodes that are covered by the shape of a custom model in an .xmodel file.                             |
+| **Zoom**                             | Makes the grid larger or smaller.                                                                                 |
+| **Image**, **Fade image**, **Show image** | Shows a picture behind the nodes, to help you find them. The picture is not saved with the face.             |
+| **Output to lights**                 | Shows the selected nodes on the real lights.                                                                      |
+
+Click **OK** when you are done selecting the nodes for the current row.
+
+If the model has submodels, you can use their nodes. Right-click a cell and select **Import SubModel**, then select one or more submodels. Their nodes replace the nodes that were in the cell.
+
+![Import SubModel in the right-click menu of a cell](<../../../.gitbook/assets/layout-face-import-submodel.png>)
+
+If you tick **Force custom colors**, each row can have its own color. The face then always uses these colors, and not the colors of the effect. Double-click a cell in the **Color** column to select the color. To change several rows at once, select the rows by their names, right-click and select **Bulk Color Change...**.
+
+![Face outline in yellow and mouth shapes in red](<../../../.gitbook/assets/layout-face-node-ranges-colors.png>)
 
 ## Matrix
 
-If a matrix is selected, then the following window will be displayed.
+A matrix face uses an image for each mouth shape. If you select **Matrix**, the window looks like this.
 
-![](<../../../.gitbook/assets/image (1008).png>)
+![Matrix face definition with an image for each mouth shape](<../../../.gitbook/assets/layout-face-matrix.png>)
 
-Then for each mouth position, double click in the eyes open column (you may need to double click more than once) and navigate to and select the face image corresponding to that mouth position. You can specify different images for the Eyes Closed position or by default, the same image is copied across.
+For each mouth shape, double-click the cell in the **Eyes Open** column and select the image file. You can select another image in the **Eyes Closed** column. If you leave it empty, the image with the eyes open is used.
 
-![](<../../../.gitbook/assets/image (391).png>)
+If your files are named after the mouth shapes, for example bulb_AI.png, bulb_E.png and bulb_etc.png, you only have to select one of them. xLights fills in the others when it finds them in the same folder.
 
-The 'Download Images' button will display a list of user submitted singing faces images. Select the 'Insert Face' to download the pictures files to 'DownloadedFaces' folder in the show folder. This will also populate the face definitions in the main dialog.
+An image that xLights can't find is shown in red.
 
-![](<../../../.gitbook/assets/image (7) (1).png>)
+If you don't have images, click **Download Images**.
+
+![Download Images button](<../../../.gitbook/assets/layout-face-download-images-button.png>)
+
+This shows a list of singing face images that other users have shared. Type in the search box to find one. While **Only faces that fit this matrix** is ticked, faces that need a larger matrix are left out. Select a face and click **Insert Face**. xLights downloads the images to the DownloadedFaces folder in your show folder and fills in the face definition.
+
+![Download a Matrix Face window with a face selected](<../../../.gitbook/assets/layout-face-download.png>)
 
 {% hint style="warning" %}
-Pay attention the image resolution compared to the matrix resolution. High resolution image will not scale well to low resolution matrices.
+Pay attention to the image resolution compared to the matrix resolution. A high resolution image will not scale well to a low resolution matrix.
 {% endhint %}
 
-Then select the image placement i.e. Centered or Scaled. 'Center' with display the image in the center of the matrix. If the image resolution is greater than the matrix resolution, xLights will down scale the image to the matrix resolution. 'Scaled' will upscale the X and Y resolution of the image separately to the matrix resolution.
+Then select the **Image placement**:
 
-![](<../../../.gitbook/assets/image (952).png>)
+* **Centered** shows the image in its own size, in the center of the matrix. If the image is larger than the matrix, its edges are cut off.
+* **Scaled** stretches the image to the width and height of the matrix.
+* **Scale Keep Aspect Ratio** makes the image as large as fits, without stretching it out of shape.
+* **Scale Keep Aspect Ratio Crop** fills the whole matrix without stretching the image out of shape, and cuts off what doesn't fit.
+
+A new face starts with **Scaled**.
+
+![Image placement list](<../../../.gitbook/assets/layout-face-image-placement.png>)
 
 {% hint style="danger" %}
-Images used for pictures and faces use the location reference you specify when you added the image. xLights attempts to resolve the location of the image if it cannot be located where specified.
+Images used for pictures and faces use the location you selected when you added the image. If an image is no longer there, xLights tries to find it.
 
-If the images are in your show directory or in a sub folder inside your show directory, then the image will be found. In other cases , the new location may not be detected.
+If the images are in your show folder, or in a folder inside it, they will be found. In other cases the new location may not be detected.
 {% endhint %}
+
+You can also store matrix faces in a sequence, instead of in each model. Any matrix in that sequence can then use them. On the desktop they are on the **Faces** tab of **File > Sequence Settings**. On the iPad they are on the **Faces** tab of **Sequence Settings…**. This is also the way to choose the images of a matrix face on the iPad.
 
 ## Timing Tracks
 
-Next add a new Timing track. Right Click on the Row Heading and Select Add Timing Track
+Next, add a timing track for the lyrics. In the sequencer, right-click the heading of a timing track (the colored part on the left of the row) and select **Add Timing Track**.
 
-![](<../../../.gitbook/assets/image (450).png>)
+![Add Timing Track in the right-click menu of a timing track heading](<../../../.gitbook/assets/sequencer-add-timing-track-menu.png>)
 
-Select a Timing Track of type ‘Empty’ and click on OK to add it.
+Select the type **Empty** and click **OK** to add it.
 
-![](<../../../.gitbook/assets/image (43).png>)
+![Add Timing Track window with the type Empty](<../../../.gitbook/assets/sequencer-add-timing-track-empty.png>)
 
-Right click on the name of the timing track and Select Rename Timing Track. Change it to something meaningful, such as ‘Lyrics’ or 'Main Vocals'.
+Right-click the name of the new timing track and select **Rename Timing Track**. Change it to something meaningful, such as 'Lyrics' or 'Main Vocals'.
 
-If you have more than one Voice, then repeat this process for the second Voice.
+If you have more than one voice, repeat this for the second voice.
+
+{% hint style="info" %}
+**iPad:** Tap **View** at the top left of the grid and select **Add Timing Track…**. For most other commands in this section, touch and hold the heading of the timing track, or touch and hold a mark.
+{% endhint %}
 
 ## Importing Phrases
 
 #### Phrases/Lyrics for Voice 1
 
-Select the Timing Track (‘Lyrics’) and for clarity deselect any others. There are two ways to add the phrases/lyrics to the Timing Track.
+Select the timing track ('Lyrics') and, for clarity, deselect any others. There are several ways to get the phrases into the timing track. They all start by right-clicking the heading of the timing track.
 
-1. Importing the entire set of Lyrics.  Obtain the lyrics from the internet or elsewhere, copy them, then Right click and select ‘Import Lyrics’.
-2. Type or paste the lyrics into the Window and press OK. The words of the lyrics will be evenly distributed across the song.
+**Import the lyrics as text**
+
+1. Obtain the lyrics from the internet or elsewhere, and copy them. Put one phrase on each line.
+2. Right-click the heading and select **Import Lyrics**.
+3. Paste or type the lyrics into the window.
+4. Set **Start (seconds)** to the time the singing starts and **End (seconds)** to the time it ends.
+5. Click **Import**. The phrases are spread evenly between these times. Then drag the marks to where each phrase is sung.
+
+**Search for the lyrics online**
+
+Select **Search for Lyrics Online...**, check the song and artist in the search box and click **Search**. Select a result and click **Use Lyrics**. Results marked as synced have the time of each line, so the phrases land in the right place. Other results are spread evenly, like imported text.
+
+{% hint style="warning" %}
+Importing or searching for lyrics replaces everything that is on this timing track.
+{% endhint %}
+
+**Let an AI service listen to the song**
+
+Select **AI Speech 2 Lyrics**. A speech-to-text service listens to the audio, and the words it hears are put on a new timing track with the name AutoGen, with one mark for each word. You only see this item when the sequence has audio and a service that can do this is set up in the [Services preferences](../../chapter-five-menus/file/settings/services.md). It uses the audio track that is selected in the waveform, and a track with only the vocals works better than the whole song.
 
 {% hint style="info" %}
-It is also possible to import an entire timing track (that another person has exported) containing the Lyrics, Words and phonemes via the Import Timing Tracks option. The file must be an .xtimings file.
+**iPad:** Touch and hold the heading of the timing track for **Import Lyrics…** and **Speech to Lyrics…**. To search online, tap **View > Add Timing Track…** and select **Search Lyrics Online (LRCLIB)**. Services are set up in **Tools > AI Services…**.
+{% endhint %}
+
+{% hint style="info" %}
+You can also import an entire timing track that another person has exported, with the phrases, words and phonemes in it. Right-click the heading and select **Import Timing Track**, then select the .xtiming file. Subtitle files (.srt), Papagayo files (.pgo) and timing files of other sequencers work too. To share your own lyrics, select **Export Timing Track**.
 {% endhint %}
 
 #### Using timing marks
 
-Play through the song at regular or reduced speed and use the ‘t’ key to add timing marks at the beginning of each phrase. Then on the timing track, between two timing marks, double click or shift double click (this is set by your preference dialog settings) and an ‘Edit label’ box will pop up. Type in, or copy and paste the words that pertain to the selected phrase (or phrases) that belong between the two timing marks. Press Ok to accept.
+Play through the song at regular or reduced speed, and press the **t** key at the beginning of each phrase to add a timing mark. Then hold **Shift** and double-click between two timing marks. In the window that opens, type or paste the words that are sung between these marks, and click **OK**.
 
-![](../../../.gitbook/assets/base64f215902928845d64.png)
+![Label window for a phrase between two timing marks](<../../../.gitbook/assets/sequencer-lyrics-edit-label.png>)
 
-Repeat for as many phrases as you require or you can do one phrase at a time.
+Repeat this for as many phrases as you need. You can also do one phrase at a time.
+
+{% hint style="info" %}
+Without **Shift**, a double-click plays that part of the song. To swap the two, set **Double Click Mode** to **Edit Text** on the **Effects Grid** page of the preferences.
+{% endhint %}
+
+{% hint style="info" %}
+**iPad:** Touch and hold a mark and select **Rename Mark** to enter the words. A double-tap plays the mark.
+{% endhint %}
 
 ### Breakdown Phrases
 
-You can break down all the phrases into words by right clicking on the timing track to the left of the Papagayo icon and selecting the Breakdown Phrases option. This will breakdown all the phrases into words or you can do this in sections i.e. Highlight a phrase or group of phrases, right click and accept the Breakdown Phrase option.
+To break down all the phrases into words, right-click the heading of the timing track and select **Breakdown Phrases**.
 
-A list of words will be generated for the phrase in a timing track, just below the phrase.
+To do this in sections, right-click a phrase and select **Breakdown Phrase**. If you select several phrases first, the menu has **Breakdown Selected Phrases**.
 
-![](../../../.gitbook/assets/base6469ff8e67218abebf.png)
+![Breakdown Phrase in the right-click menu of a phrase](<../../../.gitbook/assets/sequencer-breakdown-phrase-menu.png>)
+
+The words appear in a new row just below the phrases.
+
+![Phrase broken down into words](<../../../.gitbook/assets/sequencer-lyrics-words.png>)
+
+{% hint style="warning" %}
+If you break down all phrases again later, the words and phonemes you have now are deleted. The same goes for the phonemes when you break down all words again. The desktop app asks first. The iPad doesn't.
+{% endhint %}
 
 ### Breakdown Words
 
-You can break down all the words into phonemes by right clicking on the Timing Track to the left of the Papagayo icon and selecting the Breakdown Words option. This will breakdown all the words into phonemes or you can do this in sections ie: highlight a group of words, right click and accept the Breakdown Word or Breakdown Selected Words option. If the Breakdown Selected Words option does not appear, ensure that your cursor is not pointing on a word, otherwise you may only see the Breakdown Word option.
+To break down all the words into phonemes, right-click the heading of the timing track and select **Breakdown Words**.
+
+To do this in sections, right-click a word and select **Breakdown Word**. If you select several words first, the menu has **Breakdown Selected Words**.
 
 {% hint style="info" %}
-Due to the loading of dictionaries, there could be a delay of several seconds the first time this is used in each session, while the first word is broken down.
+The first time you do this in a session, it can take a moment, because xLights loads its dictionaries.
 {% endhint %}
 
-![](../../../.gitbook/assets/base64937039316f906772.png)
+The phonemes appear in a new row just below the words.
 
-A list of phonemes will be generated for the word or words phrase in a timing track, just below the word timing track.
+![Phrase broken down into words and phonemes](<../../../.gitbook/assets/sequencer-lyrics-phonemes.png>)
 
-Zoom in to see the words or phonemes more clearly. Drag the words to align them as required.
+Zoom in to see the words and phonemes more clearly. Drag the marks of the words to align them with the song. You also need to drag the marks of the phonemes separately.
 
-![](../../../.gitbook/assets/base6415dd232cf327cbcb.png)
+If you wish to start again with a word, right-click it and select **Breakdown Word**. To remove all phonemes, right-click the heading of the phonemes row and select **Remove Phonemes**. To remove the words too, right-click the heading of the phrases row and select **Remove Words and Phonemes**, or **Remove Words** if there are no phonemes yet.
 
-You also need to separately drag the phonemes to align them as required.
+To make the lights of the mouth shimmer while a sound is held, right-click the phonemes and select **Add "-shimmer"**.
 
-If you wish to regenerate a word or words, highlight the words, right click and select Breakdown Word or Breakdown Selected Words option.
-
-Select and drag the Face effect to the sequence grid against the model (your Singing face model).
+Then drag the Faces effect from the effects toolbar to the row of your singing face model, and make it as long as the phrases.
 
 {% hint style="success" %}
-Ensure that the color selected on the color window is correct based on your model definition (White is the most common setting).
+Ensure that the color selected in the Color window is correct for your model definition (white is the most common setting). If the face definition has **Force custom colors** ticked, the colors of the effect are not used.
 {% endhint %}
+
+In the Effect Settings window, under **Mouth Movements**, select **Timing Track** and then your timing track ('Lyrics'). Only timing tracks with phrases, words and phonemes are in the list. **Face Definition** starts with the first face definition of the model.
+
+![Faces effect settings with the Lyrics timing track selected](<../../../.gitbook/assets/sequencer-faces-effect-settings.png>)
 
 {% hint style="success" %}
-If the Timing track name (‘Lyrics1’) does not appear in the list of Timing Tracks, click on another effect and then return to the Face effect to force the list to be refreshed.
+If the name of the timing track does not appear in the list, first check that you have broken down the words. If it has phonemes, click another effect and then return to the Faces effect to refresh the list.
 {% endhint %}
 
-Using the Effects Setting window, under Mouth Movements, select the applicable Timing Track (‘Lyrics’). The face definition value will default to the one defined for the model.
+Other settings you will often use:
 
-![](../../../.gitbook/assets/base64f4b0bc0cb6cf14f.png)
+* **Show outline** turns on the outline of the face while the effect is present.
+* **State**, under the eyes settings, keeps the eyes **Open** or **Closed**, or turns them off. With **Auto** the eyes blink every few seconds while the mouth is at rest.
+* **Suppress when not singing** hides the face when there are no lyrics.
 
-You can also select ‘Show Outline’ which will activate the outline when the face effect is present and ‘Turn On/Off Eyes’, if you wish. Setting the eyes to Auto will cause the eyes to blink every few seconds when the rest phenome is on.
+All settings are described on the [Faces effect page](../../../effects/off/faces.md).
 
-The timings should automatically appear against each mouth movement.
+The mouth movements should appear automatically on the model. If the model stays dark, check that it has a [face definition](#face-definition). Without one, in the model or in the sequence, the Faces effect lights nothing.
 
-![](../../../.gitbook/assets/base64826aa2c0a746480f.png)
+![Faces effect on the grid with the mouth shapes below it](<../../../.gitbook/assets/sequencer-faces-effect-on-grid.png>)
 
 Repeat the process for the next phrase or group of phrases.
 
+{% hint style="info" %}
+**iPad:** Touch and hold the heading for **Breakdown Phrases** and **Breakdown Words**. Touch and hold a mark for **Breakdown This Phrase**, **Breakdown This Word** and **Add -shimmer Suffix**.
+{% endhint %}
+
 ### Phrases / Lyrics for Voice 2
 
-Similarly, repeat for the next Voice by selecting another model (‘Singing Face 2’), and the next Timing Track (‘Lyrics 2’). When you drop the Face effect on the sequence grid, select the second timing track (‘Lyrics 2’) as the Timing Track on the Effects option and proceed as described for Voice.
+Similarly, repeat this for the next voice with another model ('Singing Face 2') and the next timing track ('Lyrics 2'). When you drop the Faces effect on the sequencer grid, select the second timing track ('Lyrics 2') in the effect settings and proceed as described for Voice 1.
 
 {% hint style="success" %}
-If you wish to assign a group of phrases/words/ phonemes from one Voice/timing Track to another, then against the model of the second voice (‘Singing face 2’), for the selected group of phrases (‘Chorus’), when you drop the Face effect, select the first timing track (‘Lyrics’) and the effects from that timing track will be duplicated.
+Two faces can sing the same words, for example in the chorus. Put a Faces effect on the model of the second voice ('Singing Face 2') for that part of the song, and select the first timing track ('Lyrics') in its settings.
 {% endhint %}
 
 ### Checking for Unknown words in the dictionary
 
-This step will help eliminate any words that xLights may not have in its library.
+This step will help you find words that xLights does not have in its dictionaries.
 
-![](<../../../.gitbook/assets/pasted image 0 (20).png>)
+As you break down words, you may see that there are no phonemes in the timing track for one of them, as shown below.
 
-As you breakdown words in xLights, occasionally you may see that there is no phonetic breakdown of the word placed in the timing track. As shown below.
+![Word without phonemes below it](<../../../.gitbook/assets/sequencer-word-without-phonemes.png>)
 
-As you can see there is no pink phonemes below the work ‘honkey’. This means that the word is not in the xLights work dictionary. To manually add word breakdowns, Use the User Library Dialog located in the Tools Menu.
+There are no pink phonemes below the word 'zorblax'. This means that the word is not in the xLights dictionaries. To add it, use **Tools > User Lyric Dictionary**, and then break down the word again.
 
-{% content-ref url="../../chapter-five-menus/tools/" %}
-[tools](../../chapter-five-menus/tools/)
+{% content-ref url="adding-word-to-user-dictionary.md" %}
+[adding-word-to-user-dictionary.md](adding-word-to-user-dictionary.md)
 {% endcontent-ref %}
+
+### Lyrics in other languages
+
+xLights comes with English dictionaries. If you add a dictionary for another language, **Breakdown Words** and **Breakdown Word** become submenus where you select the language. **Automatic** finds the language of each phrase by itself. See [Dictionaries for other languages](adding-word-to-user-dictionary.md#dictionaries-for-other-languages).
 
 ### Importing Papagayo files
 
-This section describes how you can import a Papagayo (.PGO) file into xLights as a timing track, so as to integrate it with xLights functionality and accordingly be able to edit and adjust it.
+This section describes how to import a Papagayo (.pgo) file into xLights as a timing track, so you can edit and adjust it.
 
-On the sequencer tab , after creating a new musical sequence or opening an existing musical sequence, right click on the Timing name and select Import Timing Track. Browse to the location of the Papagayo pgo file and select the file.
+On the **Sequencer** tab, create a new musical sequence or open an existing one. Then right-click the heading of a timing track and select **Import Timing Track**.
 
-![](../../../.gitbook/assets/base64f0f62f55a008058a.png)![](../../../.gitbook/assets/base646abc6c68a8d32b62.png)
+![Import Timing Track in the right-click menu of a timing track heading](<../../../.gitbook/assets/sequencer-import-timing-track-menu.png>)
 
-Specify the number of frames to offset the data by. Due to a performance limitation in the Papagayo software, a sequence often had to be broken up into segments. In which case the second segment had to be offset by the number of frames of the first segment.
+Browse to the location of the Papagayo file and select it.
 
-![](../../../.gitbook/assets/base645a6cec02a5d7dc53.png)
+![File window with a Papagayo file](../../../.gitbook/assets/base646abc6c68a8d32b62.png)
 
-For the first segment being imported the offset is zero. Click on OK.
+Specify the number of frames to offset the data by. Due to a performance limitation in the Papagayo software, a sequence often had to be broken up into segments. In that case the second segment has to be offset by the number of frames of the first segment.
 
-The Phrases, words and phonemes are imported and a timing track with the three components is created for each Voice contained in the PGO file. The phrases, words and phonemes can then be edited, moved and adjusted similar to one that had been created within xLights.
+![Prompt for the number of frames to offset the data by](../../../.gitbook/assets/base645a6cec02a5d7dc53.png)
 
-![](../../../.gitbook/assets/base64dfe97e6e8030dbde.png)
+For the first segment the offset is zero. Click **OK**.
 
-The following image shows a snippet of what the file contains. The 4th line contains the total number of frames and the 5th line has the number of Voices in the file, followed by the details for each voice.
+xLights creates a timing track with phrases, words and phonemes for each voice in the file. You can edit, move and adjust them in the same way as ones you created in xLights.
 
-![](../../../.gitbook/assets/base64a0221d1404e750b6.png)
+![Imported timing track Voice 1 with phrases, words and phonemes](<../../../.gitbook/assets/sequencer-papagayo-voice-1.png>)
+
+{% hint style="info" %}
+**iPad:** Open **Sequence Settings…**, go to the **Timings** tab, select **Papagayo (.pgo)** as the format and tap **Import…**. To save a timing track as a Papagayo file, touch and hold its heading and select **Export as Papagayo (.pgo)…**.
+{% endhint %}
+
+The following image shows a snippet of what the file contains. The 4th line contains the total number of frames and the 5th line has the number of voices in the file, followed by the details for each voice.
+
+![Papagayo file in a text editor](../../../.gitbook/assets/base64a0221d1404e750b6.png)

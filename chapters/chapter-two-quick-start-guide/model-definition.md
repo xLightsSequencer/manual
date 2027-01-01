@@ -2,64 +2,80 @@
 
 ## **Model Definition**
 
-In this section, we will define a Model, a Model Group, and add the model to the Model Group. Model and Model Group definitions are persistent, are to be defined once and can then be used in all your sequences.
+In this section, we will define a Model. The next page puts it in a Model Group. Model and Model Group definitions are persistent: they are defined once and can then be used in all your sequences.
 
-As an example, I am creating an Arch model and will call it ‘Arch 1’. The arch is about 2.5 metres long and as such is made up of 25 RGB pixels.
+As an example, I am creating an Arch model and will call it 'Arch 1'. The arch is about 2.5 meters (8 feet) long and as such is made up of 25 RGB pixels.
 
-Click on the Layout tab, then click on the Arches icon. The selected icon will have a blue square around it.
+Click on the **Layout** tab, then click on the **Arches** button in the row of shapes above the preview.
 
-![](<../../.gitbook/assets/image (542).png>)
+![The row of model shapes above the preview with Arches highlighted](<../../.gitbook/assets/quickstart-layout-model-toolbar-arches.png>)
 
-Then click anywhere on the Canvas and drag slightly. An image of an arch will be displayed and an Arch model called ‘Arches’ (the default name that is assigned to the model may be slightly different) will be created with a default set of model settings.
+Then drag in the preview to draw the arch. A line of text above the preview reminds you what to do; **Esc** cancels. An image of an arch will be displayed and an Arch model called 'Arches' (the default name that is assigned to the model may be slightly different) will be created with a default set of model settings.
 
-![](../../.gitbook/assets/addarc.gif)
+![Drawing an arch: click Arches, then drag in the preview](<../../.gitbook/assets/quickstart-layout-draw-arch.gif>)
 
-Change the Model name to ‘Arch-1’. Click the Tab or Enter Key to set the new name.
+{% hint style="info" %}
+At the end of the row are **Download**, for ready-made models from the vendors, and **Import Custom**, for model files that you have. See [Download/Import Models](../chapter-four-tabs/download-import-models.md).
+{% endhint %}
 
-![](<../../.gitbook/assets/image (623).png>)
+{% hint style="info" %}
+**iPad:** Choose **Tools > Edit Layout…**, tap **+** on the canvas and choose **Arches**. Then tap the canvas where the model should go.
+{% endhint %}
 
-Change the Nodes Per Arch value to 25.
+The settings of the selected model are shown below the model list. Change the model **Name** to 'Arch 1'. Press the Tab or Enter key to set the new name.
 
-![](<../../.gitbook/assets/image (1101).png>)
+![The Name row with the text Arch 1](<../../.gitbook/assets/quickstart-layout-model-name.png>)
 
-Set the controller to "Main Controller" or whatever name you set in the controller tab.
+Change the **Nodes Per Arch** value to 25.
 
-![](<../../.gitbook/assets/image (860).png>)
+![The Arches settings with Nodes Per Arch set to 25](<../../.gitbook/assets/quickstart-layout-arch-nodes-per-arch.png>)
 
-Set the Controller Connection Port to 1. This is the port of the controller the model will be physically connected too.
+{% hint style="info" %}
+You can leave the next steps out if you have not added a controller. The model then uses its **Start Channel**, and you can connect it to a controller later. Once a controller is chosen, xLights sets the start channel for you.
+{% endhint %}
 
-![](<../../.gitbook/assets/image (1182).png>)
+Set the **Controller** to "Main Controller", or whatever name you gave it on the **Controllers** page.
 
-The Start and End channel will be automatically calculated by xLights based on the model settings and the controller settings selected.
+![The open list of the Controller row with Use Start Channel, No Controller and Main Controller](<../../.gitbook/assets/quickstart-layout-model-controller.png>)
 
-![](<../../.gitbook/assets/image (906).png>)
+Open **Controller Connection** and set the **Port** to 1. This is the port of the controller the model will be physically connected to.
 
-If you are adding a second model to the same controller port, set the model chain order to determine the model order on the controller output.
+![Controller Connection with Port set to 1](<../../.gitbook/assets/quickstart-layout-model-controller-port.png>)
 
-![](<../../.gitbook/assets/image (701).png>)
+The start and end channel will be automatically calculated by xLights based on the model settings and the controller settings selected. They are shown in the model list.
 
-![](<../../.gitbook/assets/image (672).png>)
+![The model list with the start channel, end channel and controller connection of Arch 1](<../../.gitbook/assets/quickstart-layout-model-list-channels.png>)
+
+If you are adding a second model to the same controller port, set the **Model Chain** to determine the model order on the controller output. The row appears when the model has a controller, a port and a protocol. Click the row and then its **...** button.
+
+![The Model Chain row of a second arch with the ... button highlighted](<../../.gitbook/assets/quickstart-layout-model-chain.png>)
+
+In **Connect after**, choose the model that comes before this one on the wire, or **Nothing (first on the port)**. Only models on the same port are listed.
+
+![The Model Chain window with Arch 1 selected in Connect after](<../../.gitbook/assets/quickstart-layout-model-chain-dialog.png>)
 
 {% hint style="success" %}
 You can change the model name or any settings by typing over/editing the settings field. For some settings, click in the settings field, to the right of the setting name.
 {% endhint %}
 
 {% hint style="info" %}
-After changing an settings, use the Tab or Enter key to confirm the change.
+After changing a setting, use the Tab or Enter key to confirm the change.
 {% endhint %}
 
-Use the blue dots around the model to resize and rotate it if required. To move the model click and drag it to the desired location. The green dot should at the left side of the screen. When it is aligned horizontally, a red line is displayed between the green and blue dots.
+Use the blue squares on the model to resize and rotate it if required. To move the model click and drag it to the desired location. The green square should be at the left side of the arch. When the arch is exactly level, a red line is displayed between the green and blue squares.
 
-![](../../.gitbook/assets/resize.gif)
+![Resizing an arch with the blue squares, leveling it and moving it](<../../.gitbook/assets/quickstart-layout-resize-model.gif>)
 
-The starting location of the model can be changed to the 'Blue' or 'Green' square.
+The **Starting Location** is the end where the first pixel is. It can be changed to the 'Blue' or 'Green' square.
 
-![](<../../.gitbook/assets/image (41).png>)
+![The open list of the Starting Location row with Green Square and Blue Square](<../../.gitbook/assets/quickstart-layout-arch-starting-location.png>)
 
-Click on the Save button (just below the Models button) to save the work that you have done so far. This includes the Model definition and its position on the Layout.
+Click on the **Save** button in the bar below the preview to save the work that you have done so far. This includes the Model definition and its position on the Layout. You can also press **Ctrl+S** (**Cmd+S** on a Mac) on the **Layout** tab.
 
-![](<../../.gitbook/assets/image (167).png>)
+![The Layout tab with an arch and the red Save button below the preview highlighted](<../../.gitbook/assets/quickstart-layout-save-button.png>)
 
 {% hint style="info" %}
-The 'Save' button will appear red when unsaved changes are present.
+The **Save** button will appear red when unsaved changes are present, and the name of the **Layout** tab gets a dot.
 {% endhint %}
+
+For all the settings of an arch, see [Arches Model](../chapter-four-tabs/models/arches-model.md).

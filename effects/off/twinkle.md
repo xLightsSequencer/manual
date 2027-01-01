@@ -1,16 +1,17 @@
 # Twinkle
 
-![Icon](<../../.gitbook/assets/image (879).png>)
+![Twinkle effect icon](<../../.gitbook/assets/effect-twinkle-icon.png>)
 
-![Sequencer Grid](<../../.gitbook/assets/image (795).png>)
+![Sequencer Grid](<../../.gitbook/assets/effect-twinkle-grid.png>)
 
-![](<../../.gitbook/assets/image (498).png>)
+![Twinkle effect settings](<../../.gitbook/assets/effect-twinkle-settings.png>)
 
-The Twinkle effect provides an effect of individual particles turning off and on slowly or rapidly, similar to the shimmer effect but with a different and more random implementation. One or multiple colors can be used for the effect.
+The Twinkle effect fades single lights up and down, each at its own moment. It is similar to the [Shimmer](shimmer.md) effect, but more random. One or multiple colors can be used for the effect.
 
-| Option/Settings               | Description                                                                                                                                    |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Number Lights**             | Defines and changes the number and pattern of the lights twinkling from a scattered pattern, to lights closely aligned, to an intense pattern. |
-| **Twinkle Steps**             | Controls the speed and accordingly the smoothness with which the colors of the lights change.                                                  |
-| **Strobe**                    | If selected, will generate a strobe like effect to the twinkle.                                                                                |
-| **Re-Randomize after Tinkle** | When multiple colors are selected and option checked, the effect randomizes the colors displayed versus being in a defined order.              |
+| Option/Settings | Description |
+| --- | --- |
+| **Percent of Lights** | How many of the lights of the model twinkle (2 to 100, default 3). Has a value curve. |
+| **Twinkle Steps** | How many frames one twinkle takes, from dark to bright and back (2 to 400, default 30). A higher number gives slower and smoother twinkles. Has a value curve. |
+| **Style** | **New Render Method** is the default for new effects. After each twinkle, a light in a new random place takes over, and it can start at any brightness. **New Render Method (Fade In)** does the same, but the new light starts dark and fades in. **Old Render Method** keeps the look of sequences made with older versions of xLights. |
+| **Strobe** | Each light flashes for a moment once in every twinkle instead of fading. |
+| **Re-Randomize after twinkle** | Only for **Old Render Method**, where each light stays in its place. The box is gray with the other styles. On: a light gets a new random color and a new random moment after each twinkle. |

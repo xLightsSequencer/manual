@@ -4,12 +4,14 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (775).png>)
 
-![](<../../.gitbook/assets/image (605).png>)
+![Snowstorm effect settings](<../../.gitbook/assets/effect-snowstorm-settings.png>)
 
-The Snow Storm effect paints a picture of particles blowing i.e. a similar to an ice or dust storm. One or multiple colors can be used for the effect.
+The Snow Storm effect paints a picture of blowing particles, similar to an ice or dust storm. Some lists in xLights call it **Snowstorm**.
 
-| Option/Settings  | Description                                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Max Flakes**   | Defines the relative % of particles that should be used for the effect from a small number to a large number. |
-| **Trail Length** | Defines and controls the length of the trail that the particles leave before fading out.                      |
-| **Speed**        | Controls the speed at which the flakes descend.                                                               |
+The particles wander in all directions and leave a trail behind them. Each particle gets a color between the first two colors of the palette. With one color, all the particles have that color.
+
+| Option/Settings | Description |
+| --- | --- |
+| **Max flakes** | The number of particles (0 to 100, default 50). |
+| **Trail Length** | The length of the trail that each particle leaves before it fades out (0 to 100, default 50). |
+| **Speed** | How fast the particles move (1 to 50, default 10). From 20 upward it makes no difference. |

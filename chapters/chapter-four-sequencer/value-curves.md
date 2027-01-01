@@ -2,44 +2,97 @@
 
 ## Value Curves
 
-The Value Curves functionality effectively changes the way an “effect” or setting works over time in a nonlinear fashion, based on the type of Value Curve selected and other parameters off the curve. This is best explained via an example.
+The Value Curves functionality changes the value of an effect setting over time, based on the type of value curve selected and the other settings of the curve. This is best explained via an example.
 
-![](<../../.gitbook/assets/image (432).png>)
+{% hint style="info" %}
+**iPad:** Settings that can have a value curve show a small graph button beside the slider. Tap it to open the editor. See [Value Curves on the iPad](#value-curves-on-the-ipad) at the end of this page.
+{% endhint %}
 
-Consider the Bars effect. It has two attributes ‘Palette Rep’ and ‘Cycles’ that can be linearly adjusted using the sliders. They are currently set to 5 and 3 respectively. This means that the palette will repeat 5 times over the duration of the effect and the effect will cycle through three times. Both will be applied evenly across the duration.
+![Bars settings with the value curve buttons of Palette Rep and Cycles boxed](<../../.gitbook/assets/sequencer-value-curve-buttons.png>)
 
-However, if you click on the Value Curve icon for either of these attributes, you will be presented with options to change how these repetitions are applied.
+Consider the [Bars](../../effects/off/bars.md) effect. It has two settings, **Palette Rep** and **Cycles**, that can be adjusted using the sliders. In the picture they are set to 5 and 3. This means that the colors repeat 5 times across the model, and that the bars move across it 3 times during the effect. Both stay the same for the whole effect.
 
-![Value Curve Dialog](<../../.gitbook/assets/image (537).png>)
+However, if you click on the value curve button next to either of these settings, you can make the value change during the effect. While a curve is on, its button shows the shape of the curve and the slider is greyed. Click the button again to turn the curve off and use the slider.
 
-The Flat option is the same as the default linear option. The level can be used to adjust the intensity.
+![Value Curve window with the Flat curve](<../../.gitbook/assets/sequencer-value-curve-flat.png>)
 
-The other sliders are labelled ‘N/A’ as they are not applicable to the context and type of Value Curve thats is being used.
+The **Flat** curve is the same as the slider: one value for the whole effect, set with **Level**. The levels are in the units of the setting, so for **Palette Rep** they go from 1 to 5.
 
-In other scenarios, Value Curves and for other effects, different sliders are available.
+The window only shows the sliders that the chosen curve uses. Open the **Curve** list to choose another one.
 
-Click on the drop down link and a number of options are presented.
+![Curve list opened](<../../.gitbook/assets/sequencer-value-curve-list.png>)
 
-![Value Curve Types](<../../.gitbook/assets/image (547).png>)
+Select the **Ramp** curve. Set **Start level** to 1 and **End level** to 5. As the graph indicates, this will cause the setting to increase (ramp up) over time. The effect starts with the colors once across the model and ends with 5 repeats.
 
-Select the Ramp Value curve. As the image indicates, this will cause the selected attribute (say Palette Reps), to increase (ramp up) over time, starting from 20% and ending at 80%. Note that the Start level and End level sliders are now active.
+![Value Curve window with a Ramp curve from 1 to 5](<../../.gitbook/assets/sequencer-value-curve-ramp.png>)
 
-![](<../../.gitbook/assets/image (943).png>)
+Another type is the **Saw Tooth** curve. With **Cycles** at 2, the setting goes up from the start level to the end level and back down again, twice.
 
-Another type of Value Curve is the Sawtooth variation. The selected attribute to which this is being applied (palette reps) will increase and decrease twice (controlled by the Cycles selected) from a start level to and End level.
+![Value Curve window with a Saw Tooth curve of two cycles](<../../.gitbook/assets/sequencer-value-curve-saw-tooth.png>)
 
-![](<../../.gitbook/assets/image (493).png>)
+### Types of Curves
 
-Custom Value Curves can also be created. Select the Custom option from the drop-down. You can then click on the waveform to add new points and drag them as necessary.
+| Curve | What the value does | Settings |
+| --- | --- | --- |
+| Flat | Stays the same. | Level |
+| Ramp | Goes in a straight line from start to end. | Start level, End level |
+| Ramp Up/Down | Goes to the mid level in the middle, and then to the end level. | Start level, Mid level, End level |
+| Ramp Up/Down Hold | Goes to the mid level, stays there and goes back. | Start/end level, Mid level, Mid level time |
+| Saw Tooth | Goes up and back down in straight lines. | Start level, End level, Cycles |
+| Parabolic Down, Parabolic Up | Follows a parabola. | Slope, Vertical offset, Start level, End level |
+| Logarithmic Up | Rises fast at first and then slower. | Rate, Vertical offset, Start level, End level |
+| Logarithmic Down | Falls slowly at first and then faster. | Rate, Vertical offset, Start level, End level |
+| Exponential Up, Exponential Down | Rises or falls slowly at first and then faster. | Rate, Vertical offset, Start level, End level |
+| Sine | Goes up and down in waves. | Start, Amplitude, Cycles, Vertical offset |
+| Abs Sine | A wave with its lower half folded up. | Start, Amplitude, Cycles, Vertical offset |
+| Decaying Sine | A wave that gets smaller. | Start, Amplitude, Cycles, Vertical offset |
+| Square | Jumps between two levels. | Start level, End level, Cycles |
+| Random | Goes through random points. | Minimum, Maximum, Points |
+| Music | Follows the loudness of the music. | Low, High, Gain |
+| Inverted Music | Follows the music the other way around: loud is low. | Low, High, Gain |
+| Music Trigger Fade | Jumps to **High** when the music is louder than **Trigger**, and then fades to **Low**. | Low, High, Trigger, Fade (in frames) |
+| Timing Track Toggle | Starts at **Low** and switches between **Low** and **High** at each timing mark. | Low, High |
+| Timing Track Fade Fixed | Jumps to **High** at each timing mark and fades to **Low** in the same number of frames each time. | Low, High, Frames |
+| Timing Track Fade Proportional | Jumps to **High** at each timing mark and fades to **Low** in a part of the time to the next mark. | Low, High, Proportion |
+| Custom | Follows the points you draw. | Cycles |
 
-A Custom curve has a Cycles control (1 to 10) that repeats the shape you have drawn across the effect, so you can replicate a pattern without having to draw it more than once.
+These are the other controls in the window:
 
-The Exponential, Logarithmic and Parabolic curve types also provide Start and End level controls, so the curve can begin and end at the levels you choose rather than spanning the full range.
+| Option | Description |
+| --- | --- |
+| Reverse | Swaps the start and the end of the curve. |
+| Flip | Turns the curve upside down. |
+| Time offset | Shifts the curve in time (0 to 100, default 0). |
+| Timing track | The timing track that the timing track curves use. You must choose one before you can click **OK**. |
+| Label filter | Uses only the timing marks with this text in their label. Separate several with ; or leave it empty to use every mark. With **Regular expression** ticked, the text is a regular expression. |
+| Audio track | The music that the music curves use: the main track or one of the other audio tracks of the sequence. |
+| Wrap values | A value past the top or the bottom goes on from the other side instead of stopping there. |
+
+A control that has no use for the chosen curve is greyed or not shown.
+
+### Custom Curves
+
+Custom value curves can also be created. Select **Custom** in the **Curve** list. Click on the graph to add a point and drag it as necessary. Double-click a point to type its value. **Delete** removes the selected point, and **Ctrl+Z** (**Cmd+Z** on a Mac) undoes the last change. The first and the last point can't be deleted.
+
+A **Custom** curve has a **Cycles** control (1 to 10) that repeats the shape you have drawn across the effect, so you can replicate a pattern without having to draw it more than once. To move the points, **Cycles** must be 1 and **Time offset** must be 0.
 
 ### Load and Export
 
-Value curves can be loaded and exported as a .XVC file. By default, the files will be loaded and previewed if they are in the 'valuecurves' folder automatically created in the current show folder.
+Value curves can be loaded and exported as a .xvc file with **Load...** and **Export...**. The files in your show folder and in its **valuecurves** folder are shown under **Presets**, together with the ones that come with xLights. xLights creates the **valuecurves** folder automatically. Click a preset to use it.
 
-![](<../../.gitbook/assets/image (659).png>)
+![Presets of the Value Curve window with Load and Export](<../../.gitbook/assets/sequencer-value-curve-presets.png>)
 
-![](<../../.gitbook/assets/image (808).png>)
+Hover over a preset to see its name.
+
+### Using a Curve in More Places
+
+* The **Value Curves** window (**View > Windows > Value Curves**, or **Alt+F12**) shows all the presets. Drag one onto a value curve button to use it there. Drag the first one, the delete icon, onto a button to turn the curve off.
+* To give several effects the same curve, select them, right-click the value curve button and choose **Bulk Edit**. See [Bulk Edit](changing-an-effect/README.md#bulk-edit).
+
+### Value Curves on the iPad
+
+The editor has the same types of curves. Turn on **Active** to use the curve. The sliders have the same names and ranges as on the desktop. The graph at the top shows what they do. For a **Custom** curve, tap an empty place in the graph to add a point and drag a point to move it. This works only while **Cycles** is 1.
+
+**Copy** and **Paste** take a curve to another setting. **Load Preset…**, **Save As Preset…** and **Export…** use the same .xvc files as the desktop.
+
+You can also press and hold a setting for **Edit Value Curve…**, **Copy Value Curve**, **Paste Value Curve** and, with several effects selected, **Apply Value Curve to N Other Selected**.

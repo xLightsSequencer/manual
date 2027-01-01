@@ -4,15 +4,15 @@
 
 ![Sequencer Grid](<../../.gitbook/assets/image (899).png>)
 
-![](<../../.gitbook/assets/image (632).png>)
+![Settings of the Candle effect](<../../.gitbook/assets/effect-candle-settings.png>)
 
-The Candle effect creates flickering effect that simulates a candle. By default the Color Palette is not used and the flame is always an orange to reddish color. An option is available to use the colors selected in the Color Palette instead of the default flame colors.
+The Candle effect creates a flickering effect that simulates a candle. By default the color palette is not used and the flame is always an orange to reddish color. Tick **Use Palette** to use your own colors.
 
-| **Options/Settings**  | **Description**                                                                          |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| **Flame Agility**     | Changes how "fast" the flame flicker&#x73;**.**                                          |
-| **Wind Baseline**     | Sets the stating point from where the color change happens.                             |
-| **Wind Variability**  | Sets the range of the flickering.                                                       |
-| **Wind Calmness**     | Sets the acceleration of there flickering.                                              |
-| **Per Node**          | If True flickering will be independent per each node in the model                       |
-| **Use Color Palette** | When enabled, the flame is colored using the colors selected in the Color Palette instead of the default orange/red flame colors. |
+| **Options/Settings** | **Description** |
+| -------------------- | --------------- |
+| **Flame Agility** | How fast the flame flickers (1 to 10, default 2). Has a value curve. |
+| **Wind Baseline** | How much wind there always is (0 to 255, default 30). A higher value knocks the flame down more often. Has a value curve. |
+| **Wind Variability** | How often gusts of wind come (0 to 10, default 5). Has a value curve. |
+| **Wind Calmness** | How calm the wind is (0 to 10, default 2). A higher value gives a steadier flame. Has a value curve. |
+| **Per node** | Every pixel flickers on its own (default off). When off, the whole model is one flame. |
+| **Use Palette** | Uses the palette instead of the orange and red flame colors (default off). The first color is the dim part of the flame and the second color the bright part. With one color, the flame fades between that color and black. |

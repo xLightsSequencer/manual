@@ -1,110 +1,202 @@
-# Lua Scripting
+# Run Scripts (Lua and Python)
 
 ### Overview
 
-xLights includes an embedded Lua interpreter that lets you automate repetitive tasks — things like importing effects across dozens of sequences, batch-exporting models, uploading configurations to FPP instances, or renaming/renumbering elements — without clicking through the UI for every sequence or model. Anything exposed to Lua runs against the currently open show folder, so a script can iterate over every sequence in your show and perform the same operation on each one.
+Scripts do repeated jobs for you: render and export a model from every sequence, import effects into many sequences, or upload to all your FPPs. A script works with the show folder that is open in xLights, so it can go through every sequence of your show.
 
-Lua scripting is reached from **Tools → Run Scripts**. This opens a dialog where you can browse to a `.lua` file, run it, and view its output/log in real time.
+Open **Tools > Run Scripts** to choose and run a script.
 
-\{% hint style="info" %\} Lua automation is aimed at users comfortable with a little scripting. If you've never used Lua before, the [Lua 5.x reference manual](https://www.lua.org/manual/5.4/) covers the language itself (variables, loops, tables, functions); this page covers the xLights-specific functions layered on top of it. \{% endhint %\}
+{% hint style="info" %}
+Scripts are for people who are comfortable with a little programming, but you can also just run the ready-made ones. This page covers what xLights adds to the language. For Lua itself, see the [Lua 5.4 reference manual](https://www.lua.org/manual/5.4/).
+{% endhint %}
+
+| | Lua (.lua) | Python (.py) |
+| --- | --- | --- |
+| Windows | Yes | Yes |
+| Mac | Yes | Yes |
+| Linux | Yes | Depends on how your copy was built |
+| iPad | No | No |
+
+You do not have to install Lua or Python. If your copy of xLights runs Python scripts, the list in the window is called **Lua and Python scripts:**. Otherwise it is called **Lua scripts:**.
 
 ### Where scripts live
 
-* Scripts are plain text `.lua` files. Scrips are loaded from '{show folder}/scripts'.
-* Community-contributed scripts are published on GitHub rather than bundled inside the xLights installer — this keeps the install size down and lets scripts be updated independently of xLights releases. A good starting point is browsing existing example scripts to see working patterns before writing your own. [https://github.com/xLightsSequencer/xLights/tree/master/resources/scripts](https://github.com/xLightsSequencer/xLights/tree/master/resources/scripts)
-*
+* Your own scripts go in a folder called `scripts` in your show folder. Every `.lua` and `.py` file in it is listed.
+* xLights also comes with example scripts, and these are in the same list.
+* **Download Scripts...** shows the scripts that are available online. Tick the ones you want and they are saved in your `scripts` folder.
+* You can also read the examples [on GitHub](https://github.com/xLightsSequencer/xLights/tree/master/resources/scripts).
+
+Some of the examples:
+
+| Script | What it does |
+| --- | --- |
+| `BatchRenderSequence` | Renders and saves the sequences that you tick. There is a Lua and a Python version, which makes it a good one to learn from. |
+| `BatchRenderExportModel` | Renders sequences and exports a video of one model from each. |
+| `BatchCheckSequence` | Runs Check Sequence on many sequences. |
+| `BatchPackageSequence` | Packages many sequences. |
+| `BatchImportSequences` | Imports effects into many sequences. |
+| `UploadFPPConnect` | Uploads the FPP Connect settings to an FPP that you choose. |
 
 ### Running a script
 
-1. Open the show folder / sequence(s) you want the script to act on (some functions require a sequence to be open; others, like bulk model exports, don't).
-2. **Tools → Run Scripts**.
-3. Browse to your `.lua` file.
-4. Click **Run**.
-5. Watch the output pane — scripts typically log progress with `Print()` calls, and any `xlDisplayError`/`xlDisplayWarning` calls will pop a dialog.
+1. Back up your show folder before you run a script you do not know. A script can change or overwrite sequences and upload to your controllers.
+2. Select **Tools > Run Scripts**.
+3. Select a script. **Description:** shows what the author wrote about it. **View Script** opens the script itself.
+4. Click **Run**, or double-click the script. Most scripts then ask what they should work on.
+5. Watch **Output:**. It shows the messages of the script, and any error.
 
-Because a script can modify or overwrite files in your show folder (sequences, exports, uploads to controllers), **back up your show folder before running an unfamiliar script**, the same way you would before a batch render.
+| Button | Description |
+| --- | --- |
+| **View Script** | Opens the selected script so that you can read or change it. |
+| **Open Folder** | Opens the folder with the scripts. |
+| **Refresh List** | Reads the folders again after you added a file. |
+| **Download Scripts...** | Gets more scripts from the internet. |
+| **Clear Output** | Empties the output. |
 
 ### What you can automate
 
-Broadly, the Lua automation surface covers:
+A script can do much of what you can do by hand:
 
-* **Sequence lifecycle** — creating, opening, closing, and saving sequences programmatically, so a script can loop over every sequence in a folder.
-* **Effects** — adding effects to the timeline, cloning effects from one sequence to another (useful for propagating a "flourish" effect across a whole show), and triggering renders.
-* **Import / mapping** — driving the sequence import and AI-assisted model auto-mapping workflow from a script, so a repetitive import (e.g., applying the same donor sequence to many target sequences) doesn't need to be repeated by hand in the Import dialog each time.
-* **Model export** — bulk-exporting rendered video for one or more models, including selecting the export format (e.g., MP4, lossless RGB, ProRes variants).
-* **FPP integration** — uploading FPP configuration and/or sequences to a Falcon Player instance, similar to what FPP Connect does interactively, but scriptable and repeatable across many controllers.
-* **User interaction** — simple prompts and message/error/warning dialogs so a script can ask the user a question mid-run or report problems clearly instead of failing silently.
+* **Sequences**: create, open, render, save, close, check and package them.
+* **Effects**: add effects, and copy the effects of one model to another.
+* **Import**: import the effects of another xLights sequence, an LOR S5 sequence or a SuperStar file.
+* **Export**: export a model or the house preview as a video, or a model in another format.
+* **Upload**: send settings to controllers, and settings and sequences to FPP.
+* **Questions**: ask you to choose sequences, a model or a folder, or to type something.
 
 ### User interaction functions
 
-These give a script a way to talk to the person running it:
+These functions are part of xLights. In Lua you call them by name. In Python put `import xlights` at the top and write `xlights.` before the name.
 
-| Function                           | Purpose                                                             |
-| ---------------------------------- | ------------------------------------------------------------------- |
-| `Print(text)`                      | Writes a line to the script's output/log pane.                      |
-| `xlDisplayMessage(text)`           | Shows an informational popup.                                       |
-| `xlDisplayWarning(text)`           | Shows a warning popup.                                              |
-| `xlDisplayError(text)`             | Shows an error popup — good for aborting a run with a clear reason. |
-| `xlPrompt(text)`                   | Prompts the user for free-text input, returning what they typed.    |
-| `xlPromptSelection(text, options)` | Prompts the user to choose from a list of options.                  |
+| Function | Purpose |
+| --- | --- |
+| `Log(value)` | Writes a line to the output. In Python `print()` does this too. |
+| `ShowMessage(text)` | Shows a message. |
+| `PromptString(message)` | Asks for a text and returns it. |
+| `PromptOption(question, title, button1, button2)` | Asks a question with two buttons and returns the label of the button that was clicked. |
+| `PromptSelection(items, message)` | Lets the user choose one item from a list. |
+| `PromptMultiSelection(items, message)` | Lets the user tick several items. All are ticked at first. |
+| `PromptSequences()` | Shows the sequence list of Batch Render and returns the sequences that were ticked. It also returns whether **Force high definition** was on. |
+| `PromptDirectory(message, defaultPath)` | Asks for a folder. |
+
+Lua also has these helpers. Python has its own functions for the same jobs.
+
+| Function | Purpose |
+| --- | --- |
+| `SplitString`, `JoinString` | Cut a text into a list, or join a list into a text. |
+| `JSONToTable`, `TableToJSON` | Convert between JSON text and a Lua table. |
+
+The show folder is in the variable `showfolder` in Lua, and in `xlights.ShowFolder` in Python.
 
 ### Common automation functions
 
-The exact set of available functions and their parameters can change between xLights releases as new automation is added (recent releases, for example, added scripting support for sequence import/auto-mapping and expanded the set of video export formats reachable from a script). Rather than duplicate a list here that can drift out of date, use the **Run Scripts** dialog itself as the authoritative reference — it lists the functions available in your installed version, which is always the source of truth for exact names and arguments.
+Everything else goes through one function, `RunCommand`. You give it the name of a command and its settings, and it returns a table with the result. `res` is 200 when the command worked. If it failed, `msg` says why.
 
-That said, the general shape of the API is stable across versions and typically includes functions to:
+In Lua the settings are a table:
 
-```
--- lifecycle
-newSequence(...)
-openSequence(path)
-saveSequence()
-saveSequenceAs(path)
-closeSequence()
-
--- effects & rendering
-addEffect(...)
-render()
-renderAll()
-
--- export
-exportModel(modelName, folder, format)
-exportModelWithRender(modelName, folder, format)
-
--- FPP
-uploadFPPConfig(ip)
-uploadSequence(ip)
+```lua
+result = RunCommand('openSequence', { seq = 'My Sequence.xsq', promptIssues = 'false' })
+if result['res'] ~= 200 then
+    Log(result['msg'])
+end
 ```
 
-Treat the snippet above as illustrative of the categories, not a guaranteed-accurate function signature list — confirm exact names/parameters against your version before relying on them in a production script.
+In Python you can write them as named values:
+
+```python
+import xlights
+
+result = xlights.RunCommand("openSequence", seq="My Sequence.xsq", promptIssues=False)
+print(result.get("msg", ""))
+```
+
+These are the commands you will use most:
+
+| Command | What it does | Settings |
+| --- | --- | --- |
+| `getShowFolder` | Returns the show folder | None |
+| `getModels` | Lists the models | `groups`: `false` leaves out the groups |
+| `getControllers` | Lists the controllers | None |
+| `openSequence` | Opens a sequence | `seq`, `promptIssues`, `force` |
+| `newSequence` | Makes a new sequence | `mediaFile` or `durationSecs`, `frameMS`, `view`, `force` |
+| `renderAll` | Renders the open sequence | `highdef` |
+| `saveSequence` | Saves the open sequence | `seq` to save under another name |
+| `closeSequence` | Closes the open sequence | `quiet`, `force` |
+| `exportModel` | Exports one model | `model`, `filename`, `format` |
+
+Without `force`, `openSequence` and `closeSequence` fail when the open sequence has unsaved changes, and `newSequence` fails when any sequence is open. With `force`, unsaved changes are lost. `quiet` makes `closeSequence` succeed when no sequence is open.
+
+Commands with more settings are easiest to learn from the example scripts. The full lists are in `Lua Scripting.md` and `xlDo Commands.txt`, in the `documentation` folder of the xLights source on GitHub. The commands can grow with each release.
+
+These are the formats for `exportModel`:
+
+| Kind | Formats |
+| --- | --- |
+| Video | `mp4compressed`, `mp4highquality`, `mp4uncompressed`, `losslessrgb`, `prores4444`, `hdprores` |
+| Moving picture | `gif` |
+| Sequence data | `fseq`, `eseq`, `eseqcompressed`, `lsp`, `lorclipboard`, `lorclipboards5`, `vixenroutine`, `hls`, `minleon` |
 
 ### Example: batch export a model from every sequence
 
-lua
+This Lua script asks for a model and some sequences, then saves an MP4 video of the model for each sequence. The videos go in the show folder.
 
 ```lua
--- Example pattern only — verify function names/args against
--- your installed version's Run Scripts reference before use.
+-- Export an MP4 of one model from several sequences
 
-local sequences = {"song1.xsq", "song2.xsq", "song3.xsq"}
-local exportFolder = "C:/xLights/exports"
+models = RunCommand('getModels', { groups = 'false' })['models']
+model = PromptSelection(models, 'Select Model')
 
-for _, seq in ipairs(sequences) do
-    Print("Processing " .. seq)
-    openSequence(seq)
-    render()
-    exportModel("MyTree", exportFolder, "mp4")
-    closeSequence()
+for i, seq in ipairs(PromptSequences()) do
+    Log('Working on ' .. seq)
+
+    result = RunCommand('openSequence', { seq = seq, promptIssues = 'false' })
+    if result['res'] == 200 then
+        RunCommand('renderAll', { highdef = 'true' })
+
+        -- the sequence name without its folder and ending
+        name = string.gsub(seq, '.*[\\/]', '')
+        name = string.gsub(name, '%.%w+$', '')
+
+        result = RunCommand('exportModel', {
+            model = model,
+            filename = name .. '.mp4',
+            format = 'mp4compressed'
+        })
+        Log(result['msg'])
+
+        RunCommand('closeSequence', { quiet = 'true', force = 'true' })
+    else
+        Log(result['msg'])
+    end
 end
 
-Print("Batch export complete.")
+Log('Done')
+```
+
+This Python script renders and saves sequences:
+
+```python
+"""Render and save the selected sequences."""
+
+import xlights
+
+sequences, high_def = xlights.PromptSequences()
+
+for seq in sequences:
+    print("Working on", seq)
+    xlights.RunCommand("openSequence", seq=seq, promptIssues=False, force=True)
+    xlights.RunCommand("renderAll", highdef=high_def)
+    result = xlights.RunCommand("saveSequence")
+    print(result.get("msg", ""))
+    xlights.RunCommand("closeSequence", quiet=True, force=True)
 ```
 
 ### Writing your own scripts
 
-* Start from a small, working example (your own or a community one) and modify it incrementally rather than writing from scratch — it's much faster to debug one changed line than a whole new script.
-* Use `Print()` liberally while developing; it's the easiest way to confirm the script is doing what you expect at each step.
-* Wrap risky operations (file paths that might not exist, uploads that might fail) so a bad run reports a clear `xlDisplayError` message rather than leaving you guessing.
-* Keep destructive operations (overwriting sequences, uploading to live controllers) behind an explicit confirmation prompt (`xlPromptSelection`) until the script is well-tested.
-
-###
+* Start from an example that works and change one thing at a time.
+* Put a comment on the first line of the file that says what the script does. It is shown as the **Description:** in the window.
+* Use `Log()` often. It shows how far the script got.
+* Check `res` in the result of each command and log `msg` when it is not 200, so that you see why something failed.
+* Try the script on one sequence, in a copy of your show folder, before you run it on all of them.
+* Ask with `PromptOption` before a script overwrites sequences or uploads to controllers.
+* For Python, the file `xlights.pyi` that comes with the example scripts lets a code editor suggest the functions and explain them.

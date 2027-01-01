@@ -1,25 +1,23 @@
 # Pinwheel
 
-## Pinwheel
-
 ![Icon](<../../.gitbook/assets/image (318).png>)
 
 ![Sequencer Grid](<../../.gitbook/assets/image (328).png>)
 
-![](<../../.gitbook/assets/image (836).png>)
+![Settings of the Pinwheel effect](<../../.gitbook/assets/effect-pinwheel-settings.png>)
 
 The Pinwheel effect generates a rotating pinwheel arrangement or radial rays type of effect.
 
-| Option/Settings   | Description                                                                                                                                                           |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **#Arms**         | Defines the number of radial arms to be used for the pinwheel.                                                                                                        |
-| **Size**          | <p>Defines the outer circumference of the effect.</p><p>Can be adjusted via the Value Curves options.Twist</p>                                                        |
-| **Twist**         | <p>Controls whether the arms should be straight or twist clockwise or counterclockwise (within the rotation).</p><p>Can be adjusted via the Value Curves options.</p> |
-| **Thick**         | <p>Controls the color thickness of each arm.</p><p>Can be adjusted via the Value Curves options.</p>                                                                  |
-| **Speed**         | <p>Controls the speed of the rotation.</p><p>Can be adjusted via the Value Curves options.</p>                                                                        |
-| **Offset**        | Offset of the arm starting location.                                                                                                                                  |
-| **Style**         | New Render Style or Old Render Style, New Render Style has longer arms.                                                                                               |
-| **Rotation**      | Defines the direction of rotation i.e. Clockwise or counterclockwise.                                                                                                 |
-| **3D**            | Defines whether the pinwheel should have a 3D or inverted 3D effect.                                                                                                  |
-| **X-axis Center** | <p>Controls the position of the fulcrum of the pinwheel along the horizontal axis.</p><p>Can be adjusted via the Value Curves options.</p>                            |
-| **Y-axis Center** | <p>Controls the position of the fulcrum of the pinwheel along the vertical axis.</p><p>Can be adjusted via the Value Curves options.</p>                              |
+| Option/Settings | Description |
+| --- | --- |
+| **#Arms** | Number of arms of the pinwheel (1 to 20, default 3). |
+| **Size** | <p>Size of the pinwheel, in percent (0 to 400, default 100).</p><p>Has a value curve.</p> |
+| **Twist** | <p>Bends the arms (-360 to 360, default 0). 0 is straight, a positive value twists them clockwise, and a negative value counterclockwise.</p><p>Has a value curve.</p> |
+| **Thick** | <p>Thickness of each arm (0 to 100, default 0).</p><p>Has a value curve.</p> |
+| **Speed** | <p>Speed of the rotation (0 to 50, default 10).</p><p>Has a value curve.</p> |
+| **Offset** | <p>Angle at which the arms start (0 to 360, default 0).</p><p>Has a value curve.</p> |
+| **Style** | New Render Method (default) or Old Render Method. With the new one, the arms fill the whole model. |
+| **Rotation** | Tick **CCW** to turn counterclockwise (default). Clear it to turn clockwise. |
+| **3D** | <p>None (default): the arms have one brightness.</p><p>3D: the edges of the arms fade.</p><p>3D Inverted: the center of the arms fades.</p><p>Sweep: the arms fade from one edge to the other.</p> |
+| **X-axis Center** | <p>Moves the center of the pinwheel left or right (-100 to 100, default 0).</p><p>Has a value curve.</p> |
+| **Y-axis center** | <p>Moves the center of the pinwheel up or down (-100 to 100, default 0).</p><p>Has a value curve.</p> |
