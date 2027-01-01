@@ -145,7 +145,7 @@ To change the size of the effect icons, use **Effect Icon Size** on the [View](.
 
 ### Value Curves
 
-The Value Curves window shows your saved value curves and the ones that come with xLights. Drag a curve onto the curve button of the effect setting you want to use it for. To remove a curve from a setting, drag the blank button before the first curve onto the curve button of the setting.
+The Value Curves window shows your saved value curves and the ones that come with xLights. Drag a curve onto the curve button of the effect setting you want to use it for. To remove a curve from a setting, drag the red **X** before the first curve onto the curve button of the setting.
 
 ![Value Curves window with the saved curves](<../../../.gitbook/assets/view-value-curves.png>)
 

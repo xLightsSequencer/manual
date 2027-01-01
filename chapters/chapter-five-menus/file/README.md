@@ -27,7 +27,7 @@ The File menu is the same as on Windows.
 {% endtab %}
 {% endtabs %}
 
-If live collaboration is turned on in **Preferences > Other**, the File menu also has a **Collaborate** submenu, to host or join a session. See [Live collaboration](../../chapter-six-advanced-features/live-collaboration.md).
+If live collaboration is turned on in **Preferences > Other**, the File menu also has a **Collaborate** submenu, as in the picture, to host or join a session. See [Live collaboration](../../chapter-six-advanced-features/live-collaboration.md).
 
 ### ![New Sequence icon](<../../../.gitbook/assets/file-menu-icon-new-sequence.png>) New Sequence
 
@@ -194,6 +194,8 @@ The Export House Preview Video feature will "Play" the loaded sequence and creat
 2. Set the other options if you like. The preview on the right shows the result. Move the slider below it to see another moment of the sequence, and click **Refresh preview** to draw it again.
 3. Click **Export...** and choose a name for the video.
 
+![Export House Preview Video window with the size set to 1920 x 1080, the glow turned on and a preview of the house](<../../../.gitbook/assets/file-menu-export-house-preview-video-window.png>)
+
 | Option | What it does |
 | --- | --- |
 | **Colour range** | Keep **Standard / TV**. It is right for YouTube, phones and browsers. **Full / PC** is for players that expect the full range. |
@@ -300,6 +302,8 @@ As with F10, the unsaved changes of an open sequence are written to its .xbkp fi
 ### Git
 
 Git is a free program that keeps every version of your files. Many people use it with a website such as GitHub, to have a copy away from home or to share a show. This submenu is only there when Git is installed on your computer. xLights looks for it when it starts.
+
+![Git submenu of the File menu with Commit, Push and Pull](<../../../.gitbook/assets/file-menu-git.png>)
 
 | Command | What it does |
 | --- | --- |

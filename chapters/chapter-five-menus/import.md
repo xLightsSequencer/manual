@@ -164,6 +164,8 @@ Do you import often? Give Import Effects a key of its own in [**File > Key bindi
 
 Some sequences move their moving heads with DMX effects, which only fit the heads they were made for. If your layout has moving heads too, xLights asks **Convert the DMX moves to Moving Head effects?** when you choose such a sequence to import. Click **Convert...**. If you click **Skip**, you can still do it later with the **Moving Heads...** button. Your heads then aim the same way as in the donor sequence.
 
+![Convert Moving Heads window with the pattern, the donor head that each of four heads copies, and the options](<../../.gitbook/assets/import-convert-moving-heads.png>)
+
 1. In the **Convert Moving Heads** window, pick a **Pattern**. It matches all your heads to the heads of the donor sequence at once. If you aren't sure, keep the one that is already chosen.
 2. Check the list. **Your head** is a head in your layout, and **Copies** is the donor head that it follows. Choose **(none)** to leave a head out.
 3. Set the options:

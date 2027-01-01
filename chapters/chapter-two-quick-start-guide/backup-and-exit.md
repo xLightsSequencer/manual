@@ -6,7 +6,7 @@ Click on the **File** menu.
 
 ![The File menu with Backup and Alternate Backup highlighted](<../../.gitbook/assets/quickstart-menu-file-backup.png>)
 
-The drop down list has options to back up files, close the sequence and quit xLights.
+The drop down list has options to back up files, close the sequence and quit xLights. Your menu may not have **Collaborate** and **Git**. They are there only if you turned on live collaboration and if Git is installed.
 
 Click on the **Backup** option (or press **F10**). The backup process copies your sequences, the key xLights setup and the model definitions from your show directory and the folders inside it.
 

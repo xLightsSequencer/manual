@@ -87,6 +87,8 @@ If creating an animation sequence, click on **Animation**. No media/audio file i
 
 The next page first asks for the **Duration (seconds)**. It starts at 30 seconds, or at the length that you stored with **Set Default** in [Sequence Settings](sequence-settings.md#sequence-duration). Use a point for decimals, such as 45.5. xLights asks you to confirm a sequence longer than an hour. Choose the frame rate on the same page. The other steps are the same as for a musical sequence.
 
+![Frame rate page of an animation, with the Duration (seconds) field above the frame rate buttons](<../../../.gitbook/assets/new-sequence-frame-rate-animation.png>)
+
 The new sequence wizard adds a default timing track for you, called New Timing, so the sequence has somewhere to place timing marks from the start.
 
 ### Effect Sequence
